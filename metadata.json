@@ -1,0 +1,6 @@
+{
+  "name": "Faculty Directory — VIT Bhopal",
+  "description": "Faculty Directory for VIT Bhopal University",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

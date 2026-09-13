@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Directory — VIT Bhopal</title>
+  <meta name="description" content="Faculty Directory for VIT Bhopal University" />
+  <meta property="og:title" content="Faculty Directory — VIT Bhopal" />
+  <meta property="og:description" content="Faculty Directory for VIT Bhopal University" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Architectural Non-White Canvas (Zero Glare) */
+      --bg-base: #ede8df;
+      --bg-card: #f8f5ee;
+      --bg-card-hover: #fcfaf5;
+      --bg-subtle: #e3dcd0;
+      --bg-input: #fbf9f4;
+
+      /* Warm Sandstone Borders */
+      --border: #d7cfc1;
+      --border-subtle: #e4ddd1;
+      --border-hover: #b8ad9c;
+      --border-focus: #1d4ed8;
+
+      /* Primary Brand / Navy / Sapphire */
+      --brand-dark: #19202e;        /* Deep obsidian navy */
+      --brand-blue: #1d4ed8;        /* Royal sapphire blue */
+      --brand-blue-hover: #1e40af;
+      --brand-blue-light: #eff6ff;
+      --brand-blue-border: #bfdbfe;
+
+      /* Department Colors & Palette */
+      --dept-scope-text: #1d4ed8;
+      --dept-scope-bg: #eef4ff;
+      --dept-scope-border: #bfdbfe;
+
+      --dept-scai-text: #6d28d9;
+      --dept-scai-bg: #f5f3ff;
+      --dept-scai-border: #ddd6fe;
+
+      --dept-seee-text: #0f766e;
+      --dept-seee-bg: #f0fdfa;
+      --dept-seee-border: #99f6e4;
+
+      --dept-smec-text: #b45309;
+      --dept-smec-bg: #fffbeb;
+      --dept-smec-border: #fde68a;
+
+      --dept-sasl-text: #be185d;
+      --dept-sasl-bg: #fdf2f8;
+      --dept-sasl-border: #fbcfe8;
+
+      --dept-soa-text: #c2410c;
+      --dept-soa-bg: #fff7ed;
+      --dept-soa-border: #fed7aa;
+
+      --dept-vbs-text: #047857;
+      --dept-vbs-bg: #ecfdf5;
+      --dept-vbs-border: #a7f3d0;
+
+      --dept-admin-text: #334155;
+      --dept-admin-bg: #f1f5f9;
+      --dept-admin-border: #cbd5e1;
+
+      /* Typography & Text */
+      --text-primary: #1c1917;      /* Stone 900 */
+      --text-secondary: #44403c;    /* Stone 700 */
+      --text-muted: #78716c;        /* Stone 500 */
+      --text-light: #a8a29e;        /* Stone 400 */
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px 0 rgba(28, 25, 23, 0.04);
+      --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.04), 0 4px 14px -2px rgba(28, 25, 23, 0.05);
+      --shadow-hover: 0 12px 26px -4px rgba(28, 25, 23, 0.09), 0 4px 8px -2px rgba(28, 25, 23, 0.04);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -5%, rgba(29, 78, 216, 0.04) 0%, transparent 60%),
+        radial-gradient(circle at 92% 90%, rgba(180, 83, 9, 0.03) 0%, transparent 40%),
+        linear-gradient(180deg, #f1ede5 0%, #ece6dc 100%);
+      background-attachment: fixed;
+    }
+    .site-header {
+      text-align: center;
+      padding: 52px 24px 26px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-full);
+      padding: 5px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.1s forwards;
+    }
+    .badge-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--brand-blue);
+    }
+    .header-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--text-primary);
+      letter-spacing: -0.035em;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.2s forwards;
+    }
+    .header-title span {
+      color: var(--brand-blue);
+      font-weight: 800;
+      font-style: normal;
+    }
+    .header-subtitle {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.3s forwards;
+    }
+    .header-subtitle strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .search-wrapper {
+      max-width: 620px;
+      margin: 26px auto 0;
+      padding: 0 12px;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.4s forwards;
+    }
+    .search-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(28, 25, 23, 0.04);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-inner:focus-within {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1), 0 4px 16px rgba(28, 25, 23, 0.06);
+    }
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: color var(--transition);
+    }
+    .search-inner:focus-within .search-icon {
+      color: var(--brand-blue);
+    }
+    .search-input {
+      width: 100%;
+      padding: 14px 68px 14px 48px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      outline: none;
+    }
+    .search-input::placeholder {
+      color: var(--text-light);
+      font-weight: 400;
+    }
+    .search-kbd {
+      position: absolute;
+      right: 42px;
+      padding: 2px 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      pointer-events: none;
+      line-height: 1.2;
+    }
+    .search-clear {
+      position: absolute;
+      right: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: all var(--transition);
+    }
+    .search-clear:hover {
+      background: var(--border-hover);
+      color: var(--text-primary);
+    }
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* Filters Section */
+    .filters-panel {
+      max-width: 1200px;
+      margin: 22px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.5s forwards;
+    }
+    .filter-category-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+    }
+    .filter-category-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+    .filter-category-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .dept-filter-tabs {
+      justify-content: flex-start;
+    }
+    .secondary-filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .filter-inline-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 2px;
+    }
+    .filter-inline-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 6px;
+    }
+    .filter-tab {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .filter-tab.sub-tab {
+      font-size: 11.5px;
+      padding: 5px 12px;
+      font-weight: 500;
+    }
+    .filter-tab:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+    .filter-tab.active {
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(25, 32, 46, 0.22);
+    }
+    .filter-tab.active .tab-indicator {
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.45);
+    }
+    .tab-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dept-ind-scope { background: #2563eb; }
+    .dept-ind-scai { background: #7c3aed; }
+    .dept-ind-seee { background: #0d9488; }
+    .dept-ind-smec { background: #d97706; }
+    .dept-ind-sasl { background: #e11d48; }
+    .dept-ind-soa { background: #ea580c; }
+    .dept-ind-vbs { background: #059669; }
+    .dept-ind-admin { background: #64748b; }
+    .tab-blue { background: #0284c7; }
+    .tab-gold { background: #d97706; }
+    .tab-gray { background: #64748b; }
+
+    /* Department badges on cards */
+    .dept-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 5px;
+      padding: 2px 6px;
+      line-height: 1.35;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .dept-scope { color: var(--dept-scope-text); background: var(--dept-scope-bg); border: 1px solid var(--dept-scope-border); }
+    .dept-scai { color: var(--dept-scai-text); background: var(--dept-scai-bg); border: 1px solid var(--dept-scai-border); }
+    .dept-seee { color: var(--dept-seee-text); background: var(--dept-seee-bg); border: 1px solid var(--dept-seee-border); }
+    .dept-smec { color: var(--dept-smec-text); background: var(--dept-smec-bg); border: 1px solid var(--dept-smec-border); }
+    .dept-sasl { color: var(--dept-sasl-text); background: var(--dept-sasl-bg); border: 1px solid var(--dept-sasl-border); }
+    .dept-soa { color: var(--dept-soa-text); background: var(--dept-soa-bg); border: 1px solid var(--dept-soa-border); }
+    .dept-vbs { color: var(--dept-vbs-text); background: var(--dept-vbs-bg); border: 1px solid var(--dept-vbs-border); }
+    .dept-admin { color: var(--dept-admin-text); background: var(--dept-admin-bg); border: 1px solid var(--dept-admin-border); }
+
+    .dept-label-pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stats-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .stats-count span {
+      color: var(--brand-blue);
+      font-weight: 600;
+    }
+    .active-filter-label {
+      color: var(--brand-blue);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    .stats-divider {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .stats-reset-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      color: var(--text-muted);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      display: none;
+    }
+    .stats-reset-btn:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background: var(--bg-card-hover);
+    }
+
+    /* Cards Grid */
+    .directory-grid {
+      max-width: 1200px;
+      margin: 20px auto 70px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .faculty-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      opacity: 0;
+      transform: translateY(12px);
+      display: flex;
+      flex-direction: column;
+    }
+    .faculty-card.visible {
+      animation: cardReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .faculty-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .faculty-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+      background: var(--bg-card-hover);
+    }
+    .faculty-card:hover::before {
+      opacity: 1;
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .faculty-card:hover .card-avatar {
+      transform: scale(1.04);
+    }
+    .avatar-default {
+      background: var(--brand-blue-light);
+      border: 1.5px solid var(--brand-blue-border);
+      color: var(--brand-blue);
+    }
+    .avatar-leadership {
+      background: #fef3c7;
+      border: 1.5px solid #fde68a;
+      color: #b45309;
+    }
+    .avatar-chair {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      color: #1e40af;
+    }
+    .avatar-admin {
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      color: #059669;
+    }
+    .card-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.28;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: 5px;
+      padding: 2px 7px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .role-leadership {
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+    }
+    .role-chair {
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+    .role-admin {
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+    .role-faculty {
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: 5px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+    .tag-blue {
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+    }
+    .tag-gold {
+      color: #854d0e;
+      background: #fffbeb;
+      border: 1px solid #fef08a;
+    }
+    .tag-gray {
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .card-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 12px 0 14px;
+    }
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .info-icon {
+      width: 15px;
+      height: 15px;
+      color: var(--text-light);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: color var(--transition);
+    }
+    .faculty-card:hover .info-icon {
+      color: var(--brand-blue);
+    }
+    .info-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .info-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+    .info-value {
+      font-size: 13px;
+      color: var(--text-secondary);
+      word-break: break-word;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .cabin-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 7px;
+    }
+    .info-na {
+      font-size: 12px;
+      color: var(--text-light);
+      font-style: italic;
+    }
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .action-row a {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      word-break: break-all;
+      text-decoration: none;
+      transition: color var(--transition);
+      font-weight: 500;
+    }
+    .action-row a:hover {
+      color: var(--brand-blue);
+    }
+    .action-row a.email-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.8px;
+      color: var(--brand-blue);
+    }
+    .action-row a.email-link:hover {
+      color: var(--brand-blue-hover);
+      text-decoration: underline;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover {
+      background: #eff6ff;
+      border-color: var(--brand-blue-border);
+      color: var(--brand-blue);
+    }
+    .copy-btn.copied {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #059669;
+    }
+    .copy-btn svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+    .phone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .phone-chip-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px 4px 2px 9px;
+      gap: 3px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .phone-chip-group:hover {
+      background: #eff6ff;
+      border-color: var(--brand-blue-border);
+    }
+    .phone-chip-group a {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+    .phone-chip-group a:hover {
+      color: var(--brand-blue);
+    }
+    .phone-chip-group .mini-copy {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color var(--transition);
+    }
+    .phone-chip-group .mini-copy:hover {
+      color: var(--brand-blue);
+    }
+    .phone-chip-group .mini-copy.copied {
+      color: #059669;
+    }
+    .phone-chip-group .mini-copy svg {
+      width: 10px;
+      height: 10px;
+    }
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 24px 60px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: var(--bg-card-hover);
+    }
+    .page-btn.active {
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(25, 32, 46, 0.2);
+    }
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .page-ellipsis {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-light);
+      padding: 0 4px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      display: none;
+    }
+    .empty-state.visible {
+      display: block;
+    }
+    .empty-icon {
+      font-size: 40px;
+      margin-bottom: 14px;
+      opacity: 0.6;
+    }
+    .empty-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .empty-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--brand-dark);
+      border: 1px solid #334155;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      box-shadow: 0 10px 25px -4px rgba(28, 25, 23, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 0.25s ease-out forwards;
+      pointer-events: auto;
+    }
+    .toast svg {
+      color: #4ade80;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .site-footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      background: #e3dcd0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .site-footer a {
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 640px) {
+      .directory-grid { grid-template-columns: 1fr; padding: 0 16px; }
+      .site-header { padding: 36px 16px 20px; }
+      .filters-panel { padding: 0 16px; }
+      .search-kbd { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-badge">
+      <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+        <path d="M12 22V12"/>
+      </svg>
+      <span>VIT Bhopal University</span>
+    </div>
+    <h1 class="header-title">Faculty &amp; Staff <span>Directory</span></h1>
+    <p class="header-subtitle">Academic &amp; Administrative Directory &nbsp;·&nbsp; Made by <strong>Saurabh Rajpoot</strong></p>
+    <div class="search-wrapper">
+      <div class="search-inner">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by name, department (SCOPE, SCAI...), cabin, phone, email, role…" autocomplete="off" spellcheck="false"/>
+        <span class="search-kbd" title="Press / to search">/</span>
+        <button class="search-clear" id="clearBtn" title="Clear search">×</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="filters-panel" aria-label="Faculty categories and filters">
+    <div class="filter-category-header">
+      <span class="filter-category-title">Schools &amp; Departments</span>
+      <span class="filter-category-subtitle">Filter by academic school or unit</span>
+    </div>
+    <div class="filter-tabs dept-filter-tabs">
+      <button class="filter-tab active" data-f="all">
+        <span>All Faculty</span>
+      </button>
+      <button class="filter-tab" data-f="SCOPE" title="School of Computing Science &amp; Engineering">
+        <span class="tab-indicator dept-ind-scope"></span>
+        <span>SCOPE</span>
+      </button>
+      <button class="filter-tab" data-f="SCAI" title="School of Computing Science, Engg. &amp; AI">
+        <span class="tab-indicator dept-ind-scai"></span>
+        <span>SCAI</span>
+      </button>
+      <button class="filter-tab" data-f="SEEE" title="School of Electrical &amp; Electronics Engineering">
+        <span class="tab-indicator dept-ind-seee"></span>
+        <span>SEEE</span>
+      </button>
+      <button class="filter-tab" data-f="SMEC" title="School of Mechanical Engineering">
+        <span class="tab-indicator dept-ind-smec"></span>
+        <span>SMEC</span>
+      </button>
+      <button class="filter-tab" data-f="SASL" title="School of Advanced Sciences &amp; Languages">
+        <span class="tab-indicator dept-ind-sasl"></span>
+        <span>SASL</span>
+      </button>
+      <button class="filter-tab" data-f="SOA" title="School of Architecture">
+        <span class="tab-indicator dept-ind-soa"></span>
+        <span>SOA</span>
+      </button>
+      <button class="filter-tab" data-f="VBS" title="VIT Business School">
+        <span class="tab-indicator dept-ind-vbs"></span>
+        <span>VBS</span>
+      </button>
+      <button class="filter-tab" data-f="Admin" title="Administration &amp; Campus Cells">
+        <span class="tab-indicator dept-ind-admin"></span>
+        <span>Admin / SDC</span>
+      </button>
+    </div>
+
+    <div class="filter-tabs secondary-filter-tabs">
+      <span class="filter-inline-label">Location:</span>
+      <button class="filter-tab sub-tab" data-f="AB01">
+        <span class="tab-indicator tab-blue"></span>
+        <span>AB-01</span>
+      </button>
+      <button class="filter-tab sub-tab" data-f="AB02">
+        <span class="tab-indicator tab-gold"></span>
+        <span>AB-02</span>
+      </button>
+      <button class="filter-tab sub-tab" data-f="misc">
+        <span class="tab-indicator tab-gray"></span>
+        <span>Misc / Other</span>
+      </button>
+
+      <span class="filter-inline-sep"></span>
+
+      <span class="filter-inline-label">Verified Info:</span>
+      <button class="filter-tab sub-tab" data-f="phone">Has Phone ✓</button>
+      <button class="filter-tab sub-tab" data-f="email">Has Email ✉</button>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <p class="stats-count">Showing <span id="vc">0</span> of <span id="tc">0</span> faculty members <span id="activeFilterLabel" class="active-filter-label" style="display:none"></span></p>
+    <div class="stats-divider"></div>
+    <button class="stats-reset-btn" id="resetBtn" onclick="resetFilters()">Reset filters</button>
+  </div>
+
+  <main class="directory-grid" id="grid">
+    <div class="empty-state" id="empty">
+      <div class="empty-icon">🔍</div>
+      <h2 class="empty-title">No results found</h2>
+      <p class="empty-sub">Try a different name, cabin, phone number, email, or role.</p>
+    </div>
+  </main>
+  <nav class="pagination" id="pgn"></nav>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <footer class="site-footer">
+    VIT Bhopal University &nbsp;·&nbsp; Faculty Directory &nbsp;·&nbsp;
+    Built by <a href="https://github.com/Saurabh1616" target="_blank" rel="noopener">Saurabh Rajpoot</a>
+  </footer>
+
+<script>
+const rawD = [
+  {
+    "n": "Anita Yadav",
+    "c": "AB01 A-315",
+    "p": "9977588551"
+  },
+  {
+    "n": "Avirup Das",
+    "c": "AB01 A-313",
+    "p": "9674927124"
+  },
+  {
+    "n": "Badla Pawan Babu",
+    "c": "AB01 B-410",
+    "p": "9030539752"
+  },
+  {
+    "n": "Chandrama Swain",
+    "c": "AB01 B-310",
+    "p": "8460934933"
+  },
+  {
+    "n": "Deep Chandra Upadhyay",
+    "c": "AB01 C-524",
+    "p": "9119935285"
+  },
+  {
+    "n": "Devendra Kumar & Ashutosh Singh",
+    "c": "AB01 C-539",
+    "p": "8989806880"
+  },
+  {
+    "n": "Dipankar Sutradhar",
+    "c": "AB01 A-507",
+    "p": "7308126760"
+  },
+  {
+    "n": "Dipti Bhojwari & Vikas",
+    "c": "AB01 C-507",
+    "p": "9748581767"
+  },
+  {
+    "n": "Dr. A Balaji",
+    "c": "AB01 A-241",
+    "p": "9444433518"
+  },
+  {
+    "n": "Dr. Abdul Rashid",
+    "c": "AB01 A-406",
+    "p": "8109171886"
+  },
+  {
+    "n": "Dr. Abhay Vidyarthi",
+    "c": "AB01 G-25 (AB015-003)",
+    "p": "8878844486"
+  },
+  {
+    "n": "Dr. Abhinav",
+    "c": "AB01 B-404",
+    "p": "9475451245"
+  },
+  {
+    "n": "Dr. Abhinav Kumar",
+    "c": "AB01 A-408",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Abhishek Kumar",
+    "c": "AB01 A-121",
+    "p": "9203837010"
+  },
+  {
+    "n": "Dr. Abhishek Kumar Shukla",
+    "c": "AB01 A-116",
+    "p": "8754089331"
+  },
+  {
+    "n": "Dr. Adnan Abbasi",
+    "c": "AB01 A-107",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ajay Sharma",
+    "c": "AB01 A-120",
+    "p": "8804552592"
+  },
+  {
+    "n": "Dr. Ajeet Singh",
+    "c": "AB01 B-315",
+    "p": "9805075085"
+  },
+  {
+    "n": "Dr. Ambey Verma",
+    "c": "AB01 A-410",
+    "p": "8770450967 / 9009218023"
+  },
+  {
+    "n": "Dr. Amit Kumar",
+    "c": "AB01 C-526",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Anand Motwani",
+    "c": "AB01 B-407",
+    "p": "8818965776"
+  },
+  {
+    "n": "Dr. Anantha Kumaran",
+    "c": "AB01 G-07",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Anjali Mathur",
+    "c": "AB01 A-319",
+    "p": "9928986023"
+  },
+  {
+    "n": "Dr. Ankur Beohar",
+    "c": "AB01 A-244",
+    "p": "9893383443 / 9425704533"
+  },
+  {
+    "n": "Dr. Ankush Tharkar",
+    "c": "AB01 B-411",
+    "p": "8087181373"
+  },
+  {
+    "n": "Dr. Antima Jain",
+    "c": "AB01 A-225",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Anupam Sen",
+    "c": "AB01 C-522",
+    "p": "9599492589"
+  },
+  {
+    "n": "Dr. Anvesh Nella",
+    "c": "AB01 A-322",
+    "p": "9503132874"
+  },
+  {
+    "n": "Dr. Arindam Dutta",
+    "c": "AB01 C-509",
+    "p": "7387114521"
+  },
+  {
+    "n": "Dr. Arindam Ghosh",
+    "c": "AB01 A-506",
+    "p": "8328808499"
+  },
+  {
+    "n": "Dr. Arindam Sadhukhan",
+    "c": "AB01 A-119",
+    "p": "7415659511"
+  },
+  {
+    "n": "Dr. Arun Kumar K.",
+    "c": "AB01 A-108",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Arup Torai",
+    "c": "AB01 B-414",
+    "p": "9514264651 / 8103981414"
+  },
+  {
+    "n": "Dr. Ashish Kumar Kesarwany",
+    "c": "AB01 A-314",
+    "p": "9043787298"
+  },
+  {
+    "n": "Dr. Ashok Kumar Patel",
+    "c": "AB01 G-03",
+    "p": "9360654171"
+  },
+  {
+    "n": "Dr. Ava Sharma",
+    "c": "AB01 G-21",
+    "p": "9893948272"
+  },
+  {
+    "n": "Dr. BASEERA A",
+    "c": "AB01 A-103",
+    "p": "9698960667"
+  },
+  {
+    "n": "Dr. Benevatho Jaison A",
+    "c": "AB01 A-401",
+    "p": "9994066779"
+  },
+  {
+    "n": "Dr. Bhakti Parashar",
+    "c": "AB01 A-304",
+    "p": "9826722177"
+  },
+  {
+    "n": "Dr. Bhumika Choksi",
+    "c": "AB01 A-318",
+    "p": "7016527953"
+  },
+  {
+    "n": "Dr. Bhuvenshwari",
+    "c": "AB01 G-18",
+    "p": "8838270601"
+  },
+  {
+    "n": "Dr. Chandan Behera",
+    "c": "AB01 B-314",
+    "p": "9039490306"
+  },
+  {
+    "n": "Dr. Daood Saleem",
+    "c": "AB01 C-513",
+    "p": "7832065425"
+  },
+  {
+    "n": "Dr. Debashis Adhikari",
+    "c": "AB01 Room 019",
+    "p": "9822347215"
+  },
+  {
+    "n": "Dr. Dev brat Gupta",
+    "c": "AB01 G-10",
+    "p": "9079344563"
+  },
+  {
+    "n": "Dr. Dheeresh Soni",
+    "c": "AB01 A-217",
+    "p": "8878743351"
+  },
+  {
+    "n": "Dr. Dilip Kumar",
+    "c": "AB01 G-20",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Dip Mukherjee",
+    "c": "AB01 A-211",
+    "p": "9758648636"
+  },
+  {
+    "n": "Dr. Dipanjana Hazra",
+    "c": "AB01 A-524",
+    "p": "9340355344"
+  },
+  {
+    "n": "Dr. Enagandula Prasad",
+    "c": "AB01 A-416",
+    "p": "9908150216"
+  },
+  {
+    "n": "Dr. Feroz Babu",
+    "c": "AB01 B-505",
+    "p": "-"
+  },
+  {
+    "n": "Dr. G.R. Hemalakshmi",
+    "c": "AB01 G-14",
+    "p": "9500396629"
+  },
+  {
+    "n": "Dr. Ganeshan G.",
+    "c": "AB01 A-415",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Gaurav Soni",
+    "c": "AB01 C-404",
+    "p": "9826018671"
+  },
+  {
+    "n": "Dr. Geetanjali Giri",
+    "c": "AB01 B-309",
+    "p": "9840403316"
+  },
+  {
+    "n": "Dr. GK",
+    "c": "AB01 A-250",
+    "p": "9910010941"
+  },
+  {
+    "n": "Dr. Gobinda Ghosh",
+    "c": "AB01 A-421",
+    "p": "9131128386"
+  },
+  {
+    "n": "Dr. Gopal S Tandel",
+    "c": "AB01 A-218",
+    "p": "9893773358"
+  },
+  {
+    "n": "Dr. Gunjan Ansari",
+    "c": "AB01 2nd Floor Ext.",
+    "p": "9910010941"
+  },
+  {
+    "n": "Dr. Harish Babu",
+    "c": "AB01 G-22",
+    "p": "9885168010"
+  },
+  {
+    "n": "Dr. Hemant Kumar Nashine",
+    "c": "AB01 A-109",
+    "p": "8770771319"
+  },
+  {
+    "n": "Dr. Humaira Fatima",
+    "c": "AB01 A-509",
+    "p": "7455838246 / 8307962979"
+  },
+  {
+    "n": "Dr. Indhumathi",
+    "c": "AB01 A-311",
+    "p": "9748005527"
+  },
+  {
+    "n": "Dr. J.P. Shritharanyaa",
+    "c": "AB01 G-17",
+    "p": "8098999684"
+  },
+  {
+    "n": "Dr. Jagriti Gupta",
+    "c": "AB01 B-409",
+    "p": "8655564262"
+  },
+  {
+    "n": "Dr. Jasmine Selvakumari",
+    "c": "AB01 G-05",
+    "p": "9003397713"
+  },
+  {
+    "n": "Dr. Jastin Samual",
+    "c": "AB01 A-205",
+    "p": "9445842201"
+  },
+  {
+    "n": "Dr. Juhi Yasmeen",
+    "c": "AB01 A-238",
+    "p": "8273788594"
+  },
+  {
+    "n": "Dr. K. Murugeswari",
+    "c": "AB01 A-403",
+    "p": "9994276824"
+  },
+  {
+    "n": "Dr. Kamlesh Chandravanshi",
+    "c": "AB01 AB-410",
+    "p": "9009217763"
+  },
+  {
+    "n": "Dr. Kannaiya Raja N",
+    "c": "AB01 A-240",
+    "p": "9179948303"
+  },
+  {
+    "n": "Dr. KR. Sivabalan",
+    "c": "AB01 C-532",
+    "p": "9698766754"
+  },
+  {
+    "n": "Dr. Krishna Chouhan",
+    "c": "AB01 G-31 (AB015-009)",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Kumkum Dubey",
+    "c": "AB01 A-501",
+    "p": "9944059288"
+  },
+  {
+    "n": "Dr. M Suresh",
+    "c": "AB01 G-28 (AB015-006)",
+    "p": "9437217290"
+  },
+  {
+    "n": "Dr. M. Maragatharajan",
+    "c": "AB01 A-212",
+    "p": "9003613484"
+  },
+  {
+    "n": "Dr. Mahendran",
+    "c": "AB01 AB-210",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Mamta Agarwal",
+    "c": "AB01 A-201",
+    "p": "9425027637"
+  },
+  {
+    "n": "Dr. Manisha Jain",
+    "c": "AB01 G-04",
+    "p": "9993110355 / 9039826104"
+  },
+  {
+    "n": "Dr. Manisha Singh",
+    "c": "AB01 G-33 (AB015-011)",
+    "p": "9425005177"
+  },
+  {
+    "n": "Dr. Manoj Acharya",
+    "c": "AB01 A-204",
+    "p": "7354155194 / 9826215494"
+  },
+  {
+    "n": "Dr. Mayank Sharma",
+    "c": "AB01 A-113",
+    "p": "9755213002"
+  },
+  {
+    "n": "Dr. Md. Zeeshan",
+    "c": "AB01 A-112",
+    "p": "9760356167"
+  },
+  {
+    "n": "Dr. Monalisha",
+    "c": "AB01 B-403",
+    "p": "9949830498"
+  },
+  {
+    "n": "Dr. Mostaid Ahmed",
+    "c": "AB01 A-504",
+    "p": "8085102581"
+  },
+  {
+    "n": "Dr. Munsifa Firdaus Khan",
+    "c": "AB01 A-515",
+    "p": "9630400659"
+  },
+  {
+    "n": "Dr. Navneet Kumar Verma",
+    "c": "AB01 A-203",
+    "p": "9598663322"
+  },
+  {
+    "n": "Dr. Neeraj Sharma",
+    "c": "AB01 A-122",
+    "p": "9770240818"
+  },
+  {
+    "n": "Dr. Nilesh Kunhare",
+    "c": "AB01 C-401",
+    "p": "9685251246"
+  },
+  {
+    "n": "Dr. Om Prakash Pahari",
+    "c": "AB01 A-316",
+    "p": "9583085832"
+  },
+  {
+    "n": "Dr. P. Monica",
+    "c": "AB01 A-519",
+    "p": "9014462249"
+  },
+  {
+    "n": "Dr. Pallabi Sarkar",
+    "c": "AB01 A-310",
+    "p": "8249232450"
+  },
+  {
+    "n": "Dr. Pallav",
+    "c": "AB01 A-215",
+    "p": "7063696967"
+  },
+  {
+    "n": "Dr. Pankaj Kumar",
+    "c": "AB01 A-417",
+    "p": "9508237322"
+  },
+  {
+    "n": "Dr. Pavan Kumar",
+    "c": "AB01 A-110",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Pavithra Rathinavel",
+    "c": "AB01 B-415",
+    "p": "9994988310"
+  },
+  {
+    "n": "Dr. Pijush Kanti Mondal",
+    "c": "AB01 A-214",
+    "p": "8670758175"
+  },
+  {
+    "n": "Dr. Pooja",
+    "c": "AB01 A-312",
+    "p": "8610285129"
+  },
+  {
+    "n": "Dr. Pradeep Kashyap",
+    "c": "AB01 A-325",
+    "p": "7465967251"
+  },
+  {
+    "n": "Dr. Preetam Suman",
+    "c": "AB01 A-208",
+    "p": "7376333523"
+  },
+  {
+    "n": "Dr. Priya Mumaran",
+    "c": "AB01 A-418",
+    "p": "7004465671"
+  },
+  {
+    "n": "Dr. Priyanka Ray",
+    "c": "AB01 A-114",
+    "p": "7006910686"
+  },
+  {
+    "n": "Dr. Pushpinder Singh Patheja",
+    "c": "AB01 G-09",
+    "p": "9893273243"
+  },
+  {
+    "n": "Dr. R. Senthil Kumar",
+    "c": "AB01 G-11",
+    "p": "7904219703"
+  },
+  {
+    "n": "Dr. Rajdeep Singh Payal",
+    "c": "AB01 A-321",
+    "p": "9389634514"
+  },
+  {
+    "n": "Dr. Rajeev",
+    "c": "AB01 A-248",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ram Kumar",
+    "c": "AB01 C-501",
+    "p": "9770045634"
+  },
+  {
+    "n": "Dr. Ramraj Dangi",
+    "c": "AB01 A-424",
+    "p": "8770781163 / 9691650660"
+  },
+  {
+    "n": "Dr. Ramu Pashupathi Suganeshwar",
+    "c": "AB01 A-308",
+    "p": "7899036744"
+  },
+  {
+    "n": "Dr. Ranjitha Kumar",
+    "c": "AB01 B-402",
+    "p": "8050463898"
+  },
+  {
+    "n": "Dr. Ravi Verma",
+    "c": "AB01 A-514",
+    "p": "8770995536"
+  },
+  {
+    "n": "Dr. Reena Jain",
+    "c": "AB01 A-104",
+    "p": "8989982847"
+  },
+  {
+    "n": "Dr. Rupesh Kumari",
+    "c": "AB01 A-111",
+    "p": "-"
+  },
+  {
+    "n": "Dr. S. Aanjankumar",
+    "c": "AB01 A-224",
+    "p": "9786501012"
+  },
+  {
+    "n": "Dr. S. K. Das",
+    "c": "AB01 B-508",
+    "p": "-"
+  },
+  {
+    "n": "Dr. S. Kannan",
+    "c": "AB01 G-01",
+    "p": "7702672411"
+  },
+  {
+    "n": "Dr. Sanay Naha",
+    "c": "AB01 A-249",
+    "p": "9865483413"
+  },
+  {
+    "n": "Dr. Sandeep Monga",
+    "c": "AB01 G-13",
+    "p": "7999324362"
+  },
+  {
+    "n": "Dr. Sandip Mal",
+    "c": "AB01 A-207",
+    "p": "7974537024"
+  },
+  {
+    "n": "Dr. Sanjib Nayak",
+    "c": "AB01 A-517",
+    "p": "9635474279"
+  },
+  {
+    "n": "Dr. Santosh Bal",
+    "c": "AB01 B-301",
+    "p": "9791322178"
+  },
+  {
+    "n": "Dr. Santosh Kumar Bhal",
+    "c": "AB01 A-512",
+    "p": "9373410389"
+  },
+  {
+    "n": "Dr. Sasmita Padhy",
+    "c": "AB01 A-206",
+    "p": "9040946658"
+  },
+  {
+    "n": "Dr. Saurabh Kumar Maurya",
+    "c": "AB01 A-520",
+    "p": "9532437348"
+  },
+  {
+    "n": "Dr. Saurabh Mishra",
+    "c": "AB01 B-313",
+    "p": "7394999590"
+  },
+  {
+    "n": "Dr. Shafiul Alom Ahmed",
+    "c": "AB01 A-117 / B-513",
+    "p": "9706931206"
+  },
+  {
+    "n": "Dr. Shahab Saquib Sohail",
+    "c": "AB01 C-515",
+    "p": "9897771213"
+  },
+  {
+    "n": "Dr. Sharad Chandra Tripathi",
+    "c": "AB01 G-15",
+    "p": "8310597038"
+  },
+  {
+    "n": "Dr. Sharmila",
+    "c": "AB01 A-402",
+    "p": "9715614081"
+  },
+  {
+    "n": "Dr. Sheetal Sharma",
+    "c": "AB01 A-102",
+    "p": "8103553591"
+  },
+  {
+    "n": "Dr. Shweta Singh",
+    "c": "AB01 A-518",
+    "p": "7237065141"
+  },
+  {
+    "n": "Dr. Sibananda Mohanty",
+    "c": "AB01 B-507",
+    "p": "7680854848"
+  },
+  {
+    "n": "Dr. Siddartha Maiti",
+    "c": "AB01 A-245",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Sidharth Singh Chauhan",
+    "c": "AB01 A-242",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Siradujun",
+    "c": "AB01 G-30 (AB015-008)",
+    "p": "9043787298"
+  },
+  {
+    "n": "Dr. Sivasankaran",
+    "c": "AB01 A-243",
+    "p": "9843836991"
+  },
+  {
+    "n": "Dr. Soma Saha",
+    "c": "AB01 AB-406",
+    "p": "8269896171"
+  },
+  {
+    "n": "Dr. Sonjoy Pan",
+    "c": "AB01 B-305",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Soumitra Keshari Nayak",
+    "c": "AB01 A-246",
+    "p": "9321923010"
+  },
+  {
+    "n": "Dr. Sripriyan",
+    "c": "AB01 A-115",
+    "p": "7006483148"
+  },
+  {
+    "n": "Dr. Subhash Chandra Patel",
+    "c": "AB01 A-404",
+    "p": "7905407837"
+  },
+  {
+    "n": "Dr. Subrata Nath",
+    "c": "AB01 A-508",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Sultan Alam",
+    "c": "AB01 C-504",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Sumit Som",
+    "c": "AB01 A-426",
+    "p": "8697506423"
+  },
+  {
+    "n": "Dr. Suneet Joshi",
+    "c": "AB01 B-512",
+    "p": "7748946630"
+  },
+  {
+    "n": "Dr. Tanya Nishad & Disha Kumari",
+    "c": "AB01 A-513",
+    "p": "8257041061 / 9007847469"
+  },
+  {
+    "n": "Dr. Thamim",
+    "c": "AB01 B-408",
+    "p": "8667230036"
+  },
+  {
+    "n": "Dr. Velmurugan L",
+    "c": "AB01 G-24 (AB015-002)",
+    "p": "9698227440"
+  },
+  {
+    "n": "Dr. Vijay Kumar Patidar",
+    "c": "AB01 A-226",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Vikas Panthi",
+    "c": "AB01 A-324",
+    "p": "9778460751"
+  },
+  {
+    "n": "Dr. Vinod Bhatt",
+    "c": "AB01 G-02",
+    "p": "9826143220"
+  },
+  {
+    "n": "Dr. Vinod Kumar Jata",
+    "c": "AB01 C-510",
+    "p": "8239074693"
+  },
+  {
+    "n": "Dr. Vipin Mishra",
+    "c": "AB01 A-409",
+    "p": "8349390186"
+  },
+  {
+    "n": "Dr. Virenar Kushwaha",
+    "c": "AB01 A-309",
+    "p": "7415869616"
+  },
+  {
+    "n": "Dr. Vivek Parashar",
+    "c": "AB01 A-239",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Vivek Sharma",
+    "c": "AB01 A-219",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Xavier",
+    "c": "AB01 B-312",
+    "p": "9486915394"
+  },
+  {
+    "n": "Dr. Zaheer Kareem Ansari",
+    "c": "AB01 G-12",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Zavad Khan",
+    "c": "AB01 G-16",
+    "p": "-"
+  },
+  {
+    "n": "Harish Chandra",
+    "c": "AB01 A-216",
+    "p": "7248659909"
+  },
+  {
+    "n": "Jitendra Pratap Singh Mathur",
+    "c": "AB01 A-413",
+    "p": "9893536675"
+  },
+  {
+    "n": "Jyoti Badge",
+    "c": "AB01 B-504",
+    "p": "9993945259"
+  },
+  {
+    "n": "Kumar Pandey",
+    "c": "AB01 A-303",
+    "p": "8178376418"
+  },
+  {
+    "n": "M.R. Thiyagu Priyadharsan",
+    "c": "AB01 AB-510",
+    "p": "9994115629"
+  },
+  {
+    "n": "Md. Tauseef Qamar",
+    "c": "AB01 B-413",
+    "p": "7217353750"
+  },
+  {
+    "n": "Mohd Tangeel & Chaitanya",
+    "c": "AB01 C-512",
+    "p": "8984235974"
+  },
+  {
+    "n": "Mr. Abdur Raoof Khan",
+    "c": "AB01 A-223",
+    "p": "-"
+  },
+  {
+    "n": "Mr. Ashfaq Ahmed",
+    "c": "AB01 B-406",
+    "p": "-"
+  },
+  {
+    "n": "Mr. Deepak Kimar",
+    "c": "AB01 A-419",
+    "p": "9826081038"
+  },
+  {
+    "n": "Mr. Manikandan S.P",
+    "c": "AB01 A-407",
+    "p": "9597525705"
+  },
+  {
+    "n": "Mr. Mohd Amir",
+    "c": "AB01 AB-506",
+    "p": "7906944085"
+  },
+  {
+    "n": "Mrs. Adeeba Bilquees",
+    "c": "AB01 AB-406",
+    "p": "6396089994"
+  },
+  {
+    "n": "Mrs. Kumkum Dubey",
+    "c": "AB01 A-414",
+    "p": "7879852589 / 9994613458"
+  },
+  {
+    "n": "Ms. Deeksha Singh",
+    "c": "AB01 C-402",
+    "p": "-"
+  },
+  {
+    "n": "Ms. Kalyani Wankehde",
+    "c": "AB01 A-422",
+    "p": "9970069072"
+  },
+  {
+    "n": "Nitisha Pandey & Disha Kunda",
+    "c": "AB01 C-508",
+    "p": "7011745833"
+  },
+  {
+    "n": "P. Narendra Babu",
+    "c": "AB01 AB-410",
+    "p": "6281571216 / 9553773487"
+  },
+  {
+    "n": "P. Vayunandanakishore",
+    "c": "AB01 A-526",
+    "p": "9730951876"
+  },
+  {
+    "n": "Prasad Begde",
+    "c": "AB01 C-540",
+    "p": "8225048609"
+  },
+  {
+    "n": "Pushpdant Jain",
+    "c": "AB01 A-412",
+    "p": "9437786562"
+  },
+  {
+    "n": "Rahul Kumar Chaturvedi",
+    "c": "AB01 A-234",
+    "p": "8858709096 / 8299748659"
+  },
+  {
+    "n": "Saurav Prasad",
+    "c": "AB01 C-506",
+    "p": "9310157546"
+  },
+  {
+    "n": "SDC Team",
+    "c": "AB01 AB-311",
+    "p": "-"
+  },
+  {
+    "n": "Udai Kumar",
+    "c": "AB01 C-537",
+    "p": "7651914458"
+  },
+  {
+    "n": "Vijendra Singh Bramhe",
+    "c": "AB01 C-505",
+    "p": "8954675017"
+  },
+  {
+    "n": "Dr. A V R Mayuri",
+    "c": "AB02 S-209",
+    "p": "9441438843"
+  },
+  {
+    "n": "Dr. A. Baseera",
+    "c": "AB02 FC306",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Aanjan Kumar",
+    "c": "AB02 FC322",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Abdul Rahman",
+    "c": "AB02 F-113",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Abha Sharma",
+    "c": "AB02 G-17",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Abha Trivedi",
+    "c": "AB02 S-205",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Abhishek Kumar",
+    "c": "AB02 G-11",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Adarsh Patel",
+    "c": "AB02 F-121",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ajay Kumar Phulre",
+    "c": "AB02 S-211",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ajay Sharma",
+    "c": "AB02 FC413",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ajeet Singh",
+    "c": "AB02 FC404",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Amrita Parashar",
+    "c": "AB02 F-110",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Anil Kumar Yadav",
+    "c": "AB02 F-120",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Anjali Mathur",
+    "c": "AB02 FC424",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Anju",
+    "c": "AB02 G-02",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ankur Jain",
+    "c": "AB02 S-219",
+    "p": "7415259169"
+  },
+  {
+    "n": "Dr. Antima Jain",
+    "c": "AB02 FC324",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ashfaq Ahmad Najar",
+    "c": "AB02 FC305",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Bandla Pavan Babu",
+    "c": "AB02 FC314",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Bhupendra Panchal",
+    "c": "AB02 FC415",
+    "p": "-"
+  },
+  {
+    "n": "Dr. C. P. Koushik",
+    "c": "AB02 G-08",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Chandan Kumar Behera",
+    "c": "AB02 S-215",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Chour Singh Rajpoot",
+    "c": "AB02 FC402",
+    "p": "-"
+  },
+  {
+    "n": "Dr. D. Saravanan",
+    "c": "AB02 F-112",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Daood Saleem",
+    "c": "AB02 FC307",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Devraj Vishnu",
+    "c": "AB02 F-108",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Dheresh Soni",
+    "c": "AB02 FC418",
+    "p": "-"
+  },
+  {
+    "n": "Dr. E. Nirmala",
+    "c": "AB02 F-104",
+    "p": "-"
+  },
+  {
+    "n": "Dr. G. R. Hemalakshmi",
+    "c": "AB02 S-221",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Gaurav Soni",
+    "c": "AB02 FC301",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Gunjan Ansari",
+    "c": "AB02 FC417",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Hariharan R",
+    "c": "AB02 S-207",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Harshlata Vishwakarma",
+    "c": "AB02 F-105",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Hemraj S.L.",
+    "c": "AB02 F-107",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Irfan Alam",
+    "c": "AB02 S-202",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Jalaluddin Khan",
+    "c": "AB02 S-218",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Jitendra Pratap Singh Mathur",
+    "c": "AB02 FC311",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Jyothi Chouhan",
+    "c": "AB02 G-14",
+    "p": "-"
+  },
+  {
+    "n": "Dr. K. Murugeswari",
+    "c": "AB02 FC408",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Kamlesh Chandravanshi",
+    "c": "AB02 FC403",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Komarasamy G",
+    "c": "AB02 G-03",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Lakshmi D.",
+    "c": "AB02 F-122",
+    "p": "9945379089"
+  },
+  {
+    "n": "Dr. Lokesh Malviya",
+    "c": "AB02 FC313",
+    "p": "7394999590"
+  },
+  {
+    "n": "Dr. M K Jayanthi Kannan",
+    "c": "AB02 F-115",
+    "p": "-"
+  },
+  {
+    "n": "Dr. M Manimaran",
+    "c": "AB02 G-09",
+    "p": "-"
+  },
+  {
+    "n": "Dr. M. Maragatharajan",
+    "c": "AB02 FC303",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Manoj Kumar",
+    "c": "AB02 F-118",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Manorma Chouhan",
+    "c": "AB02 F-102",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Mohammad Ishrat",
+    "c": "AB02 FC319",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Mohammad Sultan Alam",
+    "c": "AB02 FC321",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Mohd Rafi Lone",
+    "c": "AB02 S-222",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Monica",
+    "c": "AB02 FC405",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Muneeswaran V",
+    "c": "AB02 S-204",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Munsifa Firdaus Khan",
+    "c": "AB02 FC412",
+    "p": "-"
+  },
+  {
+    "n": "Dr. N. B. Prakash",
+    "c": "AB02 S-214",
+    "p": "-"
+  },
+  {
+    "n": "Dr. N. Kanniya Raja",
+    "c": "AB02 FC423",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Narottam Das Patel",
+    "c": "AB02 F-117",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Nilamadhab Mishra",
+    "c": "AB02 F-119",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Nilesh Kunhare",
+    "c": "AB02 FC310",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Paras Jain",
+    "c": "AB02 G-22",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Pon Harshavardhanan",
+    "c": "AB02 G-12",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Pradeep Kumar Mishra",
+    "c": "AB02 G-21",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Pratosh Kumar Pal",
+    "c": "AB02 G-19",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Praveen Kumar Tyagi",
+    "c": "AB02 FC414",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Praveen Lalwani",
+    "c": "AB02 G-15",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Preetam Suman",
+    "c": "AB02 FC421",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Priscilla Dinkar Morya",
+    "c": "AB02 S-224",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Pushpinder Singh Patheja",
+    "c": "AB02 F-101",
+    "p": "-"
+  },
+  {
+    "n": "Dr. R. Sukumar",
+    "c": "AB02 S-210",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Raghavendra Mishra",
+    "c": "AB02 G-06",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Rajit Nair",
+    "c": "AB02 F-123",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Rajneesh Kumar Patel",
+    "c": "AB02 FC407",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Rakesh Shrivastava",
+    "c": "AB02 S-213",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ram Kumar",
+    "c": "AB02 F-114",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ramraj Dangi",
+    "c": "AB02 FC401",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Ravi Verma",
+    "c": "AB02 FC309",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Rizwan Ur Rahman",
+    "c": "AB02 S-220",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Rudra Kalyan Nayak",
+    "c": "AB02 S-208",
+    "p": "-"
+  },
+  {
+    "n": "Dr. S Devaraju",
+    "c": "AB02 F-116",
+    "p": "-"
+  },
+  {
+    "n": "Dr. S. Periyanayagi",
+    "c": "AB02 G-13",
+    "p": "-"
+  },
+  {
+    "n": "Dr. S. Poonkuntran",
+    "c": "AB02 FC312",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Sajjad Ahmed",
+    "c": "AB02 G-10",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Sandip Mal",
+    "c": "AB02 FC422",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Santhosh Kumar Sahoo",
+    "c": "AB02 F-103",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Saravanan S",
+    "c": "AB02 G-07",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Sasmita Padhy",
+    "c": "AB02 FC420",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Senthilkumar",
+    "c": "AB02 G-01",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Shagun Sharma",
+    "c": "AB02 S-216",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Shahab Saquib Sohail",
+    "c": "AB02 FC317",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Shahana Gajala Qureshi",
+    "c": "AB02 G-20",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Sharmila Joseph",
+    "c": "AB02 FC416",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Shiv Shankar Prasad",
+    "c": "AB02 S-217",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Shweta Saxena",
+    "c": "AB02 S-206",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Siddharth Singh Chouhan",
+    "c": "AB02 FC316",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Sivabalan KR",
+    "c": "AB02 FC320",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Subash Chandra Bose",
+    "c": "AB02 G-04",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Subash Chandra Patel",
+    "c": "AB02 G-16",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Suneet Joshi",
+    "c": "AB02 FC308",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Trapti Sharma",
+    "c": "AB02 F-124",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Velmurugan L",
+    "c": "AB02 F-111",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Venkat Prasad Padhy",
+    "c": "AB02 G-24",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Venkateswara Rao",
+    "c": "AB02 FC302",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Vijay Birchha",
+    "c": "AB02 S-203",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Vijay Kumar Trivedi",
+    "c": "AB02 FC409",
+    "p": "9455222528"
+  },
+  {
+    "n": "Dr. Vijendra Singh Bramhe",
+    "c": "AB02 FC410",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Vikas Panthi",
+    "c": "AB02 FC419",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Vinesh Kumar",
+    "c": "AB02 G-05",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Vipin Jain",
+    "c": "AB02 FC318",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Virendra Singh Kushwah",
+    "c": "AB02 S-212",
+    "p": "-"
+  },
+  {
+    "n": "Mr. Javed Khan Sheikh",
+    "c": "AB02 FC315",
+    "p": "-"
+  },
+  {
+    "n": "Ms. Adyasha Sahu",
+    "c": "AB02 S-223",
+    "p": "8984235974"
+  },
+  {
+    "n": "Dr. Anirban Bhowmick",
+    "c": "-",
+    "p": "9547155428"
+  },
+  {
+    "n": "Dr. Hariharasitaraman S",
+    "c": "-",
+    "p": "9940295262"
+  },
+  {
+    "n": "Dr. J Manikandan",
+    "c": "-",
+    "p": "7871114176 / 9842221962"
+  },
+  {
+    "n": "Dr. Neha Choubey",
+    "c": "Admission office",
+    "p": "9713606045"
+  },
+  {
+    "n": "Dr. Poonkuntran S",
+    "c": "-",
+    "p": "9894432890"
+  },
+  {
+    "n": "Dr. Shriram R",
+    "c": "-",
+    "p": "7358194673"
+  },
+  {
+    "n": "Dr. Shwetha Mukarjee",
+    "c": "-",
+    "p": "7697867027"
+  },
+  {
+    "n": "Dr. Yogesh Shukla",
+    "c": "Admission office",
+    "p": "9479877102"
+  },
+  {
+    "n": "Mr. Anil Mewada",
+    "c": "-",
+    "p": "9131094751"
+  },
+  {
+    "n": "Rajendra Mahanandia",
+    "c": "-",
+    "p": "9438659192"
+  },
+  {
+    "n": "Dr. S. Balaguru",
+    "c": "AB01 Dean Office (SMEC)",
+    "p": "-"
+  },
+  {
+    "n": "Dr. G. Vishnuvarthanan",
+    "c": "-",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Pramod Kumar Bhatt",
+    "c": "-",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Rohit Sharma",
+    "c": "-",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Prashant G K",
+    "c": "AB01 A-250",
+    "p": "9910010941"
+  },
+  {
+    "n": "Dr. Abhishek Shrivastava",
+    "c": "AB01 A-205",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Shiv Manjaree Gopaliya",
+    "c": "-",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Saurabh Bhargava",
+    "c": "-",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Palas Mandal",
+    "c": "-",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Gargi Roy",
+    "c": "-",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Devanand",
+    "c": "-",
+    "p": "-"
+  },
+  {
+    "n": "Dr. Abhishekh",
+    "c": "-",
+    "p": "-"
+  }
+];
+
+/* ===================== EMAIL MAP ===================== */
+const emailMap = {
+  "Dr. Pushpinder Singh Patheja": "dean.scope@vitbhopal.ac.in",
+  "Dr. S. Poonkuntran": "ed.cse@vitbhopal.ac.in",
+  "Dr. Pon Harshavardhanan": "dean.scai@vitbhopal.ac.in",
+  "Dr. M Suresh": "dean.seee@vitbhopal.ac.in",
+  "Dr. S. Balaguru": "dean.smec@vitbhopal.ac.in",
+  "Dr. Sheetal Sharma": "deansoa@vitbhopal.ac.in",
+  "Dr. Bhakti Parashar": "pc.bba@vitbhopal.ac.in",
+  "Dr. Preetam Suman": "preetam.suman@vitbhopal.ac.in",
+  "Dr. Sasmita Padhy": "sasmita.padhy@vitbhopal.ac.in",
+  "Dr. Dheresh Soni": "dheresh.soni@vitbhopal.ac.in",
+  "Dr. Vikas Panthi": "vikas.panthi@vitbhopal.ac.in",
+  "Dr. E. Nirmala": "e.nirmala@vitbhopal.ac.in",
+  "Dr. R. Shriram": "shriram.r@vitbhopal.ac.in",
+  "Dr. Sandip Mal": "sandip.mal@vitbhopal.ac.in",
+  "Dr. Chandan Kumar Behera": "chandank.behera@vitbhopal.ac.in",
+  "Dr. J. Manikandan": "manikandan.j@vitbhopal.ac.in",
+  "Dr. Kamlesh Chandravanshi": "kamlesh.chandravanshi@vitbhopal.ac.in",
+  "Dr. Daood Saleem": "daoodsaleem@vitbhopal.ac.in",
+  "Dr. Lokesh Malviya": "lokeshmalviya@vitbhopal.ac.in",
+  "Dr. N. B. Prakash": "prakash@vitbhopal.ac.in",
+  "Dr. Bandla Pavan Babu": "bandlapavanbabu@vitbhopal.ac.in",
+  "Dr. Suneet Joshi": "suneetjoshi@vitbhopal.ac.in",
+  "Dr. Komarasamy G": "komarasamy.g@vitbhopal.ac.in",
+  "Dr. Anju Shukla": "anju.shukla@vitbhopal.ac.in",
+  "Dr. Virendra Singh Kushwah": "virendra.kushwah@vitbhopal.ac.in",
+  "Mr. Bhupendra Panchal": "bhupendrapanchal@vitbhopal.ac.in",
+  "Dr. G. Vishnuvarthanan": "vishnuvarthanan@vitbhopal.ac.in",
+  "Dr. Abha Sharma": "abhasharma@vitbhopal.ac.in",
+  "Dr. Manoj Kumar": "manojkumar@vitbhopal.ac.in",
+  "Dr. Satyabrata Nath": "satyabratanath@vitbhopal.ac.in",
+  "Dr. Pramod Kumar Bhatt": "pramodkumarbhatt@vitbhopal.ac.in",
+  "Dr. Venkat Prasad Padhy": "venkat.prasad@vitbhopal.ac.in",
+  "Dr. S. Devaraju": "devaraju.s@vitbhopal.ac.in",
+  "Dr. Paras Jain": "paras.jain@vitbhopal.ac.in",
+  "Dr. A V R Mayuri": "mayuri2021@vitbhopal.ac.in",
+  "Dr. Abha Trivedi": "pc.bhi@vitbhopal.ac.in",
+  "Dr. Trapti Sharma": "traptisharma@vitbhopal.ac.in",
+  "Dr. Raghavendra Mishra": "raghavendra.mishra@vitbhopal.ac.in",
+  "Dr. A. Sirajudeen": "sirajudeen.a@vitbhopal.ac.in",
+  "Dr. Abhay Vidyarthi": "abhay.vidyarthi@vitbhopal.ac.in",
+  "Dr. Om Prakash Pahari": "om.prakash@vitbhopal.ac.in",
+  "Dr. Ankur Beohar": "ankur.beohar@vitbhopal.ac.in",
+  "Dr. Pallabi Sarkar": "pallabi.sarkar@vitbhopal.ac.in",
+  "Dr. Deep Chandra Upadhyay": "deepchandra.upadhyay@vitbhopal.ac.in",
+  "Dr. Anirban Bhowmick": "anirban.bhowmick@vitbhopal.ac.in",
+  "Dr. Narendra Babu": "narendrababu.p@vitbhopal.ac.in",
+  "Dr. Rohit Sharma": "rohit.sharma@vitbhopal.ac.in",
+  "Dr. Pushpdant Jain": "pushpdant.jain@vitbhopal.ac.in",
+  "Dr. Ankush D Tharkar": "ankush.tharkar@vitbhopal.ac.in",
+  "Dr. Prashant G K": "prashant.gk@vitbhopal.ac.in",
+  "Dr. Abhishek Shrivastava": "abhishek.shrivastava@vitbhopal.ac.in",
+  "Dr. Shiv Manjaree Gopaliya": "shivmanjaree@vitbhopal.ac.in",
+  "Dr. Saurabh Bhargava": "saurabhbhargava@vitbhopal.ac.in",
+  "Dr. Ranjitha Kumar": "ranjithakumar@vitbhopal.ac.in",
+  "Dr. Abhinav Kumar": "Abhinav.kumar@vitbhopal.ac.in",
+  "Dr. Nilam Venkata Koteswararao": "nilam.venkatakoteswararao@vitbhopal.ac.in",
+  "Dr. Palas Mandal": "palasmandal@vitbhopal.ac.in",
+  "Dr. Gargi Roy": "gargiroy@vitbhopal.ac.in",
+  "Dr. Devanand": "devanand@vitbhopal.ac.in",
+  "Dr. Abhishekh": "abhishekh@vitbhopal.ac.in",
+  "Dr. Adnan Abbasi": "adnanabbasi@vitbhopal.ac.in",
+  "Dr. Saurabh Kumar Maurya": "saurabhkumarmaurya@vitbhopal.ac.in",
+  "Ar. Kalyani Wankhede": "kalyanikeshaoraowankhede@vitbhopal.ac.in",
+  "Dr. Prasad Begde": "prasad.begde@vitbhopal.ac.in",
+  "Dr. Manisha Singh": "manisha.singh@vitbhopal.ac.in",
+  "Dr. Sharmila Joseph": "sharmila.joseph@vitbhopal.ac.in",
+  "Dr. Ajay Sharma": "ajaysharma@vitbhopal.ac.in",
+  "Dr. Juhi Yasmeen": "juhiyasmeen@vitbhopal.ac.in",
+  "Dr. Gobinda Ghosh": "gobindaghosh@vitbhopal.ac.in",
+  "Dr. A Balaji": "a.balaji@vitbhopal.ac.in",
+  "Dr. Hemant Kumar Nashine": "hemantkumar.nashine@vitbhopal.ac.in"
+};
+
+function normalizeKey(str) {
+  return (str || '')
+    .replace(/^(Dr\.|Prof\.|Mr\.|Ms\.|Mrs\.|Ar\.)\s*/gi, '')
+    .replace(/[^a-zA-Z0-9\s]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function tokenSortKey(str) {
+  return normalizeKey(str).split(' ').filter(Boolean).sort().join(' ');
+}
+
+const normEmailMap = new Map();
+const tokenEmailMap = new Map();
+
+for (const [name, email] of Object.entries(emailMap)) {
+  normEmailMap.set(normalizeKey(name), email);
+  tokenEmailMap.set(tokenSortKey(name), email);
+}
+
+const manualEmailAliases = {
+  "badla pawan babu": "bandlapavanbabu@vitbhopal.ac.in",
+  "dheeresh soni": "dheresh.soni@vitbhopal.ac.in",
+  "p narendra babu": "narendrababu.p@vitbhopal.ac.in",
+  "kalyani wankehde": "kalyanikeshaoraowankhede@vitbhopal.ac.in",
+  "ankush tharkar": "ankush.tharkar@vitbhopal.ac.in",
+  "subrata nath": "satyabratanath@vitbhopal.ac.in",
+  "venkateswara rao": "nilam.venkatakoteswararao@vitbhopal.ac.in",
+  "anju": "anju.shukla@vitbhopal.ac.in",
+  "siradujun": "sirajudeen.a@vitbhopal.ac.in",
+  "prasad begde": "prasad.begde@vitbhopal.ac.in",
+  "abhay vidyarthi": "abhay.vidyarthi@vitbhopal.ac.in",
+  "chandan behera": "chandank.behera@vitbhopal.ac.in",
+  "a balaji": "a.balaji@vitbhopal.ac.in",
+  "devaraju s": "devaraju.s@vitbhopal.ac.in",
+  "s devaraju": "devaraju.s@vitbhopal.ac.in",
+  "virenar kushwaha": "virendra.kushwah@vitbhopal.ac.in",
+  "virendra singh kushwah": "virendra.kushwah@vitbhopal.ac.in",
+  "deepak kimar": "deepak.kumar@vitbhopal.ac.in",
+  "manikandan sp": "manikandan.j@vitbhopal.ac.in",
+  "j manikandan": "manikandan.j@vitbhopal.ac.in",
+  "gk": "prashant.gk@vitbhopal.ac.in",
+  "prashant gk": "prashant.gk@vitbhopal.ac.in",
+  "abhishek shrivastav": "abhishek.shrivastava@vitbhopal.ac.in",
+  "abhishek shrivastava": "abhishek.shrivastava@vitbhopal.ac.in"
+};
+
+for (const [k, v] of Object.entries(manualEmailAliases)) {
+  normEmailMap.set(k, v);
+  tokenEmailMap.set(tokenSortKey(k), v);
+}
+
+function resolveEmail(name) {
+  const k1 = normalizeKey(name);
+  if (normEmailMap.has(k1)) return normEmailMap.get(k1);
+  const k2 = tokenSortKey(name);
+  if (tokenEmailMap.has(k2)) return tokenEmailMap.get(k2);
+  return null;
+}
+
+const roleMap = {
+  "dean.scope@vitbhopal.ac.in": "Dean, SCOPE",
+  "ed.cse@vitbhopal.ac.in": "Executive Director, CSE",
+  "dean.scai@vitbhopal.ac.in": "Dean, SCAI",
+  "dean.seee@vitbhopal.ac.in": "Dean, SEEE",
+  "dean.smec@vitbhopal.ac.in": "Dean, SMEC",
+  "deansoa@vitbhopal.ac.in": "Dean, School of Architecture",
+  "pc.bba@vitbhopal.ac.in": "Program Chair, BBA",
+  "pc.bhi@vitbhopal.ac.in": "Program Chair, Health Informatics"
+};
+
+const namedRoles = {
+  "pushpinder singh patheja": "Dean, SCOPE",
+  "s poonkuntran": "Executive Director / Professor, CSE",
+  "poonkuntran s": "Executive Director / Professor, CSE",
+  "pon harshavardhanan": "Dean, SCAI",
+  "m suresh": "Dean, SEEE",
+  "s balaguru": "Dean, SMEC",
+  "sheetal sharma": "Dean, School of Architecture",
+  "bhakti parashar": "Program Chair, BBA",
+  "abha trivedi": "Program Chair, Health Informatics",
+  "neha choubey": "Admissions Officer",
+  "yogesh shukla": "Admissions Officer",
+  "sdc team": "Software Development Cell",
+  "kalyani wankhede": "Assistant Professor (Architecture)",
+  "kalyani wankehde": "Assistant Professor (Architecture)"
+};
+
+function resolveRole(name, email, cabin) {
+  const norm = normalizeKey(name);
+  if (namedRoles[norm]) return namedRoles[norm];
+  if (email && roleMap[email.toLowerCase()]) return roleMap[email.toLowerCase()];
+  if (email && email.toLowerCase().startsWith('dean.')) return 'Dean';
+  if (email && email.toLowerCase().startsWith('pc.')) return 'Program Chair';
+  if (cabin && cabin.toLowerCase().includes('admission')) return 'Admissions Officer';
+  if (norm.includes('&')) return 'Faculty Members';
+  if (norm === 'sdc team') return 'Software Development Cell';
+  if (/^Ar\./i.test(name)) return 'Assistant Professor (Architecture)';
+  if (/^Dr\./i.test(name)) return 'Assistant Professor (Sr.)';
+  if (/^(Mr\.|Ms\.|Mrs\.)/i.test(name)) return 'Assistant Professor';
+  return 'Faculty Member';
+}
+
+function roleBadgeClass(role) {
+  if (/Dean|Executive Director/i.test(role)) return 'role-leadership';
+  if (/Program Chair|Chair/i.test(role)) return 'role-chair';
+  if (/Admissions|Software Development/i.test(role)) return 'role-admin';
+  return 'role-faculty';
+}
+
+const deptFullNames = {
+  "SCOPE": "School of Computing Science & Engineering",
+  "SCAI": "School of Computing Science, Engg. & AI",
+  "SEEE": "School of Electrical & Electronics Engineering",
+  "SMEC": "School of Mechanical Engineering",
+  "SASL": "School of Advanced Sciences & Languages",
+  "SOA": "School of Architecture",
+  "VBS": "VIT Business School",
+  "Admin": "Administration & Campus Cells"
+};
+
+const deptOverrides = {
+  // SOA - Architecture
+  "sheetal sharma": "SOA",
+  "kalyani wankhede": "SOA",
+  "kalyani wankehde": "SOA",
+
+  // VBS - Business School / Management
+  "bhakti parashar": "VBS",
+  "prasad begde": "VBS",
+  "manisha singh": "VBS",
+  "sharmila joseph": "VBS",
+  "ajay sharma": "VBS",
+  "juhi yasmeen": "VBS",
+
+  // SCAI - Artificial Intelligence & Computing
+  "pon harshavardhanan": "SCAI",
+  "gargi roy": "SCAI",
+  "devanand": "SCAI",
+  "abhishekh": "SCAI",
+  "adnan abbasi": "SCAI",
+  "saurabh kumar maurya": "SCAI",
+  "ranjitha kumar": "SCAI",
+  "abhinav kumar": "SCAI",
+  "nilam venkata koteswararao": "SCAI",
+  "palas mandal": "SCAI",
+
+  // SEEE - Electrical & Electronics Engineering
+  "m suresh": "SEEE",
+  "pallabi sarkar": "SEEE",
+  "deep chandra upadhyay": "SEEE",
+  "anirban bhowmick": "SEEE",
+  "narendra babu": "SEEE",
+  "rohit sharma": "SEEE",
+  "pushpdant jain": "SEEE",
+  "ankush d tharkar": "SEEE",
+  "prashant g k": "SEEE",
+  "abhishek shrivastava": "SEEE",
+  "shiv manjaree gopaliya": "SEEE",
+  "saurabh bhargava": "SEEE",
+
+  // SMEC - Mechanical Engineering
+  "s balaguru": "SMEC",
+  "trapti sharma": "SMEC",
+  "raghavendra mishra": "SMEC",
+  "a sirajudeen": "SMEC",
+  "abhay vidyarthi": "SMEC",
+  "om prakash pahari": "SMEC",
+  "ankur beohar": "SMEC",
+
+  // SASL - Advanced Sciences & Languages
+  "gobinda ghosh": "SASL",
+  "a balaji": "SASL",
+  "hemant kumar nashine": "SASL",
+  "sasmita padhy": "SASL",
+  "preetam suman": "SASL",
+  "chandan kumar behera": "SASL",
+  "sandip mal": "SASL",
+  "j manikandan": "SASL",
+  "kamlesh chandravanshi": "SASL",
+  "daood saleem": "SASL",
+  "lokesh malviya": "SASL",
+  "n b prakash": "SASL",
+  "bandla pavan babu": "SASL",
+  "suneet joshi": "SASL",
+  "komarasamy g": "SASL",
+  "anju shukla": "SASL",
+  "virendra singh kushwah": "SASL",
+  "bhupendra panchal": "SASL",
+  "g vishnuvarthanan": "SASL",
+  "abha sharma": "SASL",
+  "manoj kumar": "SASL",
+  "satyabrata nath": "SASL",
+  "pramod kumar bhatt": "SASL",
+  "venkat prasad padhy": "SASL",
+  "s devaraju": "SASL",
+  "paras jain": "SASL",
+  "a v r mayuri": "SASL",
+  "abha trivedi": "SASL",
+
+  // Admin / SDC
+  "sdc team": "Admin",
+  "neha choubey": "Admin",
+  "yogesh shukla": "Admin"
+};
+
+function resolveDepartment(name, email, role, cabin) {
+  const norm = normalizeKey(name);
+  if (deptOverrides[norm]) return deptOverrides[norm];
+
+  const em = (email || '').toLowerCase();
+  if (em.includes('dean.scope') || em.includes('ed.cse')) return 'SCOPE';
+  if (em.includes('dean.scai')) return 'SCAI';
+  if (em.includes('dean.seee')) return 'SEEE';
+  if (em.includes('dean.smec')) return 'SMEC';
+  if (em.includes('deansoa') || em.includes('arch')) return 'SOA';
+  if (em.includes('pc.bba') || em.includes('vbs')) return 'VBS';
+
+  const r = (role || '').toLowerCase();
+  if (r.includes('architecture') || /^Ar\./i.test(name)) return 'SOA';
+  if (r.includes('bba') || r.includes('business') || r.includes('management')) return 'VBS';
+  if (r.includes('sdc') || r.includes('admission') || (cabin && cabin.toLowerCase().includes('admission'))) return 'Admin';
+  if (r.includes('scai') || r.includes('artificial intelligence') || r.includes('data science')) return 'SCAI';
+  if (r.includes('seee') || r.includes('electrical') || r.includes('electronics')) return 'SEEE';
+  if (r.includes('smec') || r.includes('mechanical')) return 'SMEC';
+  if (r.includes('scope') || r.includes('cse') || r.includes('computing')) return 'SCOPE';
+
+  return 'SCOPE';
+}
+
+// Deduplication and normalization
+const map = new Map();
+rawD.forEach(item => {
+  const key = normalizeKey(item.n);
+  const email = resolveEmail(item.n);
+  const role = resolveRole(item.n, email, item.c);
+  const dept = resolveDepartment(item.n, email, role, item.c);
+  const deptName = deptFullNames[dept] || dept;
+
+  if (!map.has(key)) {
+    map.set(key, { ...item, e: email, role: role, dept: dept, deptName: deptName });
+  } else {
+    const existing = map.get(key);
+    // Prefer assigned cabin over missing/unassigned cabin
+    if ((!existing.c || existing.c === '-') && (item.c && item.c !== '-')) {
+      existing.c = item.c;
+    }
+    // Prefer existing phone number if available
+    if ((!existing.p || existing.p === '-') && (item.p && item.p !== '-')) {
+      existing.p = item.p;
+    }
+    if (!existing.e && email) {
+      existing.e = email;
+    }
+    if ((existing.role === 'Faculty Member' || !existing.role) && role) {
+      existing.role = role;
+    }
+    if ((!existing.dept || existing.dept === 'SCOPE') && dept !== 'SCOPE') {
+      existing.dept = dept;
+      existing.deptName = deptName;
+    }
+  }
+});
+
+const D = Array.from(map.values());
+
+// Sort alphabetical by clean name
+D.sort((a,b) => normalizeKey(a.n).localeCompare(normalizeKey(b.n)));
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function initials(n){return (n||'').replace(/^(Dr\.|Prof\.|Mr\.|Ms\.|Mrs\.|Ar\.)\s*/i,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('') || 'VIT'}
+function phones(p){return(!p||p==='-')?[]:p.split('/').map(s=>s.trim()).filter(Boolean)}
+function block(c){if(!c||c==='-'||c==='Admission office')return'misc';if(c.startsWith('AB01')||c.startsWith('AB-01'))return'AB01';if(c.startsWith('AB02')||c.startsWith('AB-02'))return'AB02';return'misc'}
+
+function copyValue(val, btn, type, event) {
+  if (event) event.stopPropagation();
+  if (!val || val === '-') return;
+
+  function onSuccess() {
+    if (btn) {
+      btn.classList.add('copied');
+      const orig = btn.innerHTML;
+      btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` + (btn.classList.contains('mini-copy') ? '' : '<span>Copied!</span>');
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.classList.remove('copied');
+      }, 1600);
+    }
+    showToast('Copied ' + (type || 'text') + ': ' + val);
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(val).then(onSuccess).catch(() => fallbackCopy(val, onSuccess));
+  } else {
+    fallbackCopy(val, onSuccess);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    cb();
+  } catch (e) {
+    prompt('Copy to clipboard:', text);
+  }
+}
+
+function showToast(msg) {
+  const c = document.getElementById('toastContainer');
+  if (!c) return;
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>${esc(msg)}</span>`;
+  c.appendChild(t);
+  setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateY(10px)';
+    t.style.transition = 'all 0.3s ease';
+    setTimeout(() => t.remove(), 300);
+  }, 2200);
+}
+
+function mkCard(f, i) {
+  const ph = phones(f.p), bl = block(f.c), hasCabin = f.c && f.c !== '-';
+  const hasEmail = f.e && f.e !== '-';
+
+  let phHTML;
+  if (!ph.length) {
+    phHTML = '<span class="info-na">Not available</span>';
+  } else if (ph.length === 1) {
+    phHTML = `
+      <div class="action-row">
+        <a href="tel:${esc(ph[0])}" class="info-value" title="Call ${esc(ph[0])}">${esc(ph[0])}</a>
+        <button class="copy-btn" onclick="copyValue('${esc(ph[0])}', this, 'Phone', event)" title="Copy Phone Number">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>`;
+  } else {
+    phHTML = `
+      <div class="phone-chips">
+        ${ph.map(p => `
+          <div class="phone-chip-group">
+            <a href="tel:${esc(p)}" title="Call ${esc(p)}">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.58 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l1.9-1.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              ${esc(p)}
+            </a>
+            <button class="mini-copy" onclick="copyValue('${esc(p)}', this, 'Phone', event)" title="Copy ${esc(p)}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  let emailHTML;
+  if (!hasEmail) {
+    emailHTML = '<span class="info-na">Not available</span>';
+  } else {
+    emailHTML = `
+      <div class="action-row">
+        <a href="mailto:${esc(f.e)}" class="email-link" title="Send email to ${esc(f.e)}">${esc(f.e)}</a>
+        <button class="copy-btn" onclick="copyValue('${esc(f.e)}', this, 'Email', event)" title="Copy Email Address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>`;
+  }
+
+  const tagClass = bl === 'AB01' ? 'tag-blue' : bl === 'AB02' ? 'tag-gold' : 'tag-gray';
+  const tagLabel = bl === 'AB01' ? 'AB-01' : bl === 'AB02' ? 'AB-02' : 'Other';
+  const rClass = roleBadgeClass(f.role);
+  const deptClass = `dept-${(f.dept || 'scope').toLowerCase()}`;
+  const avatarClass = rClass === 'role-leadership' ? 'avatar-leadership' :
+                      rClass === 'role-chair' ? 'avatar-chair' :
+                      rClass === 'role-admin' ? 'avatar-admin' : 'avatar-default';
+
+  const el = document.createElement('div');
+  el.className = 'faculty-card';
+  el.innerHTML = `
+    <div class="card-top">
+      <div class="card-avatar ${avatarClass}">${esc(initials(f.n))}</div>
+      <div class="card-meta">
+        <h2 class="card-name">${esc(f.n)}</h2>
+        <div class="card-badges">
+          <span class="dept-badge ${deptClass}" title="${esc(f.deptName || f.dept)}">${esc(f.dept || 'SCOPE')}</span>
+          <span class="role-badge ${rClass}">${esc(f.role)}</span>
+          <span class="tag ${tagClass}">${tagLabel}</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-info">
+      <div class="info-row">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+        <div class="info-body">
+          <div class="info-label">School / Department</div>
+          <div class="info-value"><span class="dept-label-pill">${esc(f.deptName || f.dept)}</span></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <div class="info-body">
+          <div class="info-label">Cabin</div>
+          <div class="action-row">
+            <div class="info-value">${hasCabin ? `<span class="cabin-pill">${esc(f.c)}</span>` : '<span class="info-na">Not assigned</span>'}</div>
+            ${hasCabin ? `<button class="copy-btn" onclick="copyValue('${esc(f.c)}', this, 'Cabin', event)" title="Copy Cabin Location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button>` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <div class="info-body">
+          <div class="info-label">Email</div>
+          ${emailHTML}
+        </div>
+      </div>
+      <div class="info-row">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.58 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l1.9-1.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div class="info-body">
+          <div class="info-label">Phone</div>
+          ${phHTML}
+        </div>
+      </div>
+    </div>`;
+  el.style.animationDelay = `${i * 28}ms`;
+  return el;
+}
+
+const PER = 30;
+let pg = 1, filt = 'all', q = '';
+
+function filtered() {
+  return D.filter(f => {
+    const bl = block(f.c);
+    const mf = filt === 'all' ? true :
+               filt === 'phone' ? (f.p && f.p !== '-') :
+               filt === 'email' ? (f.e && f.e !== '-') :
+               (filt === 'AB01' || filt === 'AB02' || filt === 'misc') ? (bl === filt) :
+               (f.dept === filt);
+    const qLower = q.toLowerCase();
+    const mq = !q ||
+      f.n.toLowerCase().includes(qLower) ||
+      (f.c || '').toLowerCase().includes(qLower) ||
+      (f.p || '').toLowerCase().includes(qLower) ||
+      (f.e || '').toLowerCase().includes(qLower) ||
+      (f.role || '').toLowerCase().includes(qLower) ||
+      (f.dept || '').toLowerCase().includes(qLower) ||
+      (f.deptName || '').toLowerCase().includes(qLower);
+    return mf && mq;
+  });
+}
+
+const grid = document.getElementById('grid'),
+  empty = document.getElementById('empty'),
+  vcEl = document.getElementById('vc'),
+  tcEl = document.getElementById('tc'),
+  pgnEl = document.getElementById('pgn'),
+  si = document.getElementById('searchInput'),
+  cb = document.getElementById('clearBtn'),
+  resetBtn = document.getElementById('resetBtn');
+
+function resetFilters() {
+  si.value = '';
+  q = '';
+  cb.classList.remove('visible');
+  document.querySelectorAll('.filter-tab').forEach(x => x.classList.toggle('active', x.dataset.f === 'all'));
+  filt = 'all';
+  pg = 1;
+  render();
+}
+
+function render() {
+  grid.querySelectorAll('.faculty-card').forEach(c => c.remove());
+  const fd = filtered(), tot = Math.ceil(fd.length / PER), sl = fd.slice((pg - 1) * PER, pg * PER);
+  tcEl.textContent = D.length;
+  vcEl.textContent = fd.length;
+  empty.classList.toggle('visible', !fd.length);
+
+  const filterLabelEl = document.getElementById('activeFilterLabel');
+  if (filterLabelEl) {
+    if (filt !== 'all') {
+      const activeTab = document.querySelector(`.filter-tab[data-f="${filt}"]`);
+      const labelText = activeTab ? activeTab.innerText.trim().replace(/\s+/g, ' ') : filt;
+      filterLabelEl.textContent = `· Filter: ${labelText}`;
+      filterLabelEl.style.display = 'inline';
+    } else {
+      filterLabelEl.style.display = 'none';
+    }
+  }
+
+  if (resetBtn) {
+    resetBtn.style.display = (q.length > 0 || filt !== 'all') ? 'inline-block' : 'none';
+  }
+
+  sl.forEach((f, i) => {
+    const c = mkCard(f, i);
+    c.classList.add('visible');
+    grid.insertBefore(c, empty);
+  });
+
+  // pagination
+  pgnEl.innerHTML = '';
+  if (tot <= 1) return;
+  const btn = (lbl, p, act, dis) => {
+    const b = document.createElement('button');
+    b.className = 'page-btn' + (act ? ' active' : '');
+    b.textContent = lbl;
+    b.disabled = dis;
+    if (!dis) b.onclick = () => { pg = p; render(); };
+    return b;
+  };
+  pgnEl.appendChild(btn('←', pg - 1, false, pg === 1));
+  const ps = [];
+  if (tot <= 7) {
+    for (let i = 1; i <= tot; i++) ps.push(i);
+  } else {
+    ps.push(1);
+    if (pg > 3) ps.push('…');
+    for (let i = Math.max(2, pg - 1); i <= Math.min(tot - 1, pg + 1); i++) ps.push(i);
+    if (pg < tot - 2) ps.push('…');
+    ps.push(tot);
+  }
+  ps.forEach(p => {
+    if (p === '…') {
+      const s = document.createElement('span');
+      s.className = 'page-ellipsis';
+      s.textContent = '…';
+      pgnEl.appendChild(s);
+    } else {
+      pgnEl.appendChild(btn(p, p, p === pg, false));
+    }
+  });
+  pgnEl.appendChild(btn('→', pg + 1, false, pg === tot));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+si.addEventListener('input', () => {
+  q = si.value.toLowerCase();
+  pg = 1;
+  render();
+  cb.classList.toggle('visible', q.length > 0);
+});
+
+cb.addEventListener('click', () => {
+  si.value = '';
+  q = '';
+  pg = 1;
+  render();
+  cb.classList.remove('visible');
+  si.focus();
+});
+
+si.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    si.value = '';
+    q = '';
+    pg = 1;
+    render();
+    cb.classList.remove('visible');
+  }
+});
+
+window.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== si) {
+    e.preventDefault();
+    si.focus();
+    si.select();
+  }
+});
+
+document.querySelectorAll('.filter-tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.filter-tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    filt = t.dataset.f;
+    pg = 1;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>

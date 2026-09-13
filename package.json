@@ -1,0 +1,27 @@
+{
+  "name": "vit-teacher",
+  "version": "1.0.0",
+  "description": "Faculty Directory for VIT Bhopal University",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "echo 'Build successful' && exit 0",
+    "start": "node server.js",
+    "lint": "node -c server.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Saurabh1616/vit-teacher.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Saurabh1616/vit-teacher/issues"
+  },
+  "homepage": "https://github.com/Saurabh1616/vit-teacher#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
