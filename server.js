@@ -16,6 +16,9 @@ app.get(['/api/health', '/healthz', '/_ah/health'], (req, res) => {
   res.status(200).json({ status: 'ok', uptime: process.uptime() });
 });
 
+// Portraits. On Vercel the public folder is served by the CDN before reaching this app
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
+
 // Serve static assets from project root
 app.use(express.static(__dirname, {
   index: 'index.html',
