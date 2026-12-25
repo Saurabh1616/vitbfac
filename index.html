@@ -3,3294 +3,1058 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faculty Directory — VIT Bhopal</title>
-  <meta name="description" content="Faculty Directory for VIT Bhopal University" />
-  <meta property="og:title" content="Faculty Directory — VIT Bhopal" />
-  <meta property="og:description" content="Faculty Directory for VIT Bhopal University" />
+  <title>VIT Bhopal faculty directory: cabins, phones and emails</title>
+  <meta name="description" content="Find where any VIT Bhopal faculty member sits. Search by name, cabin, school or phone, and see the floor light up." />
+  <meta property="og:title" content="VIT Bhopal faculty directory" />
+  <meta property="og:description" content="Find where any VIT Bhopal faculty member sits, floor by floor." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vitbfac.vercel.app/" />
+  <meta name="theme-color" content="#bfe2ff" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232236c9'/%3E%3Cpath d='M7 7h7v7H7z' fill='%23ffc93c'/%3E%3Cpath d='M18 7h7v7h-7z' fill='%23ff7f5c'/%3E%3Cpath d='M7 18h7v7H7z' fill='%2367d0f5'/%3E%3Cpath d='M18 18h7v7h-7z' fill='%23fff' opacity='.25'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <style>
     :root {
-      /* Warm Architectural Non-White Canvas (Zero Glare) */
-      --bg-base: #ede8df;
-      --bg-card: #f8f5ee;
-      --bg-card-hover: #fcfaf5;
-      --bg-subtle: #e3dcd0;
-      --bg-input: #fbf9f4;
+      --ink: #0d1650;
+      --ink-2: #47508a;
+      --sky: #bfe2ff;
+      --ground: #f3f8ff;
+      --panel: #ffffff;
+      --line: #cddcf3;
+      --cobalt: #2236c9;
+      --wall: #2236c9;
+      --wall-2: #1b2ba8;
+      --pane: #3d52e6;
+      --on-wall: #ffffff;
+      --field: #ffffff;
+      --lift: 0 14px 30px -14px rgba(20, 40, 140, .38);
 
-      /* Warm Sandstone Borders */
-      --border: #d7cfc1;
-      --border-subtle: #e4ddd1;
-      --border-hover: #b8ad9c;
-      --border-focus: #1d4ed8;
-
-      /* Primary Brand / Navy / Sapphire */
-      --brand-dark: #19202e;        /* Deep obsidian navy */
-      --brand-blue: #1d4ed8;        /* Royal sapphire blue */
-      --brand-blue-hover: #1e40af;
-      --brand-blue-light: #eff6ff;
-      --brand-blue-border: #bfdbfe;
-
-      /* Department Colors & Palette */
-      --dept-scope-text: #1d4ed8;
-      --dept-scope-bg: #eef4ff;
-      --dept-scope-border: #bfdbfe;
-
-      --dept-scai-text: #6d28d9;
-      --dept-scai-bg: #f5f3ff;
-      --dept-scai-border: #ddd6fe;
-
-      --dept-seee-text: #0f766e;
-      --dept-seee-bg: #f0fdfa;
-      --dept-seee-border: #99f6e4;
-
-      --dept-smec-text: #b45309;
-      --dept-smec-bg: #fffbeb;
-      --dept-smec-border: #fde68a;
-
-      --dept-sasl-text: #be185d;
-      --dept-sasl-bg: #fdf2f8;
-      --dept-sasl-border: #fbcfe8;
-
-      --dept-soa-text: #c2410c;
-      --dept-soa-bg: #fff7ed;
-      --dept-soa-border: #fed7aa;
-
-      --dept-vbs-text: #047857;
-      --dept-vbs-bg: #ecfdf5;
-      --dept-vbs-border: #a7f3d0;
-
-      --dept-admin-text: #334155;
-      --dept-admin-bg: #f1f5f9;
-      --dept-admin-border: #cbd5e1;
-
-      /* Typography & Text */
-      --text-primary: #1c1917;      /* Stone 900 */
-      --text-secondary: #44403c;    /* Stone 700 */
-      --text-muted: #78716c;        /* Stone 500 */
-      --text-light: #a8a29e;        /* Stone 400 */
-
-      /* Shadows */
-      --shadow-sm: 0 1px 2px 0 rgba(28, 25, 23, 0.04);
-      --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.04), 0 4px 14px -2px rgba(28, 25, 23, 0.05);
-      --shadow-hover: 0 12px 26px -4px rgba(28, 25, 23, 0.09), 0 4px 8px -2px rgba(28, 25, 23, 0.04);
-
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --radius-full: 9999px;
-      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      /* One colour per floor, used on the buildings and on every door plate */
+      --f0: #ffc93c;
+      --f1: #ff8a66;
+      --f2: #ff9ccb;
+      --f3: #8edb6b;
+      --f4: #67d0f5;
+      --f5: #bda2ff;
+      --fx: #d5def0;
+      --on-floor: #0d1650;
     }
+    [data-theme="night"] {
+      --ink: #eef2ff;
+      --ink-2: #aab6e8;
+      --sky: #151d63;
+      --ground: #0d1344;
+      --panel: #1a2368;
+      --line: #313c8c;
+      --cobalt: #a9b8ff;
+      --wall: #2c3dbd;
+      --wall-2: #2433a3;
+      --pane: #3a4bcd;
+      --field: #0d1344;
+      --fx: #7f8cc4;
+      --lift: 0 14px 30px -12px rgba(0, 0, 0, .6);
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      min-height: 100vh;
-      line-height: 1.6;
-      background-image:
-        radial-gradient(ellipse 70% 45% at 50% -5%, rgba(29, 78, 216, 0.04) 0%, transparent 60%),
-        radial-gradient(circle at 92% 90%, rgba(180, 83, 9, 0.03) 0%, transparent 40%),
-        linear-gradient(180deg, #f1ede5 0%, #ece6dc 100%);
-      background-attachment: fixed;
-    }
-    .site-header {
-      text-align: center;
-      padding: 52px 24px 26px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      border-radius: var(--radius-full);
-      padding: 5px 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-blue);
-      margin-bottom: 16px;
-      opacity: 0;
-      animation: fadeUp 0.5s 0.1s forwards;
-    }
-    .badge-icon {
-      width: 13px;
-      height: 13px;
-      color: var(--brand-blue);
-    }
-    .header-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.3rem, 5.2vw, 3.6rem);
-      font-weight: 800;
-      line-height: 1.12;
-      color: var(--text-primary);
-      letter-spacing: -0.035em;
-      opacity: 0;
-      animation: fadeUp 0.5s 0.2s forwards;
-    }
-    .header-title span {
-      color: var(--brand-blue);
-      font-weight: 800;
-      font-style: normal;
-    }
-    .header-subtitle {
-      margin-top: 10px;
-      font-size: 14.5px;
-      color: var(--text-muted);
-      font-weight: 400;
-      opacity: 0;
-      animation: fadeUp 0.5s 0.3s forwards;
-    }
-    .header-subtitle strong {
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-    .search-wrapper {
-      max-width: 620px;
-      margin: 26px auto 0;
-      padding: 0 12px;
-      opacity: 0;
-      animation: fadeUp 0.5s 0.4s forwards;
-    }
-    .search-inner {
-      position: relative;
-      display: flex;
-      align-items: center;
-      background: var(--bg-input);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 3px 12px rgba(28, 25, 23, 0.04);
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-    .search-inner:focus-within {
-      border-color: var(--brand-blue);
-      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1), 0 4px 16px rgba(28, 25, 23, 0.06);
-    }
-    .search-icon {
-      position: absolute;
-      left: 16px;
-      width: 18px;
-      height: 18px;
-      color: var(--text-muted);
-      pointer-events: none;
-      transition: color var(--transition);
-    }
-    .search-inner:focus-within .search-icon {
-      color: var(--brand-blue);
-    }
-    .search-input {
-      width: 100%;
-      padding: 14px 68px 14px 48px;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14.5px;
-      font-weight: 500;
-      outline: none;
-    }
-    .search-input::placeholder {
-      color: var(--text-light);
-      font-weight: 400;
-    }
-    .search-kbd {
-      position: absolute;
-      right: 42px;
-      padding: 2px 7px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      pointer-events: none;
-      line-height: 1.2;
-    }
-    .search-clear {
-      position: absolute;
-      right: 14px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 14px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-      transition: all var(--transition);
-    }
-    .search-clear:hover {
-      background: var(--border-hover);
-      color: var(--text-primary);
-    }
-    .search-clear.visible {
-      display: flex;
-    }
-
-    /* Filters Section */
-    .filters-panel {
-      max-width: 1200px;
-      margin: 22px auto 0;
-      padding: 0 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      opacity: 0;
-      animation: fadeUp 0.5s 0.5s forwards;
-    }
-    .filter-category-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 0 4px;
-    }
-    .filter-category-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-    }
-    .filter-category-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .filter-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .dept-filter-tabs {
-      justify-content: flex-start;
-    }
-    .secondary-filter-tabs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 4px;
-    }
-    .filter-inline-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-right: 2px;
-    }
-    .filter-inline-sep {
-      width: 1px;
-      height: 18px;
-      background: var(--border);
-      margin: 0 6px;
-    }
-    .filter-tab {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: var(--shadow-sm);
-      transition: all var(--transition);
-      white-space: nowrap;
-    }
-    .filter-tab.sub-tab {
-      font-size: 11.5px;
-      padding: 5px 12px;
-      font-weight: 500;
-    }
-    .filter-tab:hover {
-      border-color: var(--border-hover);
-      color: var(--text-primary);
-      background: var(--bg-card-hover);
-      transform: translateY(-1px);
-    }
-    .filter-tab.active {
-      background: var(--brand-dark);
-      border-color: var(--brand-dark);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(25, 32, 46, 0.22);
-    }
-    .filter-tab.active .tab-indicator {
-      box-shadow: 0 0 0 2px rgba(255,255,255,0.45);
-    }
-    .tab-indicator {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .dept-ind-scope { background: #2563eb; }
-    .dept-ind-scai { background: #7c3aed; }
-    .dept-ind-seee { background: #0d9488; }
-    .dept-ind-smec { background: #d97706; }
-    .dept-ind-sasl { background: #e11d48; }
-    .dept-ind-soa { background: #ea580c; }
-    .dept-ind-vbs { background: #059669; }
-    .dept-ind-admin { background: #64748b; }
-    .tab-blue { background: #0284c7; }
-    .tab-gold { background: #d97706; }
-    .tab-gray { background: #64748b; }
-
-    /* Department badges on cards */
-    .dept-badge {
-      display: inline-flex;
-      align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      border-radius: 5px;
-      padding: 2px 6px;
-      line-height: 1.35;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-    .dept-scope { color: var(--dept-scope-text); background: var(--dept-scope-bg); border: 1px solid var(--dept-scope-border); }
-    .dept-scai { color: var(--dept-scai-text); background: var(--dept-scai-bg); border: 1px solid var(--dept-scai-border); }
-    .dept-seee { color: var(--dept-seee-text); background: var(--dept-seee-bg); border: 1px solid var(--dept-seee-border); }
-    .dept-smec { color: var(--dept-smec-text); background: var(--dept-smec-bg); border: 1px solid var(--dept-smec-border); }
-    .dept-sasl { color: var(--dept-sasl-text); background: var(--dept-sasl-bg); border: 1px solid var(--dept-sasl-border); }
-    .dept-soa { color: var(--dept-soa-text); background: var(--dept-soa-bg); border: 1px solid var(--dept-soa-border); }
-    .dept-vbs { color: var(--dept-vbs-text); background: var(--dept-vbs-bg); border: 1px solid var(--dept-vbs-border); }
-    .dept-admin { color: var(--dept-admin-text); background: var(--dept-admin-bg); border: 1px solid var(--dept-admin-border); }
-
-    .dept-label-pill {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-
-    /* Stats Bar */
-    .stats-bar {
-      max-width: 1200px;
-      margin: 20px auto 0;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .stats-count {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-    .stats-count span {
-      color: var(--brand-blue);
-      font-weight: 600;
-    }
-    .active-filter-label {
-      color: var(--brand-blue);
-      font-weight: 600;
-      margin-left: 4px;
-    }
-    .stats-divider {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .stats-reset-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      color: var(--text-muted);
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: all var(--transition);
-      display: none;
-    }
-    .stats-reset-btn:hover {
-      border-color: var(--brand-blue);
-      color: var(--brand-blue);
-      background: var(--bg-card-hover);
-    }
-
-    /* Cards Grid */
-    .directory-grid {
-      max-width: 1200px;
-      margin: 20px auto 70px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 18px;
-    }
-    .faculty-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px 18px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-      opacity: 0;
-      transform: translateY(12px);
-      display: flex;
-      flex-direction: column;
-    }
-    .faculty-card.visible {
-      animation: cardReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .faculty-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
-      opacity: 0;
-      transition: opacity var(--transition);
-    }
-    .faculty-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hover);
-      box-shadow: var(--shadow-hover);
-      background: var(--bg-card-hover);
-    }
-    .faculty-card:hover::before {
-      opacity: 1;
-    }
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .card-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Syne', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      flex-shrink: 0;
-      transition: transform var(--transition);
-    }
-    .faculty-card:hover .card-avatar {
-      transform: scale(1.04);
-    }
-    .avatar-default {
-      background: var(--brand-blue-light);
-      border: 1.5px solid var(--brand-blue-border);
-      color: var(--brand-blue);
-    }
-    .avatar-leadership {
-      background: #fef3c7;
-      border: 1.5px solid #fde68a;
-      color: #b45309;
-    }
-    .avatar-chair {
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      color: #1e40af;
-    }
-    .avatar-admin {
-      background: #ecfdf5;
-      border: 1.5px solid #a7f3d0;
-      color: #059669;
-    }
-    .card-meta {
-      flex: 1;
-      min-width: 0;
-    }
-    .card-name {
-      font-family: 'Syne', sans-serif;
+      font-family: Overpass, "Segoe UI", system-ui, sans-serif;
       font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.28;
-      margin-bottom: 6px;
-      word-break: break-word;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--ground);
+      transition: background-color .5s, color .3s;
     }
-    .card-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    a { color: inherit; }
+    svg { display: block; }
+    :focus-visible { outline: 3px solid #ff5c38; outline-offset: 2px; }
+    .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+    /* ---------- Hero: the campus ---------- */
+    .hero { background: var(--sky); position: relative; overflow: hidden; transition: background-color .5s; }
+    .bar { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; position: relative; z-index: 2; }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
+    .bar-actions { display: flex; gap: 8px; }
+    .bar-btn {
+      height: 44px; padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      display: inline-flex; align-items: center; gap: 8px; transition: background-color .2s;
     }
-    .role-badge {
-      display: inline-flex;
-      align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      border-radius: 5px;
-      padding: 2px 7px;
-      line-height: 1.35;
-      white-space: nowrap;
+    .bar-btn:hover { background: color-mix(in srgb, var(--panel) 55%, transparent); }
+    .bar-btn[aria-pressed="true"] { background: var(--panel); }
+
+    .orb {
+      position: absolute; width: 92px; height: 92px; border-radius: 50%; background: var(--f0);
+      left: calc(50% - 176px); top: 84px; transition: background-color .5s, box-shadow .5s;
     }
-    .role-leadership {
-      color: #92400e;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
+    [data-theme="night"] .orb { background: transparent; box-shadow: inset -20px -10px 0 0 #f4f1ff; }
+
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: end; position: relative; }
+    .pitch { align-self: center; padding: 28px 0 64px; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.1rem); font-weight: 900; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
+    .pitch p { margin-top: 18px; font-size: 18px; max-width: 36ch; }
+
+    .campus { display: grid; grid-template-columns: 21fr 13fr; gap: 22px; align-items: end; padding-top: 20px; }
+    .block { transform-origin: bottom; }
+    .roof { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 7px; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+    .roof small { font-weight: 600; font-size: 14px; color: var(--ink-2); }
+    [data-theme="night"] .roof small { color: var(--ink-2); }
+    .floors { background: var(--wall); border-radius: 8px 8px 0 0; padding: 8px 8px 0; transition: background-color .5s; }
+    .floor {
+      width: 100%; display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 6px;
+      padding: 6px 6px 6px 2px; border-radius: 6px; color: var(--on-wall); text-align: left; transition: background-color .2s;
     }
-    .role-chair {
-      color: #1e40af;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
+    .floor:hover { background: var(--wall-2); }
+    .floor[aria-pressed="true"] { background: var(--ink); }
+    [data-theme="night"] .floor[aria-pressed="true"] { background: #0a0f3a; }
+    .floor-no { font-weight: 800; font-size: 15px; text-align: center; line-height: 1; padding-top: 2px; }
+    .panes { display: grid; gap: 4px; }
+    .ab1 .panes { grid-template-columns: repeat(21, 1fr); }
+    .ab2 .panes { grid-template-columns: repeat(12, 1fr); }
+    .pane { height: 15px; border-radius: 2px; background: var(--pane); transition: background-color .28s; }
+    .pane.on { background: var(--fc); }
+    .pane:hover { outline: 2px solid #fff; }
+    .floors .door { height: 20px; margin: 6px auto 0; width: 46px; border-radius: 5px 5px 0 0; background: var(--wall-2); }
+    .street { height: 14px; background: var(--ink); position: relative; }
+    [data-theme="night"] .street { background: #0a0f3a; }
+    .tip {
+      position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: var(--ground); padding: 6px 10px 5px;
+      border-radius: 6px; font-size: 14px; font-weight: 700; line-height: 1.25; white-space: nowrap; opacity: 0; transition: opacity .12s; left: 0; top: 0;
     }
-    .role-admin {
-      color: #065f46;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+
+    /* ---------- Search and filters ---------- */
+    .tools { position: sticky; top: 0; z-index: 20; background: var(--ground); padding: 18px 0 12px; transition: background-color .5s; }
+    .tools.stuck { box-shadow: 0 1px 0 var(--line); }
+    .search { position: relative; }
+    .search .icon { position: absolute; left: 20px; top: 50%; translate: 0 -50%; width: 24px; height: 24px; pointer-events: none; }
+    .search input {
+      width: 100%; height: 64px; padding: 4px 64px 0 58px; border-radius: 14px; border: 2px solid var(--ink); background: var(--field);
+      font-size: 20px; font-weight: 600; appearance: none; transition: box-shadow .2s, border-color .2s;
     }
-    .role-faculty {
-      color: #475569;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+    [data-theme="night"] .search input { border-color: var(--cobalt); }
+    .search input::placeholder { color: var(--ink-2); font-weight: 500; opacity: 1; }
+    .search input::-webkit-search-cancel-button { display: none; }
+    .search input:focus { outline: 0; box-shadow: 0 0 0 5px color-mix(in srgb, var(--cobalt) 28%, transparent); }
+    .search kbd, .clear { position: absolute; right: 12px; top: 50%; translate: 0 -50%; }
+    .search kbd { font: inherit; font-weight: 700; font-size: 15px; border: 1.5px solid var(--line); border-radius: 7px; padding: 3px 11px 1px; right: 18px; color: var(--ink-2); }
+    .clear { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; }
+    .clear .icon { position: static; translate: none; width: 20px; height: 20px; }
+    .clear:hover { background: var(--line); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .chip {
+      height: 40px; padding: 2px 14px 0; border-radius: 9px; background: var(--panel); border: 1.5px solid var(--line); font-weight: 700; font-size: 15px;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: border-color .2s, background-color .2s, color .2s;
     }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      border-radius: 5px;
-      padding: 2px 7px;
-      white-space: nowrap;
+    .chip span { font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .chip:hover { border-color: var(--cobalt); }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+    .chip[aria-pressed="true"] span { color: inherit; opacity: .75; }
+    .chips .gap { width: 1.5px; height: 24px; background: var(--line); margin-inline: 4px; }
+
+    .status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 0 18px; min-height: 58px; }
+    .status p { font-size: 17px; font-weight: 700; }
+    .status button { font-weight: 700; color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+    .status label { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 15px; }
+    .status select { height: 40px; border-radius: 9px; border: 1.5px solid var(--line); background: var(--panel); padding: 2px 8px 0; font-weight: 700; color: var(--ink); }
+
+    /* ---------- Door plates ---------- */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+    .plate {
+      position: relative; display: grid; grid-template-columns: 116px minmax(0, 1fr); min-height: 142px; border-radius: 10px;
+      background: var(--panel); overflow: hidden; border: 1.5px solid var(--line); transition: box-shadow .22s, border-color .22s, background-color .5s;
     }
-    .tag-blue {
-      color: #0369a1;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
+    .plate:hover { box-shadow: var(--lift); border-color: var(--fc); }
+    .plate-side { background: var(--fc); color: var(--on-floor); padding: 14px 10px 10px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .room { font-weight: 900; font-size: 25px; line-height: 1; letter-spacing: -.035em; overflow-wrap: anywhere; }
+    .room.long { font-size: 18px; letter-spacing: -.02em; line-height: 1.1; }
+    .where { font-size: 14px; font-weight: 600; line-height: 1.25; }
+    .plate-main { padding: 14px 10px 8px 16px; display: flex; flex-direction: column; min-width: 0; }
+    .plate h2 { font-size: 18px; line-height: 1.2; font-weight: 800; letter-spacing: -.012em; padding-right: 36px; }
+    .plate h2 button { text-align: left; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
+    .plate h2 button::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+    .plate h2 button:focus-visible { outline: 0; }
+    .plate:has(h2 button:focus-visible) { outline: 3px solid #ff5c38; outline-offset: 2px; }
+    .plate mark, .sheet mark { background: var(--f0); color: #0d1650; border-radius: 2px; }
+    .sub { color: var(--ink-2); font-size: 15px; line-height: 1.3; margin-top: 4px; }
+    .quick { margin-top: auto; padding-top: 8px; display: flex; gap: 4px; margin-left: -10px; position: relative; pointer-events: none; }
+    .quick > * { pointer-events: auto; }
+    .act {
+      height: 40px; padding: 2px 10px 0; border-radius: 8px; display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700;
+      text-decoration: none; color: var(--cobalt); transition: background-color .18s;
     }
-    .tag-gold {
-      color: #854d0e;
-      background: #fffbeb;
-      border: 1px solid #fef08a;
+    .act .icon { width: 17px; height: 17px; margin-top: -2px; }
+    .act:hover { background: color-mix(in srgb, var(--cobalt) 14%, transparent); }
+    .none { font-size: 15px; color: var(--ink-2); padding: 9px 10px; }
+    .star { position: absolute; right: 4px; top: 5px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; color: var(--ink-2); }
+    .star:hover { color: var(--ink); }
+    .star[aria-pressed="true"] { color: var(--ink); }
+    .star[aria-pressed="true"] .icon { fill: var(--f0); }
+
+    .more { display: flex; margin: 28px auto 0; height: 52px; padding: 3px 26px 0; align-items: center; border-radius: 12px; background: var(--cobalt); color: var(--ground); font-weight: 800; font-size: 17px; }
+    .more:hover { filter: brightness(1.1); }
+    .empty { padding: 40px 0 20px; max-width: 46ch; }
+    .empty h2 { font-size: 28px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+    .empty p { margin: 10px 0 18px; color: var(--ink-2); font-size: 17px; }
+
+    footer { margin-top: 72px; border-top: 1.5px solid var(--line); padding: 26px 0 40px; color: var(--ink-2); font-size: 15px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+    footer a { font-weight: 700; color: var(--ink); text-underline-offset: 3px; }
+
+    /* ---------- Person sheet ---------- */
+    .sheet {
+      position: fixed; inset: 0 0 0 auto; width: min(470px, 100%); height: 100dvh; max-height: none; max-width: none; border: 0; background: var(--panel); color: var(--ink);
+      margin: 0; overflow: auto; overscroll-behavior: contain;
     }
-    .tag-gray {
-      color: #475569;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-    }
-    .card-divider {
-      height: 1px;
-      background: var(--border-subtle);
-      margin: 12px 0 14px;
-    }
-    .card-info {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      flex: 1;
-    }
-    .info-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .info-icon {
-      width: 15px;
-      height: 15px;
-      color: var(--text-light);
-      flex-shrink: 0;
-      margin-top: 2px;
-      transition: color var(--transition);
-    }
-    .faculty-card:hover .info-icon {
-      color: var(--brand-blue);
-    }
-    .info-body {
-      flex: 1;
-      min-width: 0;
-    }
-    .info-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 2px;
-      font-weight: 600;
-    }
-    .info-value {
-      font-size: 13px;
-      color: var(--text-secondary);
-      word-break: break-word;
-      line-height: 1.4;
-      font-weight: 500;
-    }
-    .cabin-pill {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 1px 7px;
-    }
-    .info-na {
-      font-size: 12px;
-      color: var(--text-light);
-      font-style: italic;
-    }
-    .action-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-    }
-    .action-row a {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      word-break: break-all;
-      text-decoration: none;
-      transition: color var(--transition);
-      font-weight: 500;
-    }
-    .action-row a:hover {
-      color: var(--brand-blue);
-    }
-    .action-row a.email-link {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.8px;
-      color: var(--brand-blue);
-    }
-    .action-row a.email-link:hover {
-      color: var(--brand-blue-hover);
-      text-decoration: underline;
-    }
-    .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 11px;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all var(--transition);
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .copy-btn:hover {
-      background: #eff6ff;
-      border-color: var(--brand-blue-border);
-      color: var(--brand-blue);
-    }
-    .copy-btn.copied {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
-      color: #059669;
-    }
-    .copy-btn svg {
-      width: 11px;
-      height: 11px;
-      flex-shrink: 0;
-    }
-    .phone-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
-    .phone-chip-group {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2px 4px 2px 9px;
-      gap: 3px;
-      transition: border-color var(--transition), background var(--transition);
-    }
-    .phone-chip-group:hover {
-      background: #eff6ff;
-      border-color: var(--brand-blue-border);
-    }
-    .phone-chip-group a {
-      font-size: 12px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 500;
-    }
-    .phone-chip-group a:hover {
-      color: var(--brand-blue);
-    }
-    .phone-chip-group .mini-copy {
-      background: none;
-      border: none;
-      color: var(--text-light);
-      cursor: pointer;
-      padding: 3px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: color var(--transition);
-    }
-    .phone-chip-group .mini-copy:hover {
-      color: var(--brand-blue);
-    }
-    .phone-chip-group .mini-copy.copied {
-      color: #059669;
-    }
-    .phone-chip-group .mini-copy svg {
-      width: 10px;
-      height: 10px;
-    }
-    .pagination {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 24px 60px;
-      flex-wrap: wrap;
-    }
-    .page-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 500;
-      min-width: 36px;
-      height: 36px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: all var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .page-btn:hover {
-      border-color: var(--border-hover);
-      color: var(--text-primary);
-      background: var(--bg-card-hover);
-    }
-    .page-btn.active {
-      background: var(--brand-dark);
-      border-color: var(--brand-dark);
-      color: #ffffff;
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(25, 32, 46, 0.2);
-    }
-    .page-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-    .page-ellipsis {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-light);
-      padding: 0 4px;
-    }
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 80px 24px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      display: none;
-    }
-    .empty-state.visible {
-      display: block;
-    }
-    .empty-icon {
-      font-size: 40px;
-      margin-bottom: 14px;
-      opacity: 0.6;
-    }
-    .empty-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 22px;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-    .empty-sub {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-    .toast-container {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
+    .sheet::backdrop { background: rgba(10, 15, 58, .55); }
+    .sheet-head { background: var(--fc); color: var(--on-floor); padding: 18px 24px 24px; }
+    .sheet-bar { display: flex; justify-content: flex-end; gap: 4px; margin: 0 -10px 18px 0; }
+    .sheet-bar button { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; }
+    .sheet-bar button:hover { background: rgba(13, 22, 80, .12); }
+    .sheet-bar .star { position: static; color: inherit; }
+    .sheet-bar .star[aria-pressed="true"] .icon { fill: var(--on-floor); }
+    .sheet h2 { outline: 0; font-size: 34px; line-height: 1.02; letter-spacing: -.035em; font-weight: 900; text-wrap: balance; }
+    .sheet-head p { margin-top: 8px; font-size: 17px; font-weight: 600; line-height: 1.35; }
+    .sheet-body { padding: 8px 24px 32px; }
+    .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 14px 0; border-bottom: 1.5px solid var(--line); }
+    .line b { font-size: 19px; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; line-height: 1.25; }
+    .line b a { text-decoration: none; }
+    .line b a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .line small { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); display: block; line-height: 1.35; }
+    .line .act { border: 1.5px solid var(--line); color: var(--ink); min-width: 92px; justify-content: center; }
+    .line .act.done { background: var(--f3); border-color: var(--f3); color: #0d1650; }
+    .line.missing b { font-size: 16px; font-weight: 500; color: var(--ink-2); }
+    .mini { display: flex; flex-direction: column; gap: 3px; margin: 20px 0 6px; }
+    .mini i { font-style: normal; display: flex; align-items: center; height: 26px; border-radius: 5px; background: color-mix(in srgb, var(--line) 60%, transparent); padding: 2px 10px 0; font-size: 14px; font-weight: 600; color: var(--ink-2); transform-origin: left; }
+    .mini i.here { background: var(--mc); color: #0d1650; font-weight: 800; height: 34px; }
+    .sheet-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+    .big { height: 50px; border-radius: 11px; padding-top: 2px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--ink); }
+    .big.main { background: var(--ink); color: var(--panel); }
+    .big:hover { filter: brightness(1.15); }
+    .fix { display: inline-block; margin-top: 20px; color: var(--ink-2); font-size: 15px; text-underline-offset: 3px; }
+
     .toast {
-      background: var(--brand-dark);
-      border: 1px solid #334155;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      box-shadow: 0 10px 25px -4px rgba(28, 25, 23, 0.25);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: fadeUp 0.25s ease-out forwards;
-      pointer-events: auto;
+      position: fixed; left: 50%; bottom: 26px; translate: -50% 0; background: var(--ink); color: var(--ground); padding: 12px 20px 10px; font-weight: 700; border-radius: 10px;
+      max-width: calc(100vw - 32px); border: 0; margin: 0; inset-block-start: auto; inset-inline-end: auto; opacity: 0;
     }
-    .toast svg {
-      color: #4ade80;
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-    .site-footer {
-      text-align: center;
-      padding: 32px 24px;
-      border-top: 1px solid var(--border);
-      background: #e3dcd0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-    }
-    .site-footer a {
-      color: var(--brand-blue);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .site-footer a:hover {
-      text-decoration: underline;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes cardReveal {
-      to { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 10px; }
+      .pitch { padding: 14px 0 18px; }
+      .orb { left: auto; right: 24px; top: 76px; width: 64px; height: 64px; }
+      [data-theme="night"] .orb { box-shadow: inset -14px -7px 0 0 #f4f1ff; }
+      h1 { max-width: 11ch; }
     }
     @media (max-width: 640px) {
-      .directory-grid { grid-template-columns: 1fr; padding: 0 16px; }
-      .site-header { padding: 36px 16px 20px; }
-      .filters-panel { padding: 0 16px; }
-      .search-kbd { display: none; }
+      .wrap { width: calc(100% - 32px); }
+      .pitch p { font-size: 17px; margin-top: 12px; }
+      .campus { gap: 10px; }
+      .roof { font-size: 17px; } .roof small { display: none; }
+      .floors { padding: 5px 4px 0; }
+      .floor { grid-template-columns: 16px 1fr; gap: 3px; padding: 7px 3px 7px 1px; min-height: 40px; }
+      .floor-no { font-size: 14px; }
+      .panes { gap: 2px; } .pane { height: 11px; border-radius: 1px; }
+      .bar-btn .label { display: none; }
+      .tools { padding: 12px 0 10px; }
+      .search input { height: 56px; font-size: 17px; padding: 3px 54px 0 48px; }
+      .search .icon { left: 16px; width: 20px; height: 20px; }
+      .search kbd { display: none; }
+      .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+      .chips::-webkit-scrollbar { display: none; }
+      .chip { flex: none; height: 44px; }
+      .chips .gap { flex: none; }
+      .plate { grid-template-columns: 104px minmax(0, 1fr); }
+      .act { height: 44px; } .star { width: 44px; height: 44px; }
+      .sheet { inset: auto 0 0 0; width: 100%; height: auto; max-height: 92dvh; border-radius: 18px 18px 0 0; }
     }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-badge">
-      <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
-        <path d="M12 22V12"/>
-      </svg>
-      <span>VIT Bhopal University</span>
-    </div>
-    <h1 class="header-title">Faculty &amp; Staff <span>Directory</span></h1>
-    <p class="header-subtitle">Academic &amp; Administrative Directory &nbsp;·&nbsp; Made by <strong>Saurabh Rajpoot</strong></p>
-    <div class="search-wrapper">
-      <div class="search-inner">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input type="text" id="searchInput" class="search-input" placeholder="Search by name, department (SCOPE, SCAI...), cabin, phone, email, role…" autocomplete="off" spellcheck="false"/>
-        <span class="search-kbd" title="Press / to search">/</span>
-        <button class="search-clear" id="clearBtn" title="Clear search">×</button>
+  <svg hidden>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 16.900l-5.400 2.900 1.100-6.100L3.200 9.400l6.100-.8z"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="hero">
+    <div class="orb" id="orb" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="bar">
+        <div class="brand">VIT Bhopal faculty</div>
+        <div class="bar-actions">
+          <button class="bar-btn" id="savedBtn" aria-pressed="false" aria-label="Show saved people"><svg class="icon"><use href="#i-star"/></svg><span class="label">Saved</span> <span id="savedN">0</span></button>
+          <button class="bar-btn" id="themeBtn" aria-label="Switch between day and night"><svg class="icon"><use href="#i-theme"/></svg><span class="label" id="themeLbl"></span></button>
+        </div>
+      </div>
+      <div class="hero-grid">
+        <div class="pitch">
+          <h1>Find your professor&rsquo;s cabin</h1>
+          <p>Every lit window is someone&rsquo;s cabin. Pick a floor, or search below and see where they sit.</p>
+        </div>
+        <div class="campus" id="campus" role="group" aria-label="Filter by building and floor"></div>
       </div>
     </div>
+    <div class="street"></div>
   </header>
 
-  <section class="filters-panel" aria-label="Faculty categories and filters">
-    <div class="filter-category-header">
-      <span class="filter-category-title">Schools &amp; Departments</span>
-      <span class="filter-category-subtitle">Filter by academic school or unit</span>
+  <main>
+    <div class="tools" id="tools">
+      <div class="wrap">
+        <div class="search" role="search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="q" type="search" aria-label="Search faculty" placeholder="Name, cabin, school or phone" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+          <kbd id="kbd" title="Press / to search">/</kbd>
+          <button class="clear" id="clear" aria-label="Clear search" hidden><svg class="icon"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filters"></div>
+      </div>
     </div>
-    <div class="filter-tabs dept-filter-tabs">
-      <button class="filter-tab active" data-f="all">
-        <span>All Faculty</span>
-      </button>
-      <button class="filter-tab" data-f="SCOPE" title="School of Computing Science &amp; Engineering">
-        <span class="tab-indicator dept-ind-scope"></span>
-        <span>SCOPE</span>
-      </button>
-      <button class="filter-tab" data-f="SCAI" title="School of Computing Science, Engg. &amp; AI">
-        <span class="tab-indicator dept-ind-scai"></span>
-        <span>SCAI</span>
-      </button>
-      <button class="filter-tab" data-f="SEEE" title="School of Electrical &amp; Electronics Engineering">
-        <span class="tab-indicator dept-ind-seee"></span>
-        <span>SEEE</span>
-      </button>
-      <button class="filter-tab" data-f="SMEC" title="School of Mechanical Engineering">
-        <span class="tab-indicator dept-ind-smec"></span>
-        <span>SMEC</span>
-      </button>
-      <button class="filter-tab" data-f="SASL" title="School of Advanced Sciences &amp; Languages">
-        <span class="tab-indicator dept-ind-sasl"></span>
-        <span>SASL</span>
-      </button>
-      <button class="filter-tab" data-f="SOA" title="School of Architecture">
-        <span class="tab-indicator dept-ind-soa"></span>
-        <span>SOA</span>
-      </button>
-      <button class="filter-tab" data-f="VBS" title="VIT Business School">
-        <span class="tab-indicator dept-ind-vbs"></span>
-        <span>VBS</span>
-      </button>
-      <button class="filter-tab" data-f="Admin" title="Administration &amp; Campus Cells">
-        <span class="tab-indicator dept-ind-admin"></span>
-        <span>Admin / SDC</span>
-      </button>
-    </div>
-
-    <div class="filter-tabs secondary-filter-tabs">
-      <span class="filter-inline-label">Location:</span>
-      <button class="filter-tab sub-tab" data-f="AB01">
-        <span class="tab-indicator tab-blue"></span>
-        <span>AB-01</span>
-      </button>
-      <button class="filter-tab sub-tab" data-f="AB02">
-        <span class="tab-indicator tab-gold"></span>
-        <span>AB-02</span>
-      </button>
-      <button class="filter-tab sub-tab" data-f="misc">
-        <span class="tab-indicator tab-gray"></span>
-        <span>Misc / Other</span>
-      </button>
-
-      <span class="filter-inline-sep"></span>
-
-      <span class="filter-inline-label">Verified Info:</span>
-      <button class="filter-tab sub-tab" data-f="phone">Has Phone ✓</button>
-      <button class="filter-tab sub-tab" data-f="email">Has Email ✉</button>
-    </div>
-  </section>
-
-  <div class="stats-bar">
-    <p class="stats-count">Showing <span id="vc">0</span> of <span id="tc">0</span> faculty members <span id="activeFilterLabel" class="active-filter-label" style="display:none"></span></p>
-    <div class="stats-divider"></div>
-    <button class="stats-reset-btn" id="resetBtn" onclick="resetFilters()">Reset filters</button>
-  </div>
-
-  <main class="directory-grid" id="grid">
-    <div class="empty-state" id="empty">
-      <div class="empty-icon">🔍</div>
-      <h2 class="empty-title">No results found</h2>
-      <p class="empty-sub">Try a different name, cabin, phone number, email, or role.</p>
+    <div class="wrap">
+      <div class="status">
+        <p id="count" role="status"></p>
+        <button id="reset" hidden>Clear filters</button>
+        <label>Sort by <select id="sort"><option value="name">Name</option><option value="cabin">Cabin</option></select></label>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <h2 id="emptyT"></h2><p id="emptyP"></p>
+        <button class="more" id="emptyBtn" style="margin:0">Show everyone</button>
+      </div>
+      <button class="more" id="more" hidden></button>
     </div>
   </main>
-  <nav class="pagination" id="pgn"></nav>
 
-  <div class="toast-container" id="toastContainer"></div>
+  <footer><div class="wrap">
+    <p>Built by <a href="https://github.com/Saurabh1616" target="_blank" rel="noopener">Saurabh Rajpoot</a>. This is a student project, not an official university page.</p>
+    <a href="https://github.com/Saurabh1616/vitbfac/issues/new" target="_blank" rel="noopener">Report a wrong detail</a>
+  </div></footer>
 
-  <footer class="site-footer">
-    VIT Bhopal University &nbsp;·&nbsp; Faculty Directory &nbsp;·&nbsp;
-    Built by <a href="https://github.com/Saurabh1616" target="_blank" rel="noopener">Saurabh Rajpoot</a>
-  </footer>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetName"></dialog>
+  <div class="tip" id="tip" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" popover="manual"></div>
 
 <script>
-const rawD = [
-  {
-    "n": "Anita Yadav",
-    "c": "AB01 A-315",
-    "p": "9977588551"
-  },
-  {
-    "n": "Avirup Das",
-    "c": "AB01 A-313",
-    "p": "9674927124"
-  },
-  {
-    "n": "Badla Pawan Babu",
-    "c": "AB01 B-410",
-    "p": "9030539752"
-  },
-  {
-    "n": "Chandrama Swain",
-    "c": "AB01 B-310",
-    "p": "8460934933"
-  },
-  {
-    "n": "Deep Chandra Upadhyay",
-    "c": "AB01 C-524",
-    "p": "9119935285"
-  },
-  {
-    "n": "Devendra Kumar & Ashutosh Singh",
-    "c": "AB01 C-539",
-    "p": "8989806880"
-  },
-  {
-    "n": "Dipankar Sutradhar",
-    "c": "AB01 A-507",
-    "p": "7308126760"
-  },
-  {
-    "n": "Dipti Bhojwari & Vikas",
-    "c": "AB01 C-507",
-    "p": "9748581767"
-  },
-  {
-    "n": "Dr. A Balaji",
-    "c": "AB01 A-241",
-    "p": "9444433518"
-  },
-  {
-    "n": "Dr. Abdul Rashid",
-    "c": "AB01 A-406",
-    "p": "8109171886"
-  },
-  {
-    "n": "Dr. Abhay Vidyarthi",
-    "c": "AB01 G-25 (AB015-003)",
-    "p": "8878844486"
-  },
-  {
-    "n": "Dr. Abhinav",
-    "c": "AB01 B-404",
-    "p": "9475451245"
-  },
-  {
-    "n": "Dr. Abhinav Kumar",
-    "c": "AB01 A-408",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Abhishek Kumar",
-    "c": "AB01 A-121",
-    "p": "9203837010"
-  },
-  {
-    "n": "Dr. Abhishek Kumar Shukla",
-    "c": "AB01 A-116",
-    "p": "8754089331"
-  },
-  {
-    "n": "Dr. Adnan Abbasi",
-    "c": "AB01 A-107",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ajay Sharma",
-    "c": "AB01 A-120",
-    "p": "8804552592"
-  },
-  {
-    "n": "Dr. Ajeet Singh",
-    "c": "AB01 B-315",
-    "p": "9805075085"
-  },
-  {
-    "n": "Dr. Ambey Verma",
-    "c": "AB01 A-410",
-    "p": "8770450967 / 9009218023"
-  },
-  {
-    "n": "Dr. Amit Kumar",
-    "c": "AB01 C-526",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Anand Motwani",
-    "c": "AB01 B-407",
-    "p": "8818965776"
-  },
-  {
-    "n": "Dr. Anantha Kumaran",
-    "c": "AB01 G-07",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Anjali Mathur",
-    "c": "AB01 A-319",
-    "p": "9928986023"
-  },
-  {
-    "n": "Dr. Ankur Beohar",
-    "c": "AB01 A-244",
-    "p": "9893383443 / 9425704533"
-  },
-  {
-    "n": "Dr. Ankush Tharkar",
-    "c": "AB01 B-411",
-    "p": "8087181373"
-  },
-  {
-    "n": "Dr. Antima Jain",
-    "c": "AB01 A-225",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Anupam Sen",
-    "c": "AB01 C-522",
-    "p": "9599492589"
-  },
-  {
-    "n": "Dr. Anvesh Nella",
-    "c": "AB01 A-322",
-    "p": "9503132874"
-  },
-  {
-    "n": "Dr. Arindam Dutta",
-    "c": "AB01 C-509",
-    "p": "7387114521"
-  },
-  {
-    "n": "Dr. Arindam Ghosh",
-    "c": "AB01 A-506",
-    "p": "8328808499"
-  },
-  {
-    "n": "Dr. Arindam Sadhukhan",
-    "c": "AB01 A-119",
-    "p": "7415659511"
-  },
-  {
-    "n": "Dr. Arun Kumar K.",
-    "c": "AB01 A-108",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Arup Torai",
-    "c": "AB01 B-414",
-    "p": "9514264651 / 8103981414"
-  },
-  {
-    "n": "Dr. Ashish Kumar Kesarwany",
-    "c": "AB01 A-314",
-    "p": "9043787298"
-  },
-  {
-    "n": "Dr. Ashok Kumar Patel",
-    "c": "AB01 G-03",
-    "p": "9360654171"
-  },
-  {
-    "n": "Dr. Ava Sharma",
-    "c": "AB01 G-21",
-    "p": "9893948272"
-  },
-  {
-    "n": "Dr. BASEERA A",
-    "c": "AB01 A-103",
-    "p": "9698960667"
-  },
-  {
-    "n": "Dr. Benevatho Jaison A",
-    "c": "AB01 A-401",
-    "p": "9994066779"
-  },
-  {
-    "n": "Dr. Bhakti Parashar",
-    "c": "AB01 A-304",
-    "p": "9826722177"
-  },
-  {
-    "n": "Dr. Bhumika Choksi",
-    "c": "AB01 A-318",
-    "p": "7016527953"
-  },
-  {
-    "n": "Dr. Bhuvenshwari",
-    "c": "AB01 G-18",
-    "p": "8838270601"
-  },
-  {
-    "n": "Dr. Chandan Behera",
-    "c": "AB01 B-314",
-    "p": "9039490306"
-  },
-  {
-    "n": "Dr. Daood Saleem",
-    "c": "AB01 C-513",
-    "p": "7832065425"
-  },
-  {
-    "n": "Dr. Debashis Adhikari",
-    "c": "AB01 Room 019",
-    "p": "9822347215"
-  },
-  {
-    "n": "Dr. Dev brat Gupta",
-    "c": "AB01 G-10",
-    "p": "9079344563"
-  },
-  {
-    "n": "Dr. Dheeresh Soni",
-    "c": "AB01 A-217",
-    "p": "8878743351"
-  },
-  {
-    "n": "Dr. Dilip Kumar",
-    "c": "AB01 G-20",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Dip Mukherjee",
-    "c": "AB01 A-211",
-    "p": "9758648636"
-  },
-  {
-    "n": "Dr. Dipanjana Hazra",
-    "c": "AB01 A-524",
-    "p": "9340355344"
-  },
-  {
-    "n": "Dr. Enagandula Prasad",
-    "c": "AB01 A-416",
-    "p": "9908150216"
-  },
-  {
-    "n": "Dr. Feroz Babu",
-    "c": "AB01 B-505",
-    "p": "-"
-  },
-  {
-    "n": "Dr. G.R. Hemalakshmi",
-    "c": "AB01 G-14",
-    "p": "9500396629"
-  },
-  {
-    "n": "Dr. Ganeshan G.",
-    "c": "AB01 A-415",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Gaurav Soni",
-    "c": "AB01 C-404",
-    "p": "9826018671"
-  },
-  {
-    "n": "Dr. Geetanjali Giri",
-    "c": "AB01 B-309",
-    "p": "9840403316"
-  },
-  {
-    "n": "Dr. GK",
-    "c": "AB01 A-250",
-    "p": "9910010941"
-  },
-  {
-    "n": "Dr. Gobinda Ghosh",
-    "c": "AB01 A-421",
-    "p": "9131128386"
-  },
-  {
-    "n": "Dr. Gopal S Tandel",
-    "c": "AB01 A-218",
-    "p": "9893773358"
-  },
-  {
-    "n": "Dr. Gunjan Ansari",
-    "c": "AB01 2nd Floor Ext.",
-    "p": "9910010941"
-  },
-  {
-    "n": "Dr. Harish Babu",
-    "c": "AB01 G-22",
-    "p": "9885168010"
-  },
-  {
-    "n": "Dr. Hemant Kumar Nashine",
-    "c": "AB01 A-109",
-    "p": "8770771319"
-  },
-  {
-    "n": "Dr. Humaira Fatima",
-    "c": "AB01 A-509",
-    "p": "7455838246 / 8307962979"
-  },
-  {
-    "n": "Dr. Indhumathi",
-    "c": "AB01 A-311",
-    "p": "9748005527"
-  },
-  {
-    "n": "Dr. J.P. Shritharanyaa",
-    "c": "AB01 G-17",
-    "p": "8098999684"
-  },
-  {
-    "n": "Dr. Jagriti Gupta",
-    "c": "AB01 B-409",
-    "p": "8655564262"
-  },
-  {
-    "n": "Dr. Jasmine Selvakumari",
-    "c": "AB01 G-05",
-    "p": "9003397713"
-  },
-  {
-    "n": "Dr. Jastin Samual",
-    "c": "AB01 A-205",
-    "p": "9445842201"
-  },
-  {
-    "n": "Dr. Juhi Yasmeen",
-    "c": "AB01 A-238",
-    "p": "8273788594"
-  },
-  {
-    "n": "Dr. K. Murugeswari",
-    "c": "AB01 A-403",
-    "p": "9994276824"
-  },
-  {
-    "n": "Dr. Kamlesh Chandravanshi",
-    "c": "AB01 AB-410",
-    "p": "9009217763"
-  },
-  {
-    "n": "Dr. Kannaiya Raja N",
-    "c": "AB01 A-240",
-    "p": "9179948303"
-  },
-  {
-    "n": "Dr. KR. Sivabalan",
-    "c": "AB01 C-532",
-    "p": "9698766754"
-  },
-  {
-    "n": "Dr. Krishna Chouhan",
-    "c": "AB01 G-31 (AB015-009)",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Kumkum Dubey",
-    "c": "AB01 A-501",
-    "p": "9944059288"
-  },
-  {
-    "n": "Dr. M Suresh",
-    "c": "AB01 G-28 (AB015-006)",
-    "p": "9437217290"
-  },
-  {
-    "n": "Dr. M. Maragatharajan",
-    "c": "AB01 A-212",
-    "p": "9003613484"
-  },
-  {
-    "n": "Dr. Mahendran",
-    "c": "AB01 AB-210",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Mamta Agarwal",
-    "c": "AB01 A-201",
-    "p": "9425027637"
-  },
-  {
-    "n": "Dr. Manisha Jain",
-    "c": "AB01 G-04",
-    "p": "9993110355 / 9039826104"
-  },
-  {
-    "n": "Dr. Manisha Singh",
-    "c": "AB01 G-33 (AB015-011)",
-    "p": "9425005177"
-  },
-  {
-    "n": "Dr. Manoj Acharya",
-    "c": "AB01 A-204",
-    "p": "7354155194 / 9826215494"
-  },
-  {
-    "n": "Dr. Mayank Sharma",
-    "c": "AB01 A-113",
-    "p": "9755213002"
-  },
-  {
-    "n": "Dr. Md. Zeeshan",
-    "c": "AB01 A-112",
-    "p": "9760356167"
-  },
-  {
-    "n": "Dr. Monalisha",
-    "c": "AB01 B-403",
-    "p": "9949830498"
-  },
-  {
-    "n": "Dr. Mostaid Ahmed",
-    "c": "AB01 A-504",
-    "p": "8085102581"
-  },
-  {
-    "n": "Dr. Munsifa Firdaus Khan",
-    "c": "AB01 A-515",
-    "p": "9630400659"
-  },
-  {
-    "n": "Dr. Navneet Kumar Verma",
-    "c": "AB01 A-203",
-    "p": "9598663322"
-  },
-  {
-    "n": "Dr. Neeraj Sharma",
-    "c": "AB01 A-122",
-    "p": "9770240818"
-  },
-  {
-    "n": "Dr. Nilesh Kunhare",
-    "c": "AB01 C-401",
-    "p": "9685251246"
-  },
-  {
-    "n": "Dr. Om Prakash Pahari",
-    "c": "AB01 A-316",
-    "p": "9583085832"
-  },
-  {
-    "n": "Dr. P. Monica",
-    "c": "AB01 A-519",
-    "p": "9014462249"
-  },
-  {
-    "n": "Dr. Pallabi Sarkar",
-    "c": "AB01 A-310",
-    "p": "8249232450"
-  },
-  {
-    "n": "Dr. Pallav",
-    "c": "AB01 A-215",
-    "p": "7063696967"
-  },
-  {
-    "n": "Dr. Pankaj Kumar",
-    "c": "AB01 A-417",
-    "p": "9508237322"
-  },
-  {
-    "n": "Dr. Pavan Kumar",
-    "c": "AB01 A-110",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Pavithra Rathinavel",
-    "c": "AB01 B-415",
-    "p": "9994988310"
-  },
-  {
-    "n": "Dr. Pijush Kanti Mondal",
-    "c": "AB01 A-214",
-    "p": "8670758175"
-  },
-  {
-    "n": "Dr. Pooja",
-    "c": "AB01 A-312",
-    "p": "8610285129"
-  },
-  {
-    "n": "Dr. Pradeep Kashyap",
-    "c": "AB01 A-325",
-    "p": "7465967251"
-  },
-  {
-    "n": "Dr. Preetam Suman",
-    "c": "AB01 A-208",
-    "p": "7376333523"
-  },
-  {
-    "n": "Dr. Priya Mumaran",
-    "c": "AB01 A-418",
-    "p": "7004465671"
-  },
-  {
-    "n": "Dr. Priyanka Ray",
-    "c": "AB01 A-114",
-    "p": "7006910686"
-  },
-  {
-    "n": "Dr. Pushpinder Singh Patheja",
-    "c": "AB01 G-09",
-    "p": "9893273243"
-  },
-  {
-    "n": "Dr. R. Senthil Kumar",
-    "c": "AB01 G-11",
-    "p": "7904219703"
-  },
-  {
-    "n": "Dr. Rajdeep Singh Payal",
-    "c": "AB01 A-321",
-    "p": "9389634514"
-  },
-  {
-    "n": "Dr. Rajeev",
-    "c": "AB01 A-248",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ram Kumar",
-    "c": "AB01 C-501",
-    "p": "9770045634"
-  },
-  {
-    "n": "Dr. Ramraj Dangi",
-    "c": "AB01 A-424",
-    "p": "8770781163 / 9691650660"
-  },
-  {
-    "n": "Dr. Ramu Pashupathi Suganeshwar",
-    "c": "AB01 A-308",
-    "p": "7899036744"
-  },
-  {
-    "n": "Dr. Ranjitha Kumar",
-    "c": "AB01 B-402",
-    "p": "8050463898"
-  },
-  {
-    "n": "Dr. Ravi Verma",
-    "c": "AB01 A-514",
-    "p": "8770995536"
-  },
-  {
-    "n": "Dr. Reena Jain",
-    "c": "AB01 A-104",
-    "p": "8989982847"
-  },
-  {
-    "n": "Dr. Rupesh Kumari",
-    "c": "AB01 A-111",
-    "p": "-"
-  },
-  {
-    "n": "Dr. S. Aanjankumar",
-    "c": "AB01 A-224",
-    "p": "9786501012"
-  },
-  {
-    "n": "Dr. S. K. Das",
-    "c": "AB01 B-508",
-    "p": "-"
-  },
-  {
-    "n": "Dr. S. Kannan",
-    "c": "AB01 G-01",
-    "p": "7702672411"
-  },
-  {
-    "n": "Dr. Sanay Naha",
-    "c": "AB01 A-249",
-    "p": "9865483413"
-  },
-  {
-    "n": "Dr. Sandeep Monga",
-    "c": "AB01 G-13",
-    "p": "7999324362"
-  },
-  {
-    "n": "Dr. Sandip Mal",
-    "c": "AB01 A-207",
-    "p": "7974537024"
-  },
-  {
-    "n": "Dr. Sanjib Nayak",
-    "c": "AB01 A-517",
-    "p": "9635474279"
-  },
-  {
-    "n": "Dr. Santosh Bal",
-    "c": "AB01 B-301",
-    "p": "9791322178"
-  },
-  {
-    "n": "Dr. Santosh Kumar Bhal",
-    "c": "AB01 A-512",
-    "p": "9373410389"
-  },
-  {
-    "n": "Dr. Sasmita Padhy",
-    "c": "AB01 A-206",
-    "p": "9040946658"
-  },
-  {
-    "n": "Dr. Saurabh Kumar Maurya",
-    "c": "AB01 A-520",
-    "p": "9532437348"
-  },
-  {
-    "n": "Dr. Saurabh Mishra",
-    "c": "AB01 B-313",
-    "p": "7394999590"
-  },
-  {
-    "n": "Dr. Shafiul Alom Ahmed",
-    "c": "AB01 A-117 / B-513",
-    "p": "9706931206"
-  },
-  {
-    "n": "Dr. Shahab Saquib Sohail",
-    "c": "AB01 C-515",
-    "p": "9897771213"
-  },
-  {
-    "n": "Dr. Sharad Chandra Tripathi",
-    "c": "AB01 G-15",
-    "p": "8310597038"
-  },
-  {
-    "n": "Dr. Sharmila",
-    "c": "AB01 A-402",
-    "p": "9715614081"
-  },
-  {
-    "n": "Dr. Sheetal Sharma",
-    "c": "AB01 A-102",
-    "p": "8103553591"
-  },
-  {
-    "n": "Dr. Shweta Singh",
-    "c": "AB01 A-518",
-    "p": "7237065141"
-  },
-  {
-    "n": "Dr. Sibananda Mohanty",
-    "c": "AB01 B-507",
-    "p": "7680854848"
-  },
-  {
-    "n": "Dr. Siddartha Maiti",
-    "c": "AB01 A-245",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Sidharth Singh Chauhan",
-    "c": "AB01 A-242",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Siradujun",
-    "c": "AB01 G-30 (AB015-008)",
-    "p": "9043787298"
-  },
-  {
-    "n": "Dr. Sivasankaran",
-    "c": "AB01 A-243",
-    "p": "9843836991"
-  },
-  {
-    "n": "Dr. Soma Saha",
-    "c": "AB01 AB-406",
-    "p": "8269896171"
-  },
-  {
-    "n": "Dr. Sonjoy Pan",
-    "c": "AB01 B-305",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Soumitra Keshari Nayak",
-    "c": "AB01 A-246",
-    "p": "9321923010"
-  },
-  {
-    "n": "Dr. Sripriyan",
-    "c": "AB01 A-115",
-    "p": "7006483148"
-  },
-  {
-    "n": "Dr. Subhash Chandra Patel",
-    "c": "AB01 A-404",
-    "p": "7905407837"
-  },
-  {
-    "n": "Dr. Subrata Nath",
-    "c": "AB01 A-508",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Sultan Alam",
-    "c": "AB01 C-504",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Sumit Som",
-    "c": "AB01 A-426",
-    "p": "8697506423"
-  },
-  {
-    "n": "Dr. Suneet Joshi",
-    "c": "AB01 B-512",
-    "p": "7748946630"
-  },
-  {
-    "n": "Dr. Tanya Nishad & Disha Kumari",
-    "c": "AB01 A-513",
-    "p": "8257041061 / 9007847469"
-  },
-  {
-    "n": "Dr. Thamim",
-    "c": "AB01 B-408",
-    "p": "8667230036"
-  },
-  {
-    "n": "Dr. Velmurugan L",
-    "c": "AB01 G-24 (AB015-002)",
-    "p": "9698227440"
-  },
-  {
-    "n": "Dr. Vijay Kumar Patidar",
-    "c": "AB01 A-226",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Vikas Panthi",
-    "c": "AB01 A-324",
-    "p": "9778460751"
-  },
-  {
-    "n": "Dr. Vinod Bhatt",
-    "c": "AB01 G-02",
-    "p": "9826143220"
-  },
-  {
-    "n": "Dr. Vinod Kumar Jata",
-    "c": "AB01 C-510",
-    "p": "8239074693"
-  },
-  {
-    "n": "Dr. Vipin Mishra",
-    "c": "AB01 A-409",
-    "p": "8349390186"
-  },
-  {
-    "n": "Dr. Virenar Kushwaha",
-    "c": "AB01 A-309",
-    "p": "7415869616"
-  },
-  {
-    "n": "Dr. Vivek Parashar",
-    "c": "AB01 A-239",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Vivek Sharma",
-    "c": "AB01 A-219",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Xavier",
-    "c": "AB01 B-312",
-    "p": "9486915394"
-  },
-  {
-    "n": "Dr. Zaheer Kareem Ansari",
-    "c": "AB01 G-12",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Zavad Khan",
-    "c": "AB01 G-16",
-    "p": "-"
-  },
-  {
-    "n": "Harish Chandra",
-    "c": "AB01 A-216",
-    "p": "7248659909"
-  },
-  {
-    "n": "Jitendra Pratap Singh Mathur",
-    "c": "AB01 A-413",
-    "p": "9893536675"
-  },
-  {
-    "n": "Jyoti Badge",
-    "c": "AB01 B-504",
-    "p": "9993945259"
-  },
-  {
-    "n": "Kumar Pandey",
-    "c": "AB01 A-303",
-    "p": "8178376418"
-  },
-  {
-    "n": "M.R. Thiyagu Priyadharsan",
-    "c": "AB01 AB-510",
-    "p": "9994115629"
-  },
-  {
-    "n": "Md. Tauseef Qamar",
-    "c": "AB01 B-413",
-    "p": "7217353750"
-  },
-  {
-    "n": "Mohd Tangeel & Chaitanya",
-    "c": "AB01 C-512",
-    "p": "8984235974"
-  },
-  {
-    "n": "Mr. Abdur Raoof Khan",
-    "c": "AB01 A-223",
-    "p": "-"
-  },
-  {
-    "n": "Mr. Ashfaq Ahmed",
-    "c": "AB01 B-406",
-    "p": "-"
-  },
-  {
-    "n": "Mr. Deepak Kimar",
-    "c": "AB01 A-419",
-    "p": "9826081038"
-  },
-  {
-    "n": "Mr. Manikandan S.P",
-    "c": "AB01 A-407",
-    "p": "9597525705"
-  },
-  {
-    "n": "Mr. Mohd Amir",
-    "c": "AB01 AB-506",
-    "p": "7906944085"
-  },
-  {
-    "n": "Mrs. Adeeba Bilquees",
-    "c": "AB01 AB-406",
-    "p": "6396089994"
-  },
-  {
-    "n": "Mrs. Kumkum Dubey",
-    "c": "AB01 A-414",
-    "p": "7879852589 / 9994613458"
-  },
-  {
-    "n": "Ms. Deeksha Singh",
-    "c": "AB01 C-402",
-    "p": "-"
-  },
-  {
-    "n": "Ms. Kalyani Wankehde",
-    "c": "AB01 A-422",
-    "p": "9970069072"
-  },
-  {
-    "n": "Nitisha Pandey & Disha Kunda",
-    "c": "AB01 C-508",
-    "p": "7011745833"
-  },
-  {
-    "n": "P. Narendra Babu",
-    "c": "AB01 AB-410",
-    "p": "6281571216 / 9553773487"
-  },
-  {
-    "n": "P. Vayunandanakishore",
-    "c": "AB01 A-526",
-    "p": "9730951876"
-  },
-  {
-    "n": "Prasad Begde",
-    "c": "AB01 C-540",
-    "p": "8225048609"
-  },
-  {
-    "n": "Pushpdant Jain",
-    "c": "AB01 A-412",
-    "p": "9437786562"
-  },
-  {
-    "n": "Rahul Kumar Chaturvedi",
-    "c": "AB01 A-234",
-    "p": "8858709096 / 8299748659"
-  },
-  {
-    "n": "Saurav Prasad",
-    "c": "AB01 C-506",
-    "p": "9310157546"
-  },
-  {
-    "n": "SDC Team",
-    "c": "AB01 AB-311",
-    "p": "-"
-  },
-  {
-    "n": "Udai Kumar",
-    "c": "AB01 C-537",
-    "p": "7651914458"
-  },
-  {
-    "n": "Vijendra Singh Bramhe",
-    "c": "AB01 C-505",
-    "p": "8954675017"
-  },
-  {
-    "n": "Dr. A V R Mayuri",
-    "c": "AB02 S-209",
-    "p": "9441438843"
-  },
-  {
-    "n": "Dr. A. Baseera",
-    "c": "AB02 FC306",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Aanjan Kumar",
-    "c": "AB02 FC322",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Abdul Rahman",
-    "c": "AB02 F-113",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Abha Sharma",
-    "c": "AB02 G-17",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Abha Trivedi",
-    "c": "AB02 S-205",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Abhishek Kumar",
-    "c": "AB02 G-11",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Adarsh Patel",
-    "c": "AB02 F-121",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ajay Kumar Phulre",
-    "c": "AB02 S-211",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ajay Sharma",
-    "c": "AB02 FC413",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ajeet Singh",
-    "c": "AB02 FC404",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Amrita Parashar",
-    "c": "AB02 F-110",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Anil Kumar Yadav",
-    "c": "AB02 F-120",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Anjali Mathur",
-    "c": "AB02 FC424",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Anju",
-    "c": "AB02 G-02",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ankur Jain",
-    "c": "AB02 S-219",
-    "p": "7415259169"
-  },
-  {
-    "n": "Dr. Antima Jain",
-    "c": "AB02 FC324",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ashfaq Ahmad Najar",
-    "c": "AB02 FC305",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Bandla Pavan Babu",
-    "c": "AB02 FC314",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Bhupendra Panchal",
-    "c": "AB02 FC415",
-    "p": "-"
-  },
-  {
-    "n": "Dr. C. P. Koushik",
-    "c": "AB02 G-08",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Chandan Kumar Behera",
-    "c": "AB02 S-215",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Chour Singh Rajpoot",
-    "c": "AB02 FC402",
-    "p": "-"
-  },
-  {
-    "n": "Dr. D. Saravanan",
-    "c": "AB02 F-112",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Daood Saleem",
-    "c": "AB02 FC307",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Devraj Vishnu",
-    "c": "AB02 F-108",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Dheresh Soni",
-    "c": "AB02 FC418",
-    "p": "-"
-  },
-  {
-    "n": "Dr. E. Nirmala",
-    "c": "AB02 F-104",
-    "p": "-"
-  },
-  {
-    "n": "Dr. G. R. Hemalakshmi",
-    "c": "AB02 S-221",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Gaurav Soni",
-    "c": "AB02 FC301",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Gunjan Ansari",
-    "c": "AB02 FC417",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Hariharan R",
-    "c": "AB02 S-207",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Harshlata Vishwakarma",
-    "c": "AB02 F-105",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Hemraj S.L.",
-    "c": "AB02 F-107",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Irfan Alam",
-    "c": "AB02 S-202",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Jalaluddin Khan",
-    "c": "AB02 S-218",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Jitendra Pratap Singh Mathur",
-    "c": "AB02 FC311",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Jyothi Chouhan",
-    "c": "AB02 G-14",
-    "p": "-"
-  },
-  {
-    "n": "Dr. K. Murugeswari",
-    "c": "AB02 FC408",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Kamlesh Chandravanshi",
-    "c": "AB02 FC403",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Komarasamy G",
-    "c": "AB02 G-03",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Lakshmi D.",
-    "c": "AB02 F-122",
-    "p": "9945379089"
-  },
-  {
-    "n": "Dr. Lokesh Malviya",
-    "c": "AB02 FC313",
-    "p": "7394999590"
-  },
-  {
-    "n": "Dr. M K Jayanthi Kannan",
-    "c": "AB02 F-115",
-    "p": "-"
-  },
-  {
-    "n": "Dr. M Manimaran",
-    "c": "AB02 G-09",
-    "p": "-"
-  },
-  {
-    "n": "Dr. M. Maragatharajan",
-    "c": "AB02 FC303",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Manoj Kumar",
-    "c": "AB02 F-118",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Manorma Chouhan",
-    "c": "AB02 F-102",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Mohammad Ishrat",
-    "c": "AB02 FC319",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Mohammad Sultan Alam",
-    "c": "AB02 FC321",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Mohd Rafi Lone",
-    "c": "AB02 S-222",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Monica",
-    "c": "AB02 FC405",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Muneeswaran V",
-    "c": "AB02 S-204",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Munsifa Firdaus Khan",
-    "c": "AB02 FC412",
-    "p": "-"
-  },
-  {
-    "n": "Dr. N. B. Prakash",
-    "c": "AB02 S-214",
-    "p": "-"
-  },
-  {
-    "n": "Dr. N. Kanniya Raja",
-    "c": "AB02 FC423",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Narottam Das Patel",
-    "c": "AB02 F-117",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Nilamadhab Mishra",
-    "c": "AB02 F-119",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Nilesh Kunhare",
-    "c": "AB02 FC310",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Paras Jain",
-    "c": "AB02 G-22",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Pon Harshavardhanan",
-    "c": "AB02 G-12",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Pradeep Kumar Mishra",
-    "c": "AB02 G-21",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Pratosh Kumar Pal",
-    "c": "AB02 G-19",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Praveen Kumar Tyagi",
-    "c": "AB02 FC414",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Praveen Lalwani",
-    "c": "AB02 G-15",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Preetam Suman",
-    "c": "AB02 FC421",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Priscilla Dinkar Morya",
-    "c": "AB02 S-224",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Pushpinder Singh Patheja",
-    "c": "AB02 F-101",
-    "p": "-"
-  },
-  {
-    "n": "Dr. R. Sukumar",
-    "c": "AB02 S-210",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Raghavendra Mishra",
-    "c": "AB02 G-06",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Rajit Nair",
-    "c": "AB02 F-123",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Rajneesh Kumar Patel",
-    "c": "AB02 FC407",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Rakesh Shrivastava",
-    "c": "AB02 S-213",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ram Kumar",
-    "c": "AB02 F-114",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ramraj Dangi",
-    "c": "AB02 FC401",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Ravi Verma",
-    "c": "AB02 FC309",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Rizwan Ur Rahman",
-    "c": "AB02 S-220",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Rudra Kalyan Nayak",
-    "c": "AB02 S-208",
-    "p": "-"
-  },
-  {
-    "n": "Dr. S Devaraju",
-    "c": "AB02 F-116",
-    "p": "-"
-  },
-  {
-    "n": "Dr. S. Periyanayagi",
-    "c": "AB02 G-13",
-    "p": "-"
-  },
-  {
-    "n": "Dr. S. Poonkuntran",
-    "c": "AB02 FC312",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Sajjad Ahmed",
-    "c": "AB02 G-10",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Sandip Mal",
-    "c": "AB02 FC422",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Santhosh Kumar Sahoo",
-    "c": "AB02 F-103",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Saravanan S",
-    "c": "AB02 G-07",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Sasmita Padhy",
-    "c": "AB02 FC420",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Senthilkumar",
-    "c": "AB02 G-01",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Shagun Sharma",
-    "c": "AB02 S-216",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Shahab Saquib Sohail",
-    "c": "AB02 FC317",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Shahana Gajala Qureshi",
-    "c": "AB02 G-20",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Sharmila Joseph",
-    "c": "AB02 FC416",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Shiv Shankar Prasad",
-    "c": "AB02 S-217",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Shweta Saxena",
-    "c": "AB02 S-206",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Siddharth Singh Chouhan",
-    "c": "AB02 FC316",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Sivabalan KR",
-    "c": "AB02 FC320",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Subash Chandra Bose",
-    "c": "AB02 G-04",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Subash Chandra Patel",
-    "c": "AB02 G-16",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Suneet Joshi",
-    "c": "AB02 FC308",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Trapti Sharma",
-    "c": "AB02 F-124",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Velmurugan L",
-    "c": "AB02 F-111",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Venkat Prasad Padhy",
-    "c": "AB02 G-24",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Venkateswara Rao",
-    "c": "AB02 FC302",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Vijay Birchha",
-    "c": "AB02 S-203",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Vijay Kumar Trivedi",
-    "c": "AB02 FC409",
-    "p": "9455222528"
-  },
-  {
-    "n": "Dr. Vijendra Singh Bramhe",
-    "c": "AB02 FC410",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Vikas Panthi",
-    "c": "AB02 FC419",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Vinesh Kumar",
-    "c": "AB02 G-05",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Vipin Jain",
-    "c": "AB02 FC318",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Virendra Singh Kushwah",
-    "c": "AB02 S-212",
-    "p": "-"
-  },
-  {
-    "n": "Mr. Javed Khan Sheikh",
-    "c": "AB02 FC315",
-    "p": "-"
-  },
-  {
-    "n": "Ms. Adyasha Sahu",
-    "c": "AB02 S-223",
-    "p": "8984235974"
-  },
-  {
-    "n": "Dr. Anirban Bhowmick",
-    "c": "-",
-    "p": "9547155428"
-  },
-  {
-    "n": "Dr. Hariharasitaraman S",
-    "c": "-",
-    "p": "9940295262"
-  },
-  {
-    "n": "Dr. J Manikandan",
-    "c": "-",
-    "p": "7871114176 / 9842221962"
-  },
-  {
-    "n": "Dr. Neha Choubey",
-    "c": "Admission office",
-    "p": "9713606045"
-  },
-  {
-    "n": "Dr. Poonkuntran S",
-    "c": "-",
-    "p": "9894432890"
-  },
-  {
-    "n": "Dr. Shriram R",
-    "c": "-",
-    "p": "7358194673"
-  },
-  {
-    "n": "Dr. Shwetha Mukarjee",
-    "c": "-",
-    "p": "7697867027"
-  },
-  {
-    "n": "Dr. Yogesh Shukla",
-    "c": "Admission office",
-    "p": "9479877102"
-  },
-  {
-    "n": "Mr. Anil Mewada",
-    "c": "-",
-    "p": "9131094751"
-  },
-  {
-    "n": "Rajendra Mahanandia",
-    "c": "-",
-    "p": "9438659192"
-  },
-  {
-    "n": "Dr. S. Balaguru",
-    "c": "AB01 Dean Office (SMEC)",
-    "p": "-"
-  },
-  {
-    "n": "Dr. G. Vishnuvarthanan",
-    "c": "-",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Pramod Kumar Bhatt",
-    "c": "-",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Rohit Sharma",
-    "c": "-",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Prashant G K",
-    "c": "AB01 A-250",
-    "p": "9910010941"
-  },
-  {
-    "n": "Dr. Abhishek Shrivastava",
-    "c": "AB01 A-205",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Shiv Manjaree Gopaliya",
-    "c": "-",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Saurabh Bhargava",
-    "c": "-",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Palas Mandal",
-    "c": "-",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Gargi Roy",
-    "c": "-",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Devanand",
-    "c": "-",
-    "p": "-"
-  },
-  {
-    "n": "Dr. Abhishekh",
-    "c": "-",
-    "p": "-"
-  }
+/* Motion v15.0.3 (motion.dev, MIT licence): animate + spring only, bundled */
+var Motion=(()=>{var z=Object.defineProperty;var Le=Object.getOwnPropertyDescriptor;var We=Object.getOwnPropertyNames;var _e=Object.prototype.hasOwnProperty;var Ke=(e,t)=>{for(var o in t)z(e,o,{get:t[o],enumerable:!0})},je=(e,t,o,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let i of We(t))!_e.call(e,i)&&i!==o&&z(e,i,{get:()=>t[i],enumerable:!(r=Le(t,i))||r.enumerable});return e};var ze=e=>je(z({},"__esModule",{value:!0}),e);var st={};Ke(st,{animate:()=>fe,spring:()=>oe});var N=class{constructor(t){this.stop=()=>{for(let r of this.animations)r.stop()};let o=new Set;for(let r of t)r&&o.add(r.grouped||r);this.animations=[...o]}get finished(){return Promise.all(this.animations.map(t=>t.finished))}getAll(t){return this.animations[0][t]}attachTimeline(t){let o=this.animations.map(r=>r.attachTimeline(t));return()=>{o.forEach((r,i)=>{r&&r(),this.animations[i].stop()})}}get time(){return this.getAll("time")}set time(t){for(let o of this.animations)o.time=t}get speed(){return this.getAll("speed")}set speed(t){for(let o of this.animations)o.speed=t}get state(){return this.getAll("state")}get startTime(){return this.getAll("startTime")}get duration(){return de(this.animations,"duration")}get iterationDuration(){return de(this.animations,"iterationDuration")}play(){for(let t of this.animations)t.play()}pause(){for(let t of this.animations)t.pause()}cancel(){for(let t of this.animations)t.cancel()}complete(){for(let t of this.animations)t.complete()}};function de(e,t){let o=0;for(let r=0;r<e.length;r++){let i=e[r][t];i!==null&&i>o&&(o=i)}return o}var B=class extends N{then(t,o){return this.finished.finally(t).then(()=>{})}};var q=(e,t,o)=>o>t?t:o<e?e:o;var $={};function H(e){let t;return()=>(t===void 0&&(t=e()),t)}var U=e=>e;var v=e=>e*1e3,V=e=>e/1e3;var Z=e=>Array.isArray(e)&&typeof e[0]=="number";var D={delta:0,timestamp:0,isProcessing:!1};var O;function qe(){O=void 0}var J={now:()=>(O===void 0&&J.set(D.isProcessing||$.useManualTiming?D.timestamp:performance.now()),O),set:e=>{O=e,queueMicrotask(qe)}};var F=e=>e.startsWith("--");function xe(e,t,o){F(t)?e.style.setProperty(t,o):e.style[t]=o}var he=(e,t,o)=>e.animate(t,o);function ge(e,{repeat:t,repeatType:o="loop"},r,i=1){let n,s,u=0;for(let l=0;l<e.length;l++){let c=e[l];c!==null&&(u++||(n=c),s=c)}let m=i<0||t&&o!=="loop"&&t%2===1?0:u-1;return!m||r===void 0?m?s:n:r}var G=(e,t,o=10)=>{let r="",i=Math.max(Math.round(t/o),2);for(let n=0;n<i;n++)r+=Math.round(e(n/(i-1))*1e4)/1e4+", ";return`linear(${r.substring(0,r.length-2)})`};function k(e,t=50,o=2e4,r){let i=0,n=e.next(i);for(r?.push(n.value);!n.done&&i<o;)i+=t,n=e.next(i),r?.push(n.value);return i>=o?1/0:i}function ye(e,t=100,o){let{keyframes:r,velocity:i}=e,n=r&&r[r.length-1]-r[0],s=o({...e,velocity:i&&n?i*t/n:i,keyframes:[0,t]}),u=Math.min(k(s),2e4);return{type:"keyframes",ease:x=>s.next(u*x).value/t,duration:V(u)}}var Se=100,Te=10,$e=1,He=800,be=.3,Ue=.3,Ze=.01,Je=2,Qe=.005,Xe=.5,Ye=.01,et=10,ve=.05,Me=e=>e<0?1/Math.max(1+e,ve):Math.max(1-e,ve);function Ee(e,t){if(!(e>1))return 1;let o=Math.sqrt(e*e-1),r=e-o,i=e+o,n=2*o*Math.exp(-t)*(1+t);return De(s=>i*Math.exp(-r*s)-r*Math.exp(-i*s)-n,s=>Math.exp(-i*s)-Math.exp(-r*s),t)/t}function ee(e,t){return e*Math.sqrt(1-t*t)}var tt=12;function De(e,t,o){let r=o;for(let i=1;i<tt;i++)r=r-e(r)/t(r);return r}var X=.001;function ot({duration:e=He,bounce:t=be}){let o,r,i=Me(t);e=q(Ye,et,V(e)),i<1?(o=m=>{let l=m*i,c=l*e,d=ee(m,i),h=Math.exp(-c);return X-l/d*h},r=m=>{let c=m*i*e,d=i*i*m*m*e,h=Math.exp(-c),y=ee(m*m,i);return(-o(m)+X>0?-1:1)*-d*h/y}):(o=m=>{let l=Math.exp(-m*e),c=m*e+1;return-X+l*c},r=m=>{let l=Math.exp(-m*e),c=-m*(e*e);return l*c});let n=5/e,s=De(o,r,n),u=s*Ee(i,s*e),x=u*u;return{stiffness:x,damping:i*2*Math.sqrt(x),duration:v(e)}}var te=(e,t)=>(t?e>=0:e>0)&&e<1/0;function Y(e,t){if(te(e,t))return e}function Ae(e){let t=Y(e.stiffness),o=Y(e.damping,!0),r=Y(e.mass),i={...e,stiffness:t??Se,damping:o??Te,mass:r??$e,isResolvedFromDuration:!1,isTimeDefined:(t??o??r)===void 0&&(e.duration!==void 0||e.bounce!==void 0)};if(i.isTimeDefined){if(e.visualDuration){let n=Me(e.bounce||0),s=2*Math.PI/(e.visualDuration*1.2)*Ee(n,2*Math.PI/1.2);i.stiffness=s*s,i.damping=2*n*Math.sqrt(i.stiffness)}else Object.assign(i,ot(i)),i.isResolvedFromDuration=!0;(!te(i.stiffness)||!te(i.damping,!0))&&(i.stiffness=Se,i.damping=Te)}return i}function Ve(e=Ue,t=be){let o=typeof e!="object"?{visualDuration:e,keyframes:[0,1],bounce:t}:e,r=o.keyframes[0],i=o.keyframes[o.keyframes.length-1],n={done:!1,value:r},{stiffness:s,damping:u,mass:x,duration:m,isResolvedFromDuration:l,isTimeDefined:c}=Ae(o),d=p=>l?0:-V(p),h=u/(2*Math.sqrt(s*x)),y=V(Math.sqrt(s/x)),g=h*y,f={target:i,delta:i-r,velocity:d(o.velocity)||0,restSpeed:0,restDelta:0},ce=()=>{let p=Math.abs(f.delta)<5;f.restSpeed=o.restSpeed||(p?Ze:Je),f.restDelta=o.restDelta||(p?Qe:Xe)};ce();let I,A,P;if(h<1){let p=ee(y,h),a={A:0,sinC:0,cosC:0,t:-1,env:0,sin:0,cos:0};P=()=>{a.A=(f.velocity+g*f.delta)/p,a.sinC=g*a.A+f.delta*p,a.cosC=g*f.delta-a.A*p};let b=S=>{S!==a.t&&(a.t=S,a.env=Math.exp(-g*S),a.sin=Math.sin(p*S),a.cos=Math.cos(p*S))};I=S=>(b(S),f.target-a.env*(a.A*a.sin+f.delta*a.cos)),A=S=>(b(S),a.env*(a.sinC*a.sin+a.cosC*a.cos))}else if(h===1){let p={C:0};P=()=>{p.C=f.velocity+y*f.delta},I=a=>f.target-Math.exp(-y*a)*(f.delta+p.C*a),A=a=>Math.exp(-y*a)*(y*p.C*a-f.velocity)}else{let p=y*Math.sqrt(h*h-1),a=g-p,b=g+p,S=p<1||c?1/0:300/p,R=(T,j)=>Math.exp(j>S?(g-T)*S-g*j:-T*j),E={S:0,F:0};P=()=>{let T=(f.velocity+g*f.delta)/p;E.S=(f.delta+T)/2,E.F=(f.delta-T)/2},I=T=>f.target-E.S*R(a,T)-E.F*R(b,T),A=T=>a*E.S*R(a,T)+b*E.F*R(b,T)}P();let ue=l&&m||null,w={calculatedDuration:ue,retarget:(p,a)=>{f.target=p[p.length-1],f.delta=f.target-p[0],f.velocity=d(a),o.restSpeed&&o.restDelta||ce(),w.calculatedDuration=ue,n.done=!1,P()},velocity:p=>v(A(p)),next:p=>{let a=I(p);if(l)n.done=p>=m;else{let b=v(A(p));n.done=Math.abs(b)<=f.restSpeed&&Math.abs(f.target-a)<=f.restDelta}return n.value=n.done?f.target:a,n},toString:()=>{let p=Math.min(k(w),2e4),a=G(b=>w.next(p*b).value,p,30);return p+"ms "+a}};return w}var oe=Object.assign(Ve,{applyToOptions:e=>{let t=ye(e,100,Ve);return e.ease=t.ease,e.duration=v(t.duration),e.type="keyframes",e}});function rt(e,t){return{kind:e,animation:t,timestamp:J.now(),frameTimestamp:D.timestamp,frameIsProcessing:D.isProcessing}}function Pe(e,t,o){let r=globalThis.__MOTION_INSPECT__;if(r)try{r({...rt("animation-start",e),options:o?{...t,...o}:t})}catch{}}var L=class{constructor(){this.isResolved=!1}get finished(){return this._finished||(this._finished=this.isResolved?Promise.resolve():new Promise(t=>{this._resolve=t}))}updateFinished(){this._finished=this._resolve=void 0,this.isResolved=!1}notifyFinished(){this.isResolved=!0,this._resolve?.()}then(t,o){return this.finished.then(t,o)}};var Be={};function W(e,t){let o=H(e);return()=>Be[t]??o()}var Ce=W(()=>window.ScrollTimeline!==void 0,"scrollTimeline");function re(e){for(let t=1;t<e.length;t++)e[t]??(e[t]=e[t-1])}var M=([e,t,o,r])=>`cubic-bezier(${e}, ${t}, ${o}, ${r})`;var ie={linear:"linear",ease:"ease",easeIn:"ease-in",easeOut:"ease-out",easeInOut:"ease-in-out",circIn:M([0,.65,.55,1]),circOut:M([.55,0,1,.45]),backIn:M([.31,.01,.66,-.59]),backOut:M([.33,1.53,.69,.99])};var _=W(()=>{try{document.createElement("div").animate({opacity:0},{easing:"linear(0, 1)"})}catch{return!1}return!0},"linearEasing");function ne(e,t){if(e)return typeof e=="function"?_()?G(e,t):"ease-out":Z(e)?M(e):Array.isArray(e)?e.map(o=>ne(o,t)||ie.easeOut):ie[e]}function Ie(e,t,o,{delay:r=0,duration:i=300,repeat:n=0,repeatType:s,ease:u="easeOut",times:x}={},m){let l={[t]:o};x&&(l.offset=x);let c=ne(u,i);Array.isArray(c)&&(l.easing=c);let d={delay:r,duration:i,easing:Array.isArray(c)?"linear":c,fill:"both",iterations:n+1,direction:s==="reverse"?"alternate":"normal"};return m&&(d.pseudoElement=m),he(e,l,d)}function we(e){return typeof e=="function"&&"applyToOptions"in e}function Re({type:e,...t}){return we(e)&&_()?e.applyToOptions(t):(t.duration??(t.duration=300),t.ease??(t.ease="easeOut"),t)}var C=class extends L{constructor(t){if(super(),this.finishedTime=null,this.isStopped=!1,this.manualStartTime=null,!t)return;let{element:o,name:r,keyframes:i,pseudoElement:n,allowFlatten:s=!1,finalKeyframe:u,onComplete:x}=t;this.isPseudoElement=!!n,this.allowFlatten=s,this.options=t,typeof process<"u";let m=Re(t);this.animation=Ie(o,r,i,m,n),m.autoplay===!1&&this.animation.pause(),this.animation.onfinish=this.onFinish=()=>{if(this.animation.onfinish=null,this.finishedTime=this.time,!n){let l=ge(i,this.options,u,this.speed);this.updateMotionValue?.(l),xe(o,r,l),this.animation.cancel()}x?.(),this.notifyFinished()},Pe(this,t,m)}play(){this.isStopped||(this.manualStartTime=null,this.animation.onfinish=this.onFinish,this.animation.play(),this.state==="finished"&&this.updateFinished())}pause(){this.animation.pause()}complete(){this.isStopped||(this.animation.onfinish=this.onFinish),this.animation.finish?.()}cancel(){this.animation.onfinish=null;try{this.animation.cancel()}catch{}}stop(){this.isStopped||(this.isStopped=!0,!(this.state==="idle"||this.finishedTime!==null)&&(this.updateMotionValue?this.updateMotionValue():this.commitStyles(),this.isPseudoElement||this.cancel()))}commitStyles(){let t=this.options?.element;!this.isPseudoElement&&t?.isConnected&&this.animation.commitStyles?.()}get duration(){let t=this.animation.effect?.getComputedTiming?.().duration||0;return V(Number(t))}get iterationDuration(){let{delay:t=0}=this.options||{};return this.duration+V(t)}get time(){return V(Number(this.animation.currentTime)||0)}set time(t){let o=this.finishedTime!==null;this.manualStartTime=null,this.finishedTime=null,this.animation.currentTime=v(t),o&&(this.animation.pause(),this.updateFinished())}get speed(){return this.animation.playbackRate}set speed(t){t<0&&(this.finishedTime=null),this.animation.playbackRate=t}get state(){return this.finishedTime!==null?"finished":this.animation.playState}get startTime(){return this.manualStartTime??Number(this.animation.startTime)}set startTime(t){this.manualStartTime=this.animation.startTime=t}attachTimeline({timeline:t,onAttach:o,observe:r}){return this.allowFlatten&&this.animation.effect?.updateTiming({easing:"linear"}),this.animation.onfinish=this.onFinish=null,t&&Ce()?(this.animation.timeline=t,o?.(this.animation),U):r(this)}};var Ne=new WeakMap,ae=(e,t="")=>`${e}:${t}`;function se(e){let t=Ne.get(e);return t||(t=new Map,Ne.set(e,t)),t}function Oe(e,t){if(e?.inherit&&t){let{inherit:o,...r}=e;return{...t,...r}}return e}function me(e,t){let o=e?.[t]??e?.default??e;return o!==e?Oe(o,e):o}var Fe=new Set(["borderWidth","borderTopWidth","borderRightWidth","borderBottomWidth","borderLeftWidth","borderRadius","borderTopLeftRadius","borderTopRightRadius","borderBottomRightRadius","borderBottomLeftRadius","width","maxWidth","height","maxHeight","top","right","bottom","left","inset","insetBlock","insetBlockStart","insetBlockEnd","insetInline","insetInlineStart","insetInlineEnd","padding","paddingTop","paddingRight","paddingBottom","paddingLeft","paddingBlock","paddingBlockStart","paddingBlockEnd","paddingInline","paddingInlineStart","paddingInlineEnd","margin","marginTop","marginRight","marginBottom","marginLeft","marginBlock","marginBlockStart","marginBlockEnd","marginInline","marginInlineStart","marginInlineEnd","fontSize","backgroundPositionX","backgroundPositionY"]);function pe(e,t){for(let o=0;o<e.length;o++)typeof e[o]=="number"&&Fe.has(t)&&(e[o]=e[o]+"px")}var Ge={};function le(e,t,o){if(e==null)return[];if(e instanceof EventTarget)return[e];if(typeof e=="string"){let r=t?t.current:Ge.current?.root||document,i=o?.[e]??r.querySelectorAll(e);return i?Array.from(i):[]}return Array.from(e).filter(r=>r!=null)}function K(e,t){let o=window.getComputedStyle(e);return F(t)?o.getPropertyValue(t):o[t]}function ke(e,t,o,r){let i=[];return it(i,e,t,o,r),nt(i)}function it(e,t,o,r,i){if(t==null)return;let n=le(t,i),s=n.length;typeof process<"u";for(let u=0;u<s;u++){let x=n[u],m={...r};typeof m.delay=="function"&&(m.delay=m.delay(u,s));for(let l in o){let c=o[l];Array.isArray(c)||(c=[c]);let d={...me(m,l)};d.duration&&(d.duration=v(d.duration)),d.delay&&(d.delay=v(d.delay));let h=se(x),y=ae(l,d.pseudoElement||""),g=h.get(y);g&&g.stop(),e.push({map:h,key:y,unresolvedKeyframes:c,options:{...d,element:x,name:l,allowFlatten:!m.type&&!m.ease}})}}}function nt(e){for(let o=0;o<e.length;o++){let{unresolvedKeyframes:r,options:i}=e[o],{element:n,name:s,pseudoElement:u}=i;!u&&r[0]===null&&(r[0]=K(n,s)),re(r),pe(r,s),!u&&r.length<2&&r.unshift(K(n,s)),i.keyframes=r}let t=[];for(let o=0;o<e.length;o++){let{map:r,key:i,options:n}=e[o],s=new C(n);r.set(i,s),s.finished.finally(()=>r.delete(i)),t.push(s)}return t}var at=e=>{function t(o,r,i){return new B(ke(o,r,i,e))}return t},fe=at();return ze(st);})();
+</script>
+<script>
+/* One line per person. n name, c cabins, p phones, e email, s school, r role.
+   null means we do not have it: leave it null rather than guessing. */
+const PEOPLE = [
+  {"n":"Dr. A Balaji","c":["AB01 A-241"],"p":["9444433518"],"e":"a.balaji@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. A. Baseera","c":["AB01 A-103","AB02 FC306"],"p":["9698960667"],"e":null,"s":null,"r":null},
+  {"n":"Dr. A V R Mayuri","c":["AB02 S-209"],"p":["9441438843"],"e":"mayuri2021@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Abdul Rahman","c":["AB02 F-113"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Abdul Rashid","c":["AB01 A-406"],"p":["8109171886"],"e":null,"s":null,"r":null},
+  {"n":"Mr. Abdur Raoof Khan","c":["AB01 A-223"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Abha Sharma","c":["AB02 G-17"],"p":[],"e":"abhasharma@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Abha Trivedi","c":["AB02 S-205"],"p":[],"e":"pc.bhi@vitbhopal.ac.in","s":"SASL","r":"Program Chair, Health Informatics"},
+  {"n":"Dr. Abhay Vidyarthi","c":["AB01 G-25 (AB015-003)"],"p":["8878844486"],"e":"abhay.vidyarthi@vitbhopal.ac.in","s":"SMEC","r":null},
+  {"n":"Dr. Abhinav","c":["AB01 B-404"],"p":["9475451245"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Abhinav Kumar","c":["AB01 A-408"],"p":[],"e":"abhinav.kumar@vitbhopal.ac.in","s":"SCAI","r":null},
+  {"n":"Dr. Abhishek Kumar","c":["AB01 A-121","AB02 G-11"],"p":["9203837010"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Abhishek Kumar Shukla","c":["AB01 A-116"],"p":["8754089331"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Abhishek Shrivastava","c":["AB01 A-205"],"p":[],"e":"abhishek.shrivastava@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Dr. Abhishekh","c":[],"p":[],"e":"abhishekh@vitbhopal.ac.in","s":"SCAI","r":null},
+  {"n":"Dr. Adarsh Patel","c":["AB02 F-121"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Mrs. Adeeba Bilquees","c":["AB01 AB-406"],"p":["6396089994"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Adnan Abbasi","c":["AB01 A-107"],"p":[],"e":"adnanabbasi@vitbhopal.ac.in","s":"SCAI","r":null},
+  {"n":"Ms. Adyasha Sahu","c":["AB02 S-223"],"p":["8984235974"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ajay Kumar Phulre","c":["AB02 S-211"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ajay Sharma","c":["AB01 A-120","AB02 FC413"],"p":["8804552592"],"e":"ajaysharma@vitbhopal.ac.in","s":"VBS","r":null},
+  {"n":"Dr. Ajeet Singh","c":["AB01 B-315","AB02 FC404"],"p":["9805075085"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ambey Verma","c":["AB01 A-410"],"p":["8770450967","9009218023"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Amit Kumar","c":["AB01 C-526"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Amrita Parashar","c":["AB02 F-110"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Anand Motwani","c":["AB01 B-407"],"p":["8818965776"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Anantha Kumaran","c":["AB01 G-07"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Anil Kumar Yadav","c":["AB02 F-120"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Mr. Anil Mewada","c":[],"p":["9131094751"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Anirban Bhowmick","c":[],"p":["9547155428"],"e":"anirban.bhowmick@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Anita Yadav","c":["AB01 A-315"],"p":["9977588551"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Anjali Mathur","c":["AB01 A-319","AB02 FC424"],"p":["9928986023"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Anju","c":["AB02 G-02"],"p":[],"e":"anju.shukla@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Ankur Beohar","c":["AB01 A-244"],"p":["9893383443","9425704533"],"e":"ankur.beohar@vitbhopal.ac.in","s":"SMEC","r":null},
+  {"n":"Dr. Ankur Jain","c":["AB02 S-219"],"p":["7415259169"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ankush Tharkar","c":["AB01 B-411"],"p":["8087181373"],"e":"ankush.tharkar@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Dr. Antima Jain","c":["AB01 A-225","AB02 FC324"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Anupam Sen","c":["AB01 C-522"],"p":["9599492589"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Anvesh Nella","c":["AB01 A-322"],"p":["9503132874"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Arindam Dutta","c":["AB01 C-509"],"p":["7387114521"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Arindam Ghosh","c":["AB01 A-506"],"p":["8328808499"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Arindam Sadhukhan","c":["AB01 A-119"],"p":["7415659511"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Arun Kumar K.","c":["AB01 A-108"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Arup Torai","c":["AB01 B-414"],"p":["9514264651","8103981414"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ashfaq Ahmad Najar","c":["AB02 FC305"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Mr. Ashfaq Ahmed","c":["AB01 B-406"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ashish Kumar Kesarwany","c":["AB01 A-314"],"p":["9043787298"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ashok Kumar Patel","c":["AB01 G-03"],"p":["9360654171"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ava Sharma","c":["AB01 G-21"],"p":["9893948272"],"e":null,"s":null,"r":null},
+  {"n":"Avirup Das","c":["AB01 A-313"],"p":["9674927124"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Bandla Pavan Babu","c":["AB01 B-410","AB02 FC314"],"p":["9030539752"],"e":"bandlapavanbabu@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Benevatho Jaison A","c":["AB01 A-401"],"p":["9994066779"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Bhakti Parashar","c":["AB01 A-304"],"p":["9826722177"],"e":"pc.bba@vitbhopal.ac.in","s":"VBS","r":"Program Chair, BBA"},
+  {"n":"Dr. Bhumika Choksi","c":["AB01 A-318"],"p":["7016527953"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Bhupendra Panchal","c":["AB02 FC415"],"p":[],"e":"bhupendrapanchal@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Bhuvenshwari","c":["AB01 G-18"],"p":["8838270601"],"e":null,"s":null,"r":null},
+  {"n":"Dr. C. P. Koushik","c":["AB02 G-08"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Chandan Kumar Behera","c":["AB01 B-314","AB02 S-215"],"p":["9039490306"],"e":"chandank.behera@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Chandrama Swain","c":["AB01 B-310"],"p":["8460934933"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Chour Singh Rajpoot","c":["AB02 FC402"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. D. Saravanan","c":["AB02 F-112"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Daood Saleem","c":["AB01 C-513","AB02 FC307"],"p":["7832065425"],"e":"daoodsaleem@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Debashis Adhikari","c":["AB01 Room 019"],"p":["9822347215"],"e":null,"s":null,"r":null},
+  {"n":"Ms. Deeksha Singh","c":["AB01 C-402"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Deep Chandra Upadhyay","c":["AB01 C-524"],"p":["9119935285"],"e":"deepchandra.upadhyay@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Mr. Deepak Kimar","c":["AB01 A-419"],"p":["9826081038"],"e":"deepak.kumar@vitbhopal.ac.in","s":null,"r":null},
+  {"n":"Dr. Dev brat Gupta","c":["AB01 G-10"],"p":["9079344563"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Devanand","c":[],"p":[],"e":"devanand@vitbhopal.ac.in","s":"SCAI","r":null},
+  {"n":"Devendra Kumar & Ashutosh Singh","c":["AB01 C-539"],"p":["8989806880"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Devraj Vishnu","c":["AB02 F-108"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Dheresh Soni","c":["AB01 A-217","AB02 FC418"],"p":["8878743351"],"e":"dheresh.soni@vitbhopal.ac.in","s":null,"r":null},
+  {"n":"Dr. Dilip Kumar","c":["AB01 G-20"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Dip Mukherjee","c":["AB01 A-211"],"p":["9758648636"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Dipanjana Hazra","c":["AB01 A-524"],"p":["9340355344"],"e":null,"s":null,"r":null},
+  {"n":"Dipankar Sutradhar","c":["AB01 A-507"],"p":["7308126760"],"e":null,"s":null,"r":null},
+  {"n":"Dipti Bhojwari & Vikas","c":["AB01 C-507"],"p":["9748581767"],"e":null,"s":null,"r":null},
+  {"n":"Dr. E. Nirmala","c":["AB02 F-104"],"p":[],"e":"e.nirmala@vitbhopal.ac.in","s":null,"r":null},
+  {"n":"Dr. Enagandula Prasad","c":["AB01 A-416"],"p":["9908150216"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Feroz Babu","c":["AB01 B-505"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. G. R. Hemalakshmi","c":["AB01 G-14","AB02 S-221"],"p":["9500396629"],"e":null,"s":null,"r":null},
+  {"n":"Dr. G. Vishnuvarthanan","c":[],"p":[],"e":"vishnuvarthanan@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Ganeshan G.","c":["AB01 A-415"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Gargi Roy","c":[],"p":[],"e":"gargiroy@vitbhopal.ac.in","s":"SCAI","r":null},
+  {"n":"Dr. Gaurav Soni","c":["AB01 C-404","AB02 FC301"],"p":["9826018671"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Geetanjali Giri","c":["AB01 B-309"],"p":["9840403316"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Gobinda Ghosh","c":["AB01 A-421"],"p":["9131128386"],"e":"gobindaghosh@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Gopal S Tandel","c":["AB01 A-218"],"p":["9893773358"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Gunjan Ansari","c":["AB01 2nd Floor Ext.","AB02 FC417"],"p":["9910010941"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Hariharan R","c":["AB02 S-207"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Hariharasitaraman S","c":[],"p":["9940295262"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Harish Babu","c":["AB01 G-22"],"p":["9885168010"],"e":null,"s":null,"r":null},
+  {"n":"Harish Chandra","c":["AB01 A-216"],"p":["7248659909"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Harshlata Vishwakarma","c":["AB02 F-105"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Hemant Kumar Nashine","c":["AB01 A-109"],"p":["8770771319"],"e":"hemantkumar.nashine@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Hemraj S.L.","c":["AB02 F-107"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Humaira Fatima","c":["AB01 A-509"],"p":["7455838246","8307962979"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Indhumathi","c":["AB01 A-311"],"p":["9748005527"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Irfan Alam","c":["AB02 S-202"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. J Manikandan","c":[],"p":["7871114176","9842221962"],"e":"manikandan.j@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Jagriti Gupta","c":["AB01 B-409"],"p":["8655564262"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Jalaluddin Khan","c":["AB02 S-218"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Jasmine Selvakumari","c":["AB01 G-05"],"p":["9003397713"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Jastin Samual","c":["AB01 A-205"],"p":["9445842201"],"e":null,"s":null,"r":null},
+  {"n":"Mr. Javed Khan Sheikh","c":["AB02 FC315"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Jitendra Pratap Singh Mathur","c":["AB01 A-413","AB02 FC311"],"p":["9893536675"],"e":null,"s":null,"r":null},
+  {"n":"Dr. J.P. Shritharanyaa","c":["AB01 G-17"],"p":["8098999684"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Juhi Yasmeen","c":["AB01 A-238"],"p":["8273788594"],"e":"juhiyasmeen@vitbhopal.ac.in","s":"VBS","r":null},
+  {"n":"Dr. Jyothi Chouhan","c":["AB02 G-14"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Jyoti Badge","c":["AB01 B-504"],"p":["9993945259"],"e":null,"s":null,"r":null},
+  {"n":"Dr. K. Murugeswari","c":["AB01 A-403","AB02 FC408"],"p":["9994276824"],"e":null,"s":null,"r":null},
+  {"n":"Ms. Kalyani Wankehde","c":["AB01 A-422"],"p":["9970069072"],"e":"kalyanikeshaoraowankhede@vitbhopal.ac.in","s":"SOA","r":"Assistant Professor (Architecture)"},
+  {"n":"Dr. Kamlesh Chandravanshi","c":["AB01 AB-410","AB02 FC403"],"p":["9009217763"],"e":"kamlesh.chandravanshi@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Kannaiya Raja N","c":["AB01 A-240","AB02 FC423"],"p":["9179948303"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Komarasamy G","c":["AB02 G-03"],"p":[],"e":"komarasamy.g@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. KR. Sivabalan","c":["AB01 C-532","AB02 FC320"],"p":["9698766754"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Krishna Chouhan","c":["AB01 G-31 (AB015-009)"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Kumar Pandey","c":["AB01 A-303"],"p":["8178376418"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Kumkum Dubey","c":["AB01 A-501"],"p":["9944059288"],"e":null,"s":null,"r":null},
+  {"n":"Mrs. Kumkum Dubey","c":["AB01 A-414"],"p":["7879852589","9994613458"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Lakshmi D.","c":["AB02 F-122"],"p":["9945379089"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Lokesh Malviya","c":["AB02 FC313"],"p":["7394999590"],"e":"lokeshmalviya@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. M K Jayanthi Kannan","c":["AB02 F-115"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. M Manimaran","c":["AB02 G-09"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. M. Maragatharajan","c":["AB01 A-212","AB02 FC303"],"p":["9003613484"],"e":null,"s":null,"r":null},
+  {"n":"Dr. M Suresh","c":["AB01 G-28 (AB015-006)"],"p":["9437217290"],"e":"dean.seee@vitbhopal.ac.in","s":"SEEE","r":"Dean, SEEE"},
+  {"n":"Dr. Mahendran","c":["AB01 AB-210"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Mamta Agarwal","c":["AB01 A-201"],"p":["9425027637"],"e":null,"s":null,"r":null},
+  {"n":"Mr. Manikandan S.P","c":["AB01 A-407"],"p":["9597525705"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Manisha Jain","c":["AB01 G-04"],"p":["9993110355","9039826104"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Manisha Singh","c":["AB01 G-33 (AB015-011)"],"p":["9425005177"],"e":"manisha.singh@vitbhopal.ac.in","s":"VBS","r":null},
+  {"n":"Dr. Manoj Acharya","c":["AB01 A-204"],"p":["7354155194","9826215494"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Manoj Kumar","c":["AB02 F-118"],"p":[],"e":"manojkumar@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Manorma Chouhan","c":["AB02 F-102"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Mayank Sharma","c":["AB01 A-113"],"p":["9755213002"],"e":null,"s":null,"r":null},
+  {"n":"Md. Tauseef Qamar","c":["AB01 B-413"],"p":["7217353750"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Md. Zeeshan","c":["AB01 A-112"],"p":["9760356167"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Mohammad Ishrat","c":["AB02 FC319"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Mohammad Sultan Alam","c":["AB02 FC321"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Mr. Mohd Amir","c":["AB01 AB-506"],"p":["7906944085"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Mohd Rafi Lone","c":["AB02 S-222"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Mohd Tangeel & Chaitanya","c":["AB01 C-512"],"p":["8984235974"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Monalisha","c":["AB01 B-403"],"p":["9949830498"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Monica","c":["AB02 FC405"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Mostaid Ahmed","c":["AB01 A-504"],"p":["8085102581"],"e":null,"s":null,"r":null},
+  {"n":"M.R. Thiyagu Priyadharsan","c":["AB01 AB-510"],"p":["9994115629"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Muneeswaran V","c":["AB02 S-204"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Munsifa Firdaus Khan","c":["AB01 A-515","AB02 FC412"],"p":["9630400659"],"e":null,"s":null,"r":null},
+  {"n":"Dr. N. B. Prakash","c":["AB02 S-214"],"p":[],"e":"prakash@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Narottam Das Patel","c":["AB02 F-117"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Navneet Kumar Verma","c":["AB01 A-203"],"p":["9598663322"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Neeraj Sharma","c":["AB01 A-122"],"p":["9770240818"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Neha Choubey","c":["Admission office"],"p":["9713606045"],"e":null,"s":"Admin","r":"Admissions Officer"},
+  {"n":"Dr. Nilamadhab Mishra","c":["AB02 F-119"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Nilesh Kunhare","c":["AB01 C-401","AB02 FC310"],"p":["9685251246"],"e":null,"s":null,"r":null},
+  {"n":"Nitisha Pandey & Disha Kunda","c":["AB01 C-508"],"p":["7011745833"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Om Prakash Pahari","c":["AB01 A-316"],"p":["9583085832"],"e":"om.prakash@vitbhopal.ac.in","s":"SMEC","r":null},
+  {"n":"Dr. P. Monica","c":["AB01 A-519"],"p":["9014462249"],"e":null,"s":null,"r":null},
+  {"n":"P. Narendra Babu","c":["AB01 AB-410"],"p":["6281571216","9553773487"],"e":"narendrababu.p@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"P. Vayunandanakishore","c":["AB01 A-526"],"p":["9730951876"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Palas Mandal","c":[],"p":[],"e":"palasmandal@vitbhopal.ac.in","s":"SCAI","r":null},
+  {"n":"Dr. Pallabi Sarkar","c":["AB01 A-310"],"p":["8249232450"],"e":"pallabi.sarkar@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Dr. Pallav","c":["AB01 A-215"],"p":["7063696967"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Pankaj Kumar","c":["AB01 A-417"],"p":["9508237322"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Paras Jain","c":["AB02 G-22"],"p":[],"e":"paras.jain@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Pavan Kumar","c":["AB01 A-110"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Pavithra Rathinavel","c":["AB01 B-415"],"p":["9994988310"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Pijush Kanti Mondal","c":["AB01 A-214"],"p":["8670758175"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Pon Harshavardhanan","c":["AB02 G-12"],"p":[],"e":"dean.scai@vitbhopal.ac.in","s":"SCAI","r":"Dean, SCAI"},
+  {"n":"Dr. Pooja","c":["AB01 A-312"],"p":["8610285129"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Pradeep Kashyap","c":["AB01 A-325"],"p":["7465967251"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Pradeep Kumar Mishra","c":["AB02 G-21"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Pramod Kumar Bhatt","c":[],"p":[],"e":"pramodkumarbhatt@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Prasad Begde","c":["AB01 C-540"],"p":["8225048609"],"e":"prasad.begde@vitbhopal.ac.in","s":"VBS","r":null},
+  {"n":"Dr. Prashant G K","c":["AB01 A-250"],"p":["9910010941"],"e":"prashant.gk@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Dr. Pratosh Kumar Pal","c":["AB02 G-19"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Praveen Kumar Tyagi","c":["AB02 FC414"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Praveen Lalwani","c":["AB02 G-15"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Preetam Suman","c":["AB01 A-208","AB02 FC421"],"p":["7376333523"],"e":"preetam.suman@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Priscilla Dinkar Morya","c":["AB02 S-224"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Priya Mumaran","c":["AB01 A-418"],"p":["7004465671"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Priyanka Ray","c":["AB01 A-114"],"p":["7006910686"],"e":null,"s":null,"r":null},
+  {"n":"Pushpdant Jain","c":["AB01 A-412"],"p":["9437786562"],"e":"pushpdant.jain@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Dr. Pushpinder Singh Patheja","c":["AB01 G-09","AB02 F-101"],"p":["9893273243"],"e":"dean.scope@vitbhopal.ac.in","s":"SCOPE","r":"Dean, SCOPE"},
+  {"n":"Dr. R. Senthil Kumar","c":["AB01 G-11"],"p":["7904219703"],"e":null,"s":null,"r":null},
+  {"n":"Dr. R. Sukumar","c":["AB02 S-210"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Raghavendra Mishra","c":["AB02 G-06"],"p":[],"e":"raghavendra.mishra@vitbhopal.ac.in","s":"SMEC","r":null},
+  {"n":"Rahul Kumar Chaturvedi","c":["AB01 A-234"],"p":["8858709096","8299748659"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Rajdeep Singh Payal","c":["AB01 A-321"],"p":["9389634514"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Rajeev","c":["AB01 A-248"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Rajendra Mahanandia","c":[],"p":["9438659192"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Rajit Nair","c":["AB02 F-123"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Rajneesh Kumar Patel","c":["AB02 FC407"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Rakesh Shrivastava","c":["AB02 S-213"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ram Kumar","c":["AB01 C-501","AB02 F-114"],"p":["9770045634"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ramraj Dangi","c":["AB01 A-424","AB02 FC401"],"p":["8770781163","9691650660"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ramu Pashupathi Suganeshwar","c":["AB01 A-308"],"p":["7899036744"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Ranjitha Kumar","c":["AB01 B-402"],"p":["8050463898"],"e":"ranjithakumar@vitbhopal.ac.in","s":"SCAI","r":null},
+  {"n":"Dr. Ravi Verma","c":["AB01 A-514","AB02 FC309"],"p":["8770995536"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Reena Jain","c":["AB01 A-104"],"p":["8989982847"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Rizwan Ur Rahman","c":["AB02 S-220"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Rohit Sharma","c":[],"p":[],"e":"rohit.sharma@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Dr. Rudra Kalyan Nayak","c":["AB02 S-208"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Rupesh Kumari","c":["AB01 A-111"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. S. Aanjankumar","c":["AB01 A-224","AB02 FC322"],"p":["9786501012"],"e":null,"s":null,"r":null},
+  {"n":"Dr. S. Balaguru","c":["AB01 Dean Office (SMEC)"],"p":[],"e":"dean.smec@vitbhopal.ac.in","s":"SMEC","r":"Dean, SMEC"},
+  {"n":"Dr. S Devaraju","c":["AB02 F-116"],"p":[],"e":"devaraju.s@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. S. K. Das","c":["AB01 B-508"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. S. Kannan","c":["AB01 G-01"],"p":["7702672411"],"e":null,"s":null,"r":null},
+  {"n":"Dr. S. Periyanayagi","c":["AB02 G-13"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. S. Poonkuntran","c":["AB02 FC312"],"p":["9894432890"],"e":"ed.cse@vitbhopal.ac.in","s":"SCOPE","r":"Executive Director / Professor, CSE"},
+  {"n":"Dr. Sajjad Ahmed","c":["AB02 G-10"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sanay Naha","c":["AB01 A-249"],"p":["9865483413"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sandeep Monga","c":["AB01 G-13"],"p":["7999324362"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sandip Mal","c":["AB01 A-207","AB02 FC422"],"p":["7974537024"],"e":"sandip.mal@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Sanjib Nayak","c":["AB01 A-517"],"p":["9635474279"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Santhosh Kumar Sahoo","c":["AB02 F-103"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Santosh Bal","c":["AB01 B-301"],"p":["9791322178"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Santosh Kumar Bhal","c":["AB01 A-512"],"p":["9373410389"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Saravanan S","c":["AB02 G-07"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sasmita Padhy","c":["AB01 A-206","AB02 FC420"],"p":["9040946658"],"e":"sasmita.padhy@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Saurabh Bhargava","c":[],"p":[],"e":"saurabhbhargava@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Dr. Saurabh Kumar Maurya","c":["AB01 A-520"],"p":["9532437348"],"e":"saurabhkumarmaurya@vitbhopal.ac.in","s":"SCAI","r":null},
+  {"n":"Dr. Saurabh Mishra","c":["AB01 B-313"],"p":["7394999590"],"e":null,"s":null,"r":null},
+  {"n":"Saurav Prasad","c":["AB01 C-506"],"p":["9310157546"],"e":null,"s":null,"r":null},
+  {"n":"SDC Team","c":["AB01 AB-311"],"p":[],"e":null,"s":"Admin","r":"Software Development Cell"},
+  {"n":"Dr. Senthilkumar","c":["AB02 G-01"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Shafiul Alom Ahmed","c":["AB01 A-117","AB01 B-513"],"p":["9706931206"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Shagun Sharma","c":["AB02 S-216"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Shahab Saquib Sohail","c":["AB01 C-515","AB02 FC317"],"p":["9897771213"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Shahana Gajala Qureshi","c":["AB02 G-20"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sharad Chandra Tripathi","c":["AB01 G-15"],"p":["8310597038"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sharmila","c":["AB01 A-402"],"p":["9715614081"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sharmila Joseph","c":["AB02 FC416"],"p":[],"e":"sharmila.joseph@vitbhopal.ac.in","s":"VBS","r":null},
+  {"n":"Dr. Sheetal Sharma","c":["AB01 A-102"],"p":["8103553591"],"e":"deansoa@vitbhopal.ac.in","s":"SOA","r":"Dean, School of Architecture"},
+  {"n":"Dr. Shiv Manjaree Gopaliya","c":[],"p":[],"e":"shivmanjaree@vitbhopal.ac.in","s":"SEEE","r":null},
+  {"n":"Dr. Shiv Shankar Prasad","c":["AB02 S-217"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Shriram R","c":[],"p":["7358194673"],"e":"shriram.r@vitbhopal.ac.in","s":null,"r":null},
+  {"n":"Dr. Shweta Saxena","c":["AB02 S-206"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Shweta Singh","c":["AB01 A-518"],"p":["7237065141"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Shwetha Mukarjee","c":[],"p":["7697867027"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sibananda Mohanty","c":["AB01 B-507"],"p":["7680854848"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Siddartha Maiti","c":["AB01 A-245"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Siddharth Singh Chouhan","c":["AB01 A-242","AB02 FC316"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Siradujun","c":["AB01 G-30 (AB015-008)"],"p":["9043787298"],"e":"sirajudeen.a@vitbhopal.ac.in","s":"SMEC","r":null},
+  {"n":"Dr. Sivasankaran","c":["AB01 A-243"],"p":["9843836991"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Soma Saha","c":["AB01 AB-406"],"p":["8269896171"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sonjoy Pan","c":["AB01 B-305"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Soumitra Keshari Nayak","c":["AB01 A-246"],"p":["9321923010"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sripriyan","c":["AB01 A-115"],"p":["7006483148"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Subash Chandra Bose","c":["AB02 G-04"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Subhash Chandra Patel","c":["AB01 A-404","AB02 G-16"],"p":["7905407837"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Subrata Nath","c":["AB01 A-508"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sultan Alam","c":["AB01 C-504"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Sumit Som","c":["AB01 A-426"],"p":["8697506423"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Suneet Joshi","c":["AB01 B-512","AB02 FC308"],"p":["7748946630"],"e":"suneetjoshi@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Tanya Nishad & Disha Kumari","c":["AB01 A-513"],"p":["8257041061","9007847469"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Thamim","c":["AB01 B-408"],"p":["8667230036"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Trapti Sharma","c":["AB02 F-124"],"p":[],"e":"traptisharma@vitbhopal.ac.in","s":"SMEC","r":null},
+  {"n":"Udai Kumar","c":["AB01 C-537"],"p":["7651914458"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Velmurugan L","c":["AB01 G-24 (AB015-002)","AB02 F-111"],"p":["9698227440"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Venkat Prasad Padhy","c":["AB02 G-24"],"p":[],"e":"venkat.prasad@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Venkateswara Rao","c":["AB02 FC302"],"p":[],"e":"nilam.venkatakoteswararao@vitbhopal.ac.in","s":"SCAI","r":null},
+  {"n":"Dr. Vijay Birchha","c":["AB02 S-203"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Vijay Kumar Patidar","c":["AB01 A-226"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Vijay Kumar Trivedi","c":["AB02 FC409"],"p":["9455222528"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Vijendra Singh Bramhe","c":["AB01 C-505","AB02 FC410"],"p":["8954675017"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Vikas Panthi","c":["AB01 A-324","AB02 FC419"],"p":["9778460751"],"e":"vikas.panthi@vitbhopal.ac.in","s":null,"r":null},
+  {"n":"Dr. Vinesh Kumar","c":["AB02 G-05"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Vinod Bhatt","c":["AB01 G-02"],"p":["9826143220"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Vinod Kumar Jata","c":["AB01 C-510"],"p":["8239074693"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Vipin Jain","c":["AB02 FC318"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Vipin Mishra","c":["AB01 A-409"],"p":["8349390186"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Virendra Singh Kushwah","c":["AB01 A-309","AB02 S-212"],"p":["7415869616"],"e":"virendra.kushwah@vitbhopal.ac.in","s":"SASL","r":null},
+  {"n":"Dr. Vivek Parashar","c":["AB01 A-239"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Vivek Sharma","c":["AB01 A-219"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Xavier","c":["AB01 B-312"],"p":["9486915394"],"e":null,"s":null,"r":null},
+  {"n":"Dr. Yogesh Shukla","c":["Admission office"],"p":["9479877102"],"e":null,"s":"Admin","r":"Admissions Officer"},
+  {"n":"Dr. Zaheer Kareem Ansari","c":["AB01 G-12"],"p":[],"e":null,"s":null,"r":null},
+  {"n":"Dr. Zavad Khan","c":["AB01 G-16"],"p":[],"e":null,"s":null,"r":null}
 ];
 
-/* ===================== EMAIL MAP ===================== */
-const emailMap = {
-  "Dr. Pushpinder Singh Patheja": "dean.scope@vitbhopal.ac.in",
-  "Dr. S. Poonkuntran": "ed.cse@vitbhopal.ac.in",
-  "Dr. Pon Harshavardhanan": "dean.scai@vitbhopal.ac.in",
-  "Dr. M Suresh": "dean.seee@vitbhopal.ac.in",
-  "Dr. S. Balaguru": "dean.smec@vitbhopal.ac.in",
-  "Dr. Sheetal Sharma": "deansoa@vitbhopal.ac.in",
-  "Dr. Bhakti Parashar": "pc.bba@vitbhopal.ac.in",
-  "Dr. Preetam Suman": "preetam.suman@vitbhopal.ac.in",
-  "Dr. Sasmita Padhy": "sasmita.padhy@vitbhopal.ac.in",
-  "Dr. Dheresh Soni": "dheresh.soni@vitbhopal.ac.in",
-  "Dr. Vikas Panthi": "vikas.panthi@vitbhopal.ac.in",
-  "Dr. E. Nirmala": "e.nirmala@vitbhopal.ac.in",
-  "Dr. R. Shriram": "shriram.r@vitbhopal.ac.in",
-  "Dr. Sandip Mal": "sandip.mal@vitbhopal.ac.in",
-  "Dr. Chandan Kumar Behera": "chandank.behera@vitbhopal.ac.in",
-  "Dr. J. Manikandan": "manikandan.j@vitbhopal.ac.in",
-  "Dr. Kamlesh Chandravanshi": "kamlesh.chandravanshi@vitbhopal.ac.in",
-  "Dr. Daood Saleem": "daoodsaleem@vitbhopal.ac.in",
-  "Dr. Lokesh Malviya": "lokeshmalviya@vitbhopal.ac.in",
-  "Dr. N. B. Prakash": "prakash@vitbhopal.ac.in",
-  "Dr. Bandla Pavan Babu": "bandlapavanbabu@vitbhopal.ac.in",
-  "Dr. Suneet Joshi": "suneetjoshi@vitbhopal.ac.in",
-  "Dr. Komarasamy G": "komarasamy.g@vitbhopal.ac.in",
-  "Dr. Anju Shukla": "anju.shukla@vitbhopal.ac.in",
-  "Dr. Virendra Singh Kushwah": "virendra.kushwah@vitbhopal.ac.in",
-  "Mr. Bhupendra Panchal": "bhupendrapanchal@vitbhopal.ac.in",
-  "Dr. G. Vishnuvarthanan": "vishnuvarthanan@vitbhopal.ac.in",
-  "Dr. Abha Sharma": "abhasharma@vitbhopal.ac.in",
-  "Dr. Manoj Kumar": "manojkumar@vitbhopal.ac.in",
-  "Dr. Satyabrata Nath": "satyabratanath@vitbhopal.ac.in",
-  "Dr. Pramod Kumar Bhatt": "pramodkumarbhatt@vitbhopal.ac.in",
-  "Dr. Venkat Prasad Padhy": "venkat.prasad@vitbhopal.ac.in",
-  "Dr. S. Devaraju": "devaraju.s@vitbhopal.ac.in",
-  "Dr. Paras Jain": "paras.jain@vitbhopal.ac.in",
-  "Dr. A V R Mayuri": "mayuri2021@vitbhopal.ac.in",
-  "Dr. Abha Trivedi": "pc.bhi@vitbhopal.ac.in",
-  "Dr. Trapti Sharma": "traptisharma@vitbhopal.ac.in",
-  "Dr. Raghavendra Mishra": "raghavendra.mishra@vitbhopal.ac.in",
-  "Dr. A. Sirajudeen": "sirajudeen.a@vitbhopal.ac.in",
-  "Dr. Abhay Vidyarthi": "abhay.vidyarthi@vitbhopal.ac.in",
-  "Dr. Om Prakash Pahari": "om.prakash@vitbhopal.ac.in",
-  "Dr. Ankur Beohar": "ankur.beohar@vitbhopal.ac.in",
-  "Dr. Pallabi Sarkar": "pallabi.sarkar@vitbhopal.ac.in",
-  "Dr. Deep Chandra Upadhyay": "deepchandra.upadhyay@vitbhopal.ac.in",
-  "Dr. Anirban Bhowmick": "anirban.bhowmick@vitbhopal.ac.in",
-  "Dr. Narendra Babu": "narendrababu.p@vitbhopal.ac.in",
-  "Dr. Rohit Sharma": "rohit.sharma@vitbhopal.ac.in",
-  "Dr. Pushpdant Jain": "pushpdant.jain@vitbhopal.ac.in",
-  "Dr. Ankush D Tharkar": "ankush.tharkar@vitbhopal.ac.in",
-  "Dr. Prashant G K": "prashant.gk@vitbhopal.ac.in",
-  "Dr. Abhishek Shrivastava": "abhishek.shrivastava@vitbhopal.ac.in",
-  "Dr. Shiv Manjaree Gopaliya": "shivmanjaree@vitbhopal.ac.in",
-  "Dr. Saurabh Bhargava": "saurabhbhargava@vitbhopal.ac.in",
-  "Dr. Ranjitha Kumar": "ranjithakumar@vitbhopal.ac.in",
-  "Dr. Abhinav Kumar": "Abhinav.kumar@vitbhopal.ac.in",
-  "Dr. Nilam Venkata Koteswararao": "nilam.venkatakoteswararao@vitbhopal.ac.in",
-  "Dr. Palas Mandal": "palasmandal@vitbhopal.ac.in",
-  "Dr. Gargi Roy": "gargiroy@vitbhopal.ac.in",
-  "Dr. Devanand": "devanand@vitbhopal.ac.in",
-  "Dr. Abhishekh": "abhishekh@vitbhopal.ac.in",
-  "Dr. Adnan Abbasi": "adnanabbasi@vitbhopal.ac.in",
-  "Dr. Saurabh Kumar Maurya": "saurabhkumarmaurya@vitbhopal.ac.in",
-  "Ar. Kalyani Wankhede": "kalyanikeshaoraowankhede@vitbhopal.ac.in",
-  "Dr. Prasad Begde": "prasad.begde@vitbhopal.ac.in",
-  "Dr. Manisha Singh": "manisha.singh@vitbhopal.ac.in",
-  "Dr. Sharmila Joseph": "sharmila.joseph@vitbhopal.ac.in",
-  "Dr. Ajay Sharma": "ajaysharma@vitbhopal.ac.in",
-  "Dr. Juhi Yasmeen": "juhiyasmeen@vitbhopal.ac.in",
-  "Dr. Gobinda Ghosh": "gobindaghosh@vitbhopal.ac.in",
-  "Dr. A Balaji": "a.balaji@vitbhopal.ac.in",
-  "Dr. Hemant Kumar Nashine": "hemantkumar.nashine@vitbhopal.ac.in"
+const SCHOOLS = {
+  SCOPE: 'School of Computing Science and Engineering',
+  SCAI: 'School of Computing Science Engineering and Artificial Intelligence',
+  SEEE: 'School of Electrical and Electronics Engineering',
+  SMEC: 'School of Mechanical Engineering',
+  SASL: 'School of Advanced Sciences and Languages',
+  SOA: 'School of Architecture',
+  VBS: 'VIT Business School',
+  Admin: 'Administration'
+};
+const FLOORS = ['Ground floor', 'First floor', 'Second floor', 'Third floor', 'Fourth floor', 'Fifth floor'];
+const BLOCKS = { AB01: { label: 'AB-01', top: 5, cls: 'ab1' }, AB02: { label: 'AB-02', top: 4, cls: 'ab2' } };
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const flat = s => String(s || '').toLowerCase().replace(/[^a-z0-9@]/g, '');
+const icon = n => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const bare = n => n.replace(/^(Dr|Prof|Mr|Ms|Mrs|Ar)\.\s*/i, '');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const springy = { type: Motion.spring, stiffness: 420, damping: 34 };
+const move = (el, to, opt) => calm.matches ? null : Motion.animate(el, to, opt);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } }
 };
 
-function normalizeKey(str) {
-  return (str || '')
-    .replace(/^(Dr\.|Prof\.|Mr\.|Ms\.|Mrs\.|Ar\.)\s*/gi, '')
-    .replace(/[^a-zA-Z0-9\s]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase();
+function parseCabin(raw) {
+  const m = raw.match(/^(AB0[12]) (.+)$/);
+  if (!m) return { raw, block: null, floor: null, room: raw, copy: raw };
+  const [, block, rest] = m;
+  const alt = rest.match(/^(.+?) \((AB[^)]+)\)$/);
+  const room = alt ? alt[1] : rest;
+  let floor = null;
+  if (/^(G-|Room 0)/.test(room)) floor = 0;
+  else if (!/^Dean/.test(room)) { const d = room.match(/\d/); if (d) floor = +d[0]; }
+  return { raw, block, floor, room, alt: alt && alt[2], copy: `${BLOCKS[block].label} ${room}` };
 }
+const placeOf = c => !c.block ? '' : `${BLOCKS[c.block].label}${c.floor === null ? '' : ', ' + FLOORS[c.floor].toLowerCase()}`;
+const colour = c => c && c.floor !== null && c.floor !== undefined ? `var(--f${c.floor})` : 'var(--fx)';
 
-function tokenSortKey(str) {
-  return normalizeKey(str).split(' ').filter(Boolean).sort().join(' ');
-}
-
-const normEmailMap = new Map();
-const tokenEmailMap = new Map();
-
-for (const [name, email] of Object.entries(emailMap)) {
-  normEmailMap.set(normalizeKey(name), email);
-  tokenEmailMap.set(tokenSortKey(name), email);
-}
-
-const manualEmailAliases = {
-  "badla pawan babu": "bandlapavanbabu@vitbhopal.ac.in",
-  "dheeresh soni": "dheresh.soni@vitbhopal.ac.in",
-  "p narendra babu": "narendrababu.p@vitbhopal.ac.in",
-  "kalyani wankehde": "kalyanikeshaoraowankhede@vitbhopal.ac.in",
-  "ankush tharkar": "ankush.tharkar@vitbhopal.ac.in",
-  "subrata nath": "satyabratanath@vitbhopal.ac.in",
-  "venkateswara rao": "nilam.venkatakoteswararao@vitbhopal.ac.in",
-  "anju": "anju.shukla@vitbhopal.ac.in",
-  "siradujun": "sirajudeen.a@vitbhopal.ac.in",
-  "prasad begde": "prasad.begde@vitbhopal.ac.in",
-  "abhay vidyarthi": "abhay.vidyarthi@vitbhopal.ac.in",
-  "chandan behera": "chandank.behera@vitbhopal.ac.in",
-  "a balaji": "a.balaji@vitbhopal.ac.in",
-  "devaraju s": "devaraju.s@vitbhopal.ac.in",
-  "s devaraju": "devaraju.s@vitbhopal.ac.in",
-  "virenar kushwaha": "virendra.kushwah@vitbhopal.ac.in",
-  "virendra singh kushwah": "virendra.kushwah@vitbhopal.ac.in",
-  "deepak kimar": "deepak.kumar@vitbhopal.ac.in",
-  "manikandan sp": "manikandan.j@vitbhopal.ac.in",
-  "j manikandan": "manikandan.j@vitbhopal.ac.in",
-  "gk": "prashant.gk@vitbhopal.ac.in",
-  "prashant gk": "prashant.gk@vitbhopal.ac.in",
-  "abhishek shrivastav": "abhishek.shrivastava@vitbhopal.ac.in",
-  "abhishek shrivastava": "abhishek.shrivastava@vitbhopal.ac.in"
-};
-
-for (const [k, v] of Object.entries(manualEmailAliases)) {
-  normEmailMap.set(k, v);
-  tokenEmailMap.set(tokenSortKey(k), v);
-}
-
-function resolveEmail(name) {
-  const k1 = normalizeKey(name);
-  if (normEmailMap.has(k1)) return normEmailMap.get(k1);
-  const k2 = tokenSortKey(name);
-  if (tokenEmailMap.has(k2)) return tokenEmailMap.get(k2);
-  return null;
-}
-
-const roleMap = {
-  "dean.scope@vitbhopal.ac.in": "Dean, SCOPE",
-  "ed.cse@vitbhopal.ac.in": "Executive Director, CSE",
-  "dean.scai@vitbhopal.ac.in": "Dean, SCAI",
-  "dean.seee@vitbhopal.ac.in": "Dean, SEEE",
-  "dean.smec@vitbhopal.ac.in": "Dean, SMEC",
-  "deansoa@vitbhopal.ac.in": "Dean, School of Architecture",
-  "pc.bba@vitbhopal.ac.in": "Program Chair, BBA",
-  "pc.bhi@vitbhopal.ac.in": "Program Chair, Health Informatics"
-};
-
-const namedRoles = {
-  "pushpinder singh patheja": "Dean, SCOPE",
-  "s poonkuntran": "Executive Director / Professor, CSE",
-  "poonkuntran s": "Executive Director / Professor, CSE",
-  "pon harshavardhanan": "Dean, SCAI",
-  "m suresh": "Dean, SEEE",
-  "s balaguru": "Dean, SMEC",
-  "sheetal sharma": "Dean, School of Architecture",
-  "bhakti parashar": "Program Chair, BBA",
-  "abha trivedi": "Program Chair, Health Informatics",
-  "neha choubey": "Admissions Officer",
-  "yogesh shukla": "Admissions Officer",
-  "sdc team": "Software Development Cell",
-  "kalyani wankhede": "Assistant Professor (Architecture)",
-  "kalyani wankehde": "Assistant Professor (Architecture)"
-};
-
-function resolveRole(name, email, cabin) {
-  const norm = normalizeKey(name);
-  if (namedRoles[norm]) return namedRoles[norm];
-  if (email && roleMap[email.toLowerCase()]) return roleMap[email.toLowerCase()];
-  if (email && email.toLowerCase().startsWith('dean.')) return 'Dean';
-  if (email && email.toLowerCase().startsWith('pc.')) return 'Program Chair';
-  if (cabin && cabin.toLowerCase().includes('admission')) return 'Admissions Officer';
-  if (norm.includes('&')) return 'Faculty Members';
-  if (norm === 'sdc team') return 'Software Development Cell';
-  if (/^Ar\./i.test(name)) return 'Assistant Professor (Architecture)';
-  if (/^Dr\./i.test(name)) return 'Assistant Professor (Sr.)';
-  if (/^(Mr\.|Ms\.|Mrs\.)/i.test(name)) return 'Assistant Professor';
-  return 'Faculty Member';
-}
-
-function roleBadgeClass(role) {
-  if (/Dean|Executive Director/i.test(role)) return 'role-leadership';
-  if (/Program Chair|Chair/i.test(role)) return 'role-chair';
-  if (/Admissions|Software Development/i.test(role)) return 'role-admin';
-  return 'role-faculty';
-}
-
-const deptFullNames = {
-  "SCOPE": "School of Computing Science & Engineering",
-  "SCAI": "School of Computing Science, Engg. & AI",
-  "SEEE": "School of Electrical & Electronics Engineering",
-  "SMEC": "School of Mechanical Engineering",
-  "SASL": "School of Advanced Sciences & Languages",
-  "SOA": "School of Architecture",
-  "VBS": "VIT Business School",
-  "Admin": "Administration & Campus Cells"
-};
-
-const deptOverrides = {
-  // SOA - Architecture
-  "sheetal sharma": "SOA",
-  "kalyani wankhede": "SOA",
-  "kalyani wankehde": "SOA",
-
-  // VBS - Business School / Management
-  "bhakti parashar": "VBS",
-  "prasad begde": "VBS",
-  "manisha singh": "VBS",
-  "sharmila joseph": "VBS",
-  "ajay sharma": "VBS",
-  "juhi yasmeen": "VBS",
-
-  // SCAI - Artificial Intelligence & Computing
-  "pon harshavardhanan": "SCAI",
-  "gargi roy": "SCAI",
-  "devanand": "SCAI",
-  "abhishekh": "SCAI",
-  "adnan abbasi": "SCAI",
-  "saurabh kumar maurya": "SCAI",
-  "ranjitha kumar": "SCAI",
-  "abhinav kumar": "SCAI",
-  "nilam venkata koteswararao": "SCAI",
-  "palas mandal": "SCAI",
-
-  // SEEE - Electrical & Electronics Engineering
-  "m suresh": "SEEE",
-  "pallabi sarkar": "SEEE",
-  "deep chandra upadhyay": "SEEE",
-  "anirban bhowmick": "SEEE",
-  "narendra babu": "SEEE",
-  "rohit sharma": "SEEE",
-  "pushpdant jain": "SEEE",
-  "ankush d tharkar": "SEEE",
-  "prashant g k": "SEEE",
-  "abhishek shrivastava": "SEEE",
-  "shiv manjaree gopaliya": "SEEE",
-  "saurabh bhargava": "SEEE",
-
-  // SMEC - Mechanical Engineering
-  "s balaguru": "SMEC",
-  "trapti sharma": "SMEC",
-  "raghavendra mishra": "SMEC",
-  "a sirajudeen": "SMEC",
-  "abhay vidyarthi": "SMEC",
-  "om prakash pahari": "SMEC",
-  "ankur beohar": "SMEC",
-
-  // SASL - Advanced Sciences & Languages
-  "gobinda ghosh": "SASL",
-  "a balaji": "SASL",
-  "hemant kumar nashine": "SASL",
-  "sasmita padhy": "SASL",
-  "preetam suman": "SASL",
-  "chandan kumar behera": "SASL",
-  "sandip mal": "SASL",
-  "j manikandan": "SASL",
-  "kamlesh chandravanshi": "SASL",
-  "daood saleem": "SASL",
-  "lokesh malviya": "SASL",
-  "n b prakash": "SASL",
-  "bandla pavan babu": "SASL",
-  "suneet joshi": "SASL",
-  "komarasamy g": "SASL",
-  "anju shukla": "SASL",
-  "virendra singh kushwah": "SASL",
-  "bhupendra panchal": "SASL",
-  "g vishnuvarthanan": "SASL",
-  "abha sharma": "SASL",
-  "manoj kumar": "SASL",
-  "satyabrata nath": "SASL",
-  "pramod kumar bhatt": "SASL",
-  "venkat prasad padhy": "SASL",
-  "s devaraju": "SASL",
-  "paras jain": "SASL",
-  "a v r mayuri": "SASL",
-  "abha trivedi": "SASL",
-
-  // Admin / SDC
-  "sdc team": "Admin",
-  "neha choubey": "Admin",
-  "yogesh shukla": "Admin"
-};
-
-function resolveDepartment(name, email, role, cabin) {
-  const norm = normalizeKey(name);
-  if (deptOverrides[norm]) return deptOverrides[norm];
-
-  const em = (email || '').toLowerCase();
-  if (em.includes('dean.scope') || em.includes('ed.cse')) return 'SCOPE';
-  if (em.includes('dean.scai')) return 'SCAI';
-  if (em.includes('dean.seee')) return 'SEEE';
-  if (em.includes('dean.smec')) return 'SMEC';
-  if (em.includes('deansoa') || em.includes('arch')) return 'SOA';
-  if (em.includes('pc.bba') || em.includes('vbs')) return 'VBS';
-
-  const r = (role || '').toLowerCase();
-  if (r.includes('architecture') || /^Ar\./i.test(name)) return 'SOA';
-  if (r.includes('bba') || r.includes('business') || r.includes('management')) return 'VBS';
-  if (r.includes('sdc') || r.includes('admission') || (cabin && cabin.toLowerCase().includes('admission'))) return 'Admin';
-  if (r.includes('scai') || r.includes('artificial intelligence') || r.includes('data science')) return 'SCAI';
-  if (r.includes('seee') || r.includes('electrical') || r.includes('electronics')) return 'SEEE';
-  if (r.includes('smec') || r.includes('mechanical')) return 'SMEC';
-  if (r.includes('scope') || r.includes('cse') || r.includes('computing')) return 'SCOPE';
-
-  return 'SCOPE';
-}
-
-// Deduplication and normalization
-const map = new Map();
-rawD.forEach(item => {
-  const key = normalizeKey(item.n);
-  const email = resolveEmail(item.n);
-  const role = resolveRole(item.n, email, item.c);
-  const dept = resolveDepartment(item.n, email, role, item.c);
-  const deptName = deptFullNames[dept] || dept;
-
-  if (!map.has(key)) {
-    map.set(key, { ...item, e: email, role: role, dept: dept, deptName: deptName });
-  } else {
-    const existing = map.get(key);
-    // Prefer assigned cabin over missing/unassigned cabin
-    if ((!existing.c || existing.c === '-') && (item.c && item.c !== '-')) {
-      existing.c = item.c;
-    }
-    // Prefer existing phone number if available
-    if ((!existing.p || existing.p === '-') && (item.p && item.p !== '-')) {
-      existing.p = item.p;
-    }
-    if (!existing.e && email) {
-      existing.e = email;
-    }
-    if ((existing.role === 'Faculty Member' || !existing.role) && role) {
-      existing.role = role;
-    }
-    if ((!existing.dept || existing.dept === 'SCOPE') && dept !== 'SCOPE') {
-      existing.dept = dept;
-      existing.deptName = deptName;
-    }
-  }
+const people = PEOPLE.map(p => {
+  const cabins = p.c.map(parseCabin);
+  const id = bare(p.n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const words = [p.n, p.e, p.s, p.s && SCHOOLS[p.s], p.r, ...cabins.flatMap(c => [c.copy, c.alt, placeOf(c)])].filter(Boolean).join(' ').toLowerCase();
+  return { ...p, cabins, id, words, tight: [p.n, ...p.p, ...cabins.map(c => flat(c.raw)), ...cabins.map(c => flat(c.room))].map(flat).join('|') };
 });
+const seen = {};
+people.forEach(p => { if (seen[p.id]) p.id += '-' + (++seen[p.id]); else seen[p.id] = 1; });
+const byId = new Map(people.map(p => [p.id, p]));
 
-const D = Array.from(map.values());
+/* ---------- State ---------- */
+const PAGE = 36;
+const state = { q: '', school: null, block: null, floor: null, has: new Set(), saved: false, sort: 'name', shown: PAGE };
+const saved = new Set(store.get('saved', []).filter(id => byId.has(id)));
 
-// Sort alphabetical by clean name
-D.sort((a,b) => normalizeKey(a.n).localeCompare(normalizeKey(b.n)));
+/* One typo allowed in words of 4+ letters, because names here are spelled many ways */
+function near(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, miss = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++miss > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return miss + (a.length - i) + (b.length - j) <= 1;
+}
+function matchText(p, q, loose) {
+  if (!q) return true;
+  const f = flat(q);
+  if (f.length > 1 && p.tight.includes(f)) return true;
+  const toks = q.toLowerCase().split(/[\s,]+/).map(t => t.replace(/^\.+|\.+$/g, '')).filter(Boolean);
+  if (toks.every(t => p.words.includes(t))) return true;
+  return loose && toks.every(t => p.words.includes(t) || (t.length > 3 && bare(p.n).toLowerCase().split(/[^a-z]+/).some(w => near(t, w) || (w.length > t.length && near(t, w.slice(0, t.length))))));
+}
+function matchRest(p, skipFloor) {
+  if (state.school && p.s !== state.school) return false;
+  if (state.has.has('phone') && !p.p.length) return false;
+  if (state.has.has('email') && !p.e) return false;
+  if (state.saved && !saved.has(p.id)) return false;
+  if (!skipFloor && state.block && !p.cabins.some(inFloor)) return false;
+  return true;
+}
+const inFloor = c => c.block === state.block && c.floor === state.floor;
 
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function initials(n){return (n||'').replace(/^(Dr\.|Prof\.|Mr\.|Ms\.|Mrs\.|Ar\.)\s*/i,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('') || 'VIT'}
-function phones(p){return(!p||p==='-')?[]:p.split('/').map(s=>s.trim()).filter(Boolean)}
-function block(c){if(!c||c==='-'||c==='Admission office')return'misc';if(c.startsWith('AB01')||c.startsWith('AB-01'))return'AB01';if(c.startsWith('AB02')||c.startsWith('AB-02'))return'AB02';return'misc'}
+function results() {
+  let loose = false;
+  let list = people.filter(p => matchText(p, state.q) && matchRest(p));
+  if (!list.length && state.q) { list = people.filter(p => matchText(p, state.q, true) && matchRest(p)); loose = list.length > 0; }
+  if (state.sort === 'cabin') {
+    const k = p => { const c = lead(p); return c && c.block ? c.block + (c.floor ?? 9) + c.room : 'Z' + p.n; };
+    list = [...list].sort((a, b) => k(a).localeCompare(k(b), 'en', { numeric: true }));
+  }
+  return { list, loose };
+}
+/* With a floor picked, show the cabin on that floor first */
+const lead = p => (state.block && p.cabins.find(inFloor)) || p.cabins[0];
 
-function copyValue(val, btn, type, event) {
-  if (event) event.stopPropagation();
-  if (!val || val === '-') return;
-
-  function onSuccess() {
-    if (btn) {
-      btn.classList.add('copied');
-      const orig = btn.innerHTML;
-      btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` + (btn.classList.contains('mini-copy') ? '' : '<span>Copied!</span>');
-      setTimeout(() => {
-        btn.innerHTML = orig;
-        btn.classList.remove('copied');
-      }, 1600);
+/* ---------- Campus ---------- */
+const panes = [];
+function buildCampus() {
+  $('campus').innerHTML = Object.entries(BLOCKS).map(([b, info]) => {
+    let rows = '', n = 0;
+    for (let f = info.top; f >= 0; f--) {
+      const here = people.flatMap(p => p.cabins.filter(c => c.block === b && c.floor === f).map(c => [p, c]))
+        .sort((x, y) => x[1].room.localeCompare(y[1].room, 'en', { numeric: true }));
+      n += here.length;
+      rows += `<button class="floor" data-b="${b}" data-f="${f}" aria-pressed="false" aria-label="${info.label}, ${FLOORS[f].toLowerCase()}, ${here.length} cabins" style="--fc:var(--f${f})">
+        <span class="floor-no">${f || 'G'}</span><span class="panes">${here.map(([p, c]) => `<span class="pane" data-id="${p.id}" data-t="${esc(c.room)}, ${esc(p.n)}"></span>`).join('')}</span></button>`;
     }
-    showToast('Copied ' + (type || 'text') + ': ' + val);
-  }
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(val).then(onSuccess).catch(() => fallbackCopy(val, onSuccess));
-  } else {
-    fallbackCopy(val, onSuccess);
-  }
+    return `<div class="block ${info.cls}"><div class="roof"><span>${info.label}</span><small>${n} cabins</small></div><div class="floors">${rows}<div class="door"></div></div></div>`;
+  }).join('');
+  panes.push(...document.querySelectorAll('.pane'));
+}
+/* Windows ignore the floor filter, so the rest of the building stays readable */
+function light(loose, delay) {
+  const on = new Set(people.filter(p => matchText(p, state.q, loose) && matchRest(p, true)).map(p => p.id));
+  panes.forEach((el, i) => {
+    el.style.transitionDelay = delay ? `${delay(i)}ms` : '0ms';
+    el.classList.toggle('on', on.has(el.dataset.id));
+  });
+  document.querySelectorAll('.floor').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === state.block && +b.dataset.f === state.floor));
 }
 
-function fallbackCopy(text, cb) {
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    cb();
-  } catch (e) {
-    prompt('Copy to clipboard:', text);
-  }
+/* ---------- Plates ---------- */
+function hit(text) {
+  const toks = state.q.trim().split(/\s+/).filter(t => t.length > 1).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!toks.length) return esc(text);
+  return text.split(new RegExp(`(${toks.join('|')})`, 'ig')).map((s, i) => i % 2 ? `<mark>${esc(s)}</mark>` : esc(s)).join('');
 }
+const about = p => [p.r, p.s && (!p.r || !p.r.includes(p.s)) ? (p.r ? p.s : SCHOOLS[p.s]) : null].filter(Boolean).join(', ');
+const starBtn = p => `<button class="star" data-star="${p.id}" aria-pressed="${saved.has(p.id)}" aria-label="Save ${esc(p.n)}">${icon('star')}</button>`;
 
-function showToast(msg) {
-  const c = document.getElementById('toastContainer');
-  if (!c) return;
-  const t = document.createElement('div');
-  t.className = 'toast';
-  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>${esc(msg)}</span>`;
-  c.appendChild(t);
-  setTimeout(() => {
-    t.style.opacity = '0';
-    t.style.transform = 'translateY(10px)';
-    t.style.transition = 'all 0.3s ease';
-    setTimeout(() => t.remove(), 300);
-  }, 2200);
-}
-
-function mkCard(f, i) {
-  const ph = phones(f.p), bl = block(f.c), hasCabin = f.c && f.c !== '-';
-  const hasEmail = f.e && f.e !== '-';
-
-  let phHTML;
-  if (!ph.length) {
-    phHTML = '<span class="info-na">Not available</span>';
-  } else if (ph.length === 1) {
-    phHTML = `
-      <div class="action-row">
-        <a href="tel:${esc(ph[0])}" class="info-value" title="Call ${esc(ph[0])}">${esc(ph[0])}</a>
-        <button class="copy-btn" onclick="copyValue('${esc(ph[0])}', this, 'Phone', event)" title="Copy Phone Number">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-          <span>Copy</span>
-        </button>
-      </div>`;
-  } else {
-    phHTML = `
-      <div class="phone-chips">
-        ${ph.map(p => `
-          <div class="phone-chip-group">
-            <a href="tel:${esc(p)}" title="Call ${esc(p)}">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.58 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l1.9-1.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              ${esc(p)}
-            </a>
-            <button class="mini-copy" onclick="copyValue('${esc(p)}', this, 'Phone', event)" title="Copy ${esc(p)}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            </button>
-          </div>`).join('')}
-      </div>`;
-  }
-
-  let emailHTML;
-  if (!hasEmail) {
-    emailHTML = '<span class="info-na">Not available</span>';
-  } else {
-    emailHTML = `
-      <div class="action-row">
-        <a href="mailto:${esc(f.e)}" class="email-link" title="Send email to ${esc(f.e)}">${esc(f.e)}</a>
-        <button class="copy-btn" onclick="copyValue('${esc(f.e)}', this, 'Email', event)" title="Copy Email Address">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-          <span>Copy</span>
-        </button>
-      </div>`;
-  }
-
-  const tagClass = bl === 'AB01' ? 'tag-blue' : bl === 'AB02' ? 'tag-gold' : 'tag-gray';
-  const tagLabel = bl === 'AB01' ? 'AB-01' : bl === 'AB02' ? 'AB-02' : 'Other';
-  const rClass = roleBadgeClass(f.role);
-  const deptClass = `dept-${(f.dept || 'scope').toLowerCase()}`;
-  const avatarClass = rClass === 'role-leadership' ? 'avatar-leadership' :
-                      rClass === 'role-chair' ? 'avatar-chair' :
-                      rClass === 'role-admin' ? 'avatar-admin' : 'avatar-default';
-
-  const el = document.createElement('div');
-  el.className = 'faculty-card';
+function fillPlate(el, p) {
+  const c = lead(p), extra = p.cabins.length - 1;
+  el.style.setProperty('--fc', colour(c));
+  const others = extra > 0 ? `Also ${p.cabins.filter(x => x !== c).map(x => x.copy).join(', ')}` : '';
   el.innerHTML = `
-    <div class="card-top">
-      <div class="card-avatar ${avatarClass}">${esc(initials(f.n))}</div>
-      <div class="card-meta">
-        <h2 class="card-name">${esc(f.n)}</h2>
-        <div class="card-badges">
-          <span class="dept-badge ${deptClass}" title="${esc(f.deptName || f.dept)}">${esc(f.dept || 'SCOPE')}</span>
-          <span class="role-badge ${rClass}">${esc(f.role)}</span>
-          <span class="tag ${tagClass}">${tagLabel}</span>
-        </div>
+    <div class="plate-side">
+      <div class="room ${!c || c.room.length > 7 ? 'long' : ''}">${c ? hit(c.room) : 'No cabin yet'}</div>
+      <div class="where">${c && c.block ? `${BLOCKS[c.block].label}${c.floor === null ? '' : `<br>${FLOORS[c.floor]}`}` : ''}</div>
+    </div>
+    <div class="plate-main">
+      <h2><button data-open="${p.id}">${hit(p.n)}</button></h2>
+      ${about(p) ? `<div class="sub">${esc(about(p))}</div>` : ''}
+      ${others ? `<div class="sub">${esc(others)}</div>` : ''}
+      <div class="quick">
+        ${p.p.length ? `<a class="act" href="tel:${esc(p.p[0])}" aria-label="Call ${esc(p.n)}">${icon('phone')}Call</a>` : ''}
+        ${p.e ? `<a class="act" href="mailto:${esc(p.e)}" aria-label="Email ${esc(p.n)}">${icon('mail')}Email</a>` : ''}
+        ${!p.p.length && !p.e ? '<span class="none">No phone or email listed</span>' : ''}
       </div>
     </div>
-    <div class="card-divider"></div>
-    <div class="card-info">
-      <div class="info-row">
-        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
-        <div class="info-body">
-          <div class="info-label">School / Department</div>
-          <div class="info-value"><span class="dept-label-pill">${esc(f.deptName || f.dept)}</span></div>
-        </div>
-      </div>
-      <div class="info-row">
-        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        <div class="info-body">
-          <div class="info-label">Cabin</div>
-          <div class="action-row">
-            <div class="info-value">${hasCabin ? `<span class="cabin-pill">${esc(f.c)}</span>` : '<span class="info-na">Not assigned</span>'}</div>
-            ${hasCabin ? `<button class="copy-btn" onclick="copyValue('${esc(f.c)}', this, 'Cabin', event)" title="Copy Cabin Location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button>` : ''}
-          </div>
-        </div>
-      </div>
-      <div class="info-row">
-        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        <div class="info-body">
-          <div class="info-label">Email</div>
-          ${emailHTML}
-        </div>
-      </div>
-      <div class="info-row">
-        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.58 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l1.9-1.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <div class="info-body">
-          <div class="info-label">Phone</div>
-          ${phHTML}
-        </div>
-      </div>
+    ${starBtn(p)}`;
+}
+
+const nodes = new Map();
+function render(first) {
+  const { list, loose } = results();
+  const grid = $('grid'), page = list.slice(0, state.shown);
+
+  // Remember where visible plates were, so they can glide to the new spot
+  const before = new Map();
+  if (!first && !calm.matches) for (const el of grid.children) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) before.set(el.dataset.id, r);
+  }
+  const keep = page.map(p => {
+    let el = nodes.get(p.id);
+    if (!el) { el = document.createElement('article'); el.className = 'plate'; el.dataset.id = p.id; nodes.set(p.id, el); }
+    const sig = state.q + '|' + (lead(p)?.raw || '') + '|' + saved.has(p.id);
+    if (el.dataset.sig !== sig) { fillPlate(el, p); el.dataset.sig = sig; }
+    return el;
+  });
+  const old = new Set(grid.children);
+  grid.replaceChildren(...keep);
+  if (!first && !calm.matches) {
+    const rects = keep.map(el => el.getBoundingClientRect());
+    let fresh = 0;
+    keep.forEach((el, i) => {
+      const now = rects[i], was = before.get(el.dataset.id);
+      if (now.top > innerHeight || now.bottom < 0) return;
+      if (was) {
+        const x = was.left - now.left, y = was.top - now.top;
+        if (x || y) move(el, { transform: [`translate(${x}px, ${y}px)`, 'translate(0px, 0px)'] }, springy);
+      } else if (!old.has(el)) {
+        move(el, { opacity: [0, 1], transform: ['scale(.94)', 'scale(1)'] }, { duration: .24, delay: Math.min(fresh++, 9) * .022, ease: 'ease-out' });
+      }
+    });
+  }
+
+  light(loose, first && !calm.matches ? i => 350 + (i * 137 % panes.length) * 3.200 : null);
+
+  const n = list.length;
+  const place = state.block ? ` on the ${FLOORS[state.floor].toLowerCase()} of ${BLOCKS[state.block].label}` : '';
+  $('count').textContent = !n ? 'No matches' : loose ? `No exact match. ${n} close ${n === 1 ? 'spelling' : 'spellings'}${place}`
+    : n === people.length ? `${n} people` : `${n} of ${people.length} people${place}`;
+  $('reset').hidden = !(state.q || state.school || state.block || state.has.size || state.saved);
+  $('clear').hidden = !state.q; $('kbd').hidden = !!state.q;
+  $('more').hidden = n <= state.shown;
+  $('more').textContent = `Show ${Math.min(PAGE, n - state.shown)} more`;
+  $('empty').hidden = n > 0;
+  if (!n) {
+    const noSaves = state.saved && !saved.size;
+    $('emptyT').textContent = noSaves ? 'You haven’t saved anyone yet' : state.q ? `Nobody matches “${state.q}”` : 'Nobody fits these filters';
+    $('emptyP').textContent = noSaves ? 'Press the star on a person to keep them here. Saved people stay in this browser.' : 'Try just a surname or a cabin number like A-315, or remove a filter.';
+  }
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.s ? state.school === c.dataset.s : state.has.has(c.dataset.h)));
+  $('savedBtn').setAttribute('aria-pressed', state.saved);
+  $('savedN').textContent = saved.size;
+
+  const u = new URLSearchParams();
+  if (state.q) u.set('q', state.q);
+  if (state.school) u.set('school', state.school);
+  if (state.block) u.set('floor', state.block + '-' + state.floor);
+  history.replaceState(null, '', location.pathname + (u.size ? '?' + u : '') + location.hash);
+}
+function change(fn) {
+  fn(); state.shown = PAGE;
+  // If the list start has scrolled off, bring it back under the sticky bar
+  const top = $('grid').parentElement.getBoundingClientRect().top + scrollY - $('tools').offsetHeight;
+  if (scrollY > top + 4) scrollTo({ top, behavior: 'instant' });
+  render();
+}
+function clearAll() {
+  change(() => { state.q = $('q').value = ''; state.school = state.block = state.floor = null; state.has.clear(); state.saved = false; });
+}
+
+/* ---------- Person sheet ---------- */
+const sheet = $('sheet');
+let current = null, opener = null;
+function copyLine(value, note, href, what) {
+  return `<div class="line"><b>${href ? `<a href="${esc(href)}">${esc(value)}</a>` : esc(value)}${note ? `<small>${esc(note)}</small>` : ''}</b>
+    <button class="act" data-copy="${esc(value)}" aria-label="Copy ${what} ${esc(value)}">${icon('copy')}<span>Copy</span></button></div>`;
+}
+const gapLine = t => `<div class="line missing"><b>${t}</b></div>`;
+function openSheet(p, from) {
+  current = p; opener = from || null;
+  const c = lead(p);
+  sheet.style.setProperty('--fc', colour(c));
+  const map = c && c.block && c.floor !== null ? `<div class="mini" aria-hidden="true">${Array.from({ length: BLOCKS[c.block].top + 1 }, (_, i) => BLOCKS[c.block].top - i).map(f => {
+    const rooms = p.cabins.filter(x => x.block === c.block && x.floor === f).map(x => x.room).join(', ');
+    return `<i class="${rooms ? 'here' : ''}" style="--mc:var(--f${f})">${FLOORS[f]}${rooms ? `: ${esc(rooms)}` : ''}</i>`;
+  }).join('')}</div>` : '';
+  const role = [p.r, p.s && SCHOOLS[p.s]].filter(Boolean);
+  const issue = 'https://github.com/Saurabh1616/vitbfac/issues/new?title=' + encodeURIComponent('Correction: ' + p.n) + '&body=' + encodeURIComponent('What is wrong or missing, and what should it say?\n');
+  sheet.innerHTML = `
+    <div class="sheet-head">
+      <div class="sheet-bar">${starBtn(p)}<button data-close aria-label="Close">${icon('x')}</button></div>
+      <h2 id="sheetName" tabindex="-1" autofocus>${esc(p.n)}</h2>
+      ${role.length ? `<p>${role.map(esc).join('<br>')}</p>` : ''}
+    </div>
+    <div class="sheet-body">
+      ${map}
+      ${p.cabins.length ? p.cabins.map(x => copyLine(x.copy, [x.floor === null ? '' : FLOORS[x.floor], x.alt ? 'also marked ' + x.alt : ''].filter(Boolean).join(', '), null, 'cabin')).join('') : gapLine('No cabin listed')}
+      ${p.p.length ? p.p.map(x => copyLine(x, '', 'tel:' + x, 'phone')).join('') : gapLine('No phone number listed')}
+      ${p.e ? copyLine(p.e, '', 'mailto:' + p.e, 'email') : gapLine('No email listed')}
+      ${p.s ? '' : gapLine('School not confirmed')}
+      <div class="sheet-foot"><button class="big main" data-share>Share</button><button class="big" data-vcf>Save contact</button></div>
+      <a class="fix" href="${esc(issue)}" target="_blank" rel="noopener">Something wrong or missing? Tell us</a>
     </div>`;
-  el.style.animationDelay = `${i * 28}ms`;
-  return el;
+  if (!sheet.open) {
+    sheet.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    const up = matchMedia('(max-width: 640px)').matches;
+    move(sheet, { transform: [up ? 'translateY(100%)' : 'translateX(100%)', 'translate(0px, 0px)'] }, { type: Motion.spring, stiffness: 340, damping: 36 });
+    sheet.querySelectorAll('.mini .here').forEach(el => move(el, { transform: ['scaleX(.2)', 'scaleX(1)'] }, { type: Motion.spring, stiffness: 200, damping: 20, delay: .16 }));
+  }
+  sheet.scrollTop = 0;
+  history.replaceState(null, '', location.pathname + location.search + '#' + p.id);
+}
+let closing = false;
+async function closeSheet() {
+  if (!sheet.open || closing) return;
+  closing = true;
+  const up = matchMedia('(max-width: 640px)').matches;
+  const a = move(sheet, { transform: ['translate(0px, 0px)', up ? 'translateY(100%)' : 'translateX(100%)'] }, { duration: .2, ease: 'ease-in' });
+  if (a) await Promise.race([a.finished, new Promise(r => setTimeout(r, 400))]);
+  sheet.close();
+  closing = false;
+}
+sheet.addEventListener('close', () => {
+  sheet.getAnimations().forEach(a => a.cancel());
+  sheet.style.transform = '';
+  document.documentElement.style.overflow = '';
+  history.replaceState(null, '', location.pathname + location.search);
+  current = null;
+  if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+});
+sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
+
+/* ---------- Actions ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  if (t.showPopover) { if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); } // above the open sheet
+  t.style.opacity = 1;
+  move(t, { transform: ['translateY(24px)', 'translateY(0px)'] }, springy);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.opacity = 0; if (t.hidePopover) t.hidePopover(); }, 2200);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall through */ }
+  const ta = Object.assign(document.createElement('textarea'), { value: text });
+  ta.style.cssText = 'position:fixed;opacity:0';
+  (sheet.open ? sheet : document.body).append(ta); ta.select();
+  const ok = document.execCommand('copy'); ta.remove();
+  return ok;
+}
+function toggleStar(id, btn) {
+  saved.has(id) ? saved.delete(id) : saved.add(id);
+  store.set('saved', JSON.stringify([...saved]));
+  const on = saved.has(id);
+  btn.setAttribute('aria-pressed', on);
+  if (on) move(btn.firstElementChild, { transform: ['scale(.5) rotate(-40deg)', 'scale(1) rotate(0deg)'] }, { type: Motion.spring, stiffness: 500, damping: 14 });
+  $('savedN').textContent = saved.size;
+  const plate = nodes.get(id), other = plate && plate.querySelector('.star');
+  if (other && other !== btn) other.setAttribute('aria-pressed', on);
+  if (plate) plate.dataset.sig = '';
+  if (state.saved) render();
+}
+function vcard(p) {
+  const x = s => s.replace(/[\\,;]/g, '\\$&');
+  const v = ['BEGIN:VCARD', 'VERSION:3.0', `N:${x(bare(p.n))};;;;`, `FN:${x(p.n)}`, 'ORG:VIT Bhopal University' + (p.s ? ';' + x(SCHOOLS[p.s]) : ''),
+    p.r && 'TITLE:' + x(p.r), ...p.p.map(t => 'TEL;TYPE=CELL:' + t), p.e && 'EMAIL:' + p.e, p.cabins.length && 'NOTE:Cabin ' + x(p.cabins.map(c => c.copy).join(', ')), 'END:VCARD'].filter(Boolean).join('\r\n');
+  const url = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
+  Object.assign(document.createElement('a'), { href: url, download: p.id + '.vcf' }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-const PER = 30;
-let pg = 1, filt = 'all', q = '';
-
-function filtered() {
-  return D.filter(f => {
-    const bl = block(f.c);
-    const mf = filt === 'all' ? true :
-               filt === 'phone' ? (f.p && f.p !== '-') :
-               filt === 'email' ? (f.e && f.e !== '-') :
-               (filt === 'AB01' || filt === 'AB02' || filt === 'misc') ? (bl === filt) :
-               (f.dept === filt);
-    const qLower = q.toLowerCase();
-    const mq = !q ||
-      f.n.toLowerCase().includes(qLower) ||
-      (f.c || '').toLowerCase().includes(qLower) ||
-      (f.p || '').toLowerCase().includes(qLower) ||
-      (f.e || '').toLowerCase().includes(qLower) ||
-      (f.role || '').toLowerCase().includes(qLower) ||
-      (f.dept || '').toLowerCase().includes(qLower) ||
-      (f.deptName || '').toLowerCase().includes(qLower);
-    return mf && mq;
+document.addEventListener('click', async e => {
+  const t = e.target;
+  if (t === sheet) { // backdrop
+    const r = sheet.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeSheet();
+    return;
+  }
+  const pane = t.closest('.pane'), floor = t.closest('.floor'), b = t.closest('button');
+  if (pane && matchMedia('(hover: hover)').matches) return openSheet(byId.get(pane.dataset.id), floor);
+  if (floor) return change(() => {
+    const same = state.block === floor.dataset.b && state.floor === +floor.dataset.f;
+    state.block = same ? null : floor.dataset.b; state.floor = same ? null : +floor.dataset.f;
   });
+  if (!b) return;
+  const d = b.dataset;
+  if (d.open) openSheet(byId.get(d.open), b);
+  else if (d.star) toggleStar(d.star, b);
+  else if (d.s) change(() => { state.school = state.school === d.s ? null : d.s; });
+  else if (d.h) change(() => { state.has.has(d.h) ? state.has.delete(d.h) : state.has.add(d.h); });
+  else if ('close' in d) closeSheet();
+  else if (d.copy) {
+    if (!await copy(d.copy)) return toast('Copying is blocked in this browser');
+    b.classList.add('done'); b.innerHTML = icon('check') + '<span>Copied</span>';
+    move(b, { transform: ['scale(.9)', 'scale(1)'] }, { type: Motion.spring, stiffness: 500, damping: 16 });
+    setTimeout(() => { b.classList.remove('done'); b.innerHTML = icon('copy') + '<span>Copy</span>'; }, 1600);
+  }
+  else if ('share' in d && current) {
+    const data = { title: current.n, text: current.n + (current.cabins.length ? ', ' + current.cabins.map(c => c.copy).join(' and ') : ''), url: location.origin + location.pathname + '#' + current.id };
+    if (navigator.share) navigator.share(data).catch(() => {});
+    else if (await copy(data.url)) toast('Link copied');
+  }
+  else if ('vcf' in d && current) vcard(current);
+});
+$('q').addEventListener('input', e => change(() => { state.q = e.target.value.trim(); }));
+$('clear').onclick = () => { change(() => { state.q = $('q').value = ''; }); $('q').focus(); };
+$('reset').onclick = $('emptyBtn').onclick = clearAll;
+$('sort').onchange = e => change(() => { state.sort = e.target.value; });
+$('more').onclick = () => { const at = state.shown; state.shown += PAGE; render(); $('grid').children[at]?.querySelector('[data-open]').focus({ preventScroll: true }); };
+$('savedBtn').onclick = () => { change(() => { state.saved = !state.saved; }); if (state.saved) $('tools').scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' }); };
+addEventListener('keydown', e => {
+  if (e.key === '/' && !sheet.open && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && !e.ctrlKey && !e.metaKey) { e.preventDefault(); $('q').focus(); $('q').select(); }
+  if (e.key === 'Escape' && document.activeElement === $('q') && state.q) $('clear').click();
+});
+
+function paintTheme() {
+  const night = document.documentElement.dataset.theme === 'night';
+  $('themeLbl').textContent = night ? 'Day' : 'Night';
+  document.querySelector('meta[name=theme-color]').content = night ? '#151d63' : '#bfe2ff';
 }
+$('themeBtn').onclick = () => {
+  const next = document.documentElement.dataset.theme === 'night' ? 'day' : 'night';
+  document.documentElement.dataset.theme = next;
+  store.set('theme', next); paintTheme();
+  move($('orb'), { transform: ['translateY(150px)', 'translateY(0px)'] }, { type: Motion.spring, stiffness: 120, damping: 15 });
+};
 
-const grid = document.getElementById('grid'),
-  empty = document.getElementById('empty'),
-  vcEl = document.getElementById('vc'),
-  tcEl = document.getElementById('tc'),
-  pgnEl = document.getElementById('pgn'),
-  si = document.getElementById('searchInput'),
-  cb = document.getElementById('clearBtn'),
-  resetBtn = document.getElementById('resetBtn');
-
-function resetFilters() {
-  si.value = '';
-  q = '';
-  cb.classList.remove('visible');
-  document.querySelectorAll('.filter-tab').forEach(x => x.classList.toggle('active', x.dataset.f === 'all'));
-  filt = 'all';
-  pg = 1;
-  render();
-}
-
-function render() {
-  grid.querySelectorAll('.faculty-card').forEach(c => c.remove());
-  const fd = filtered(), tot = Math.ceil(fd.length / PER), sl = fd.slice((pg - 1) * PER, pg * PER);
-  tcEl.textContent = D.length;
-  vcEl.textContent = fd.length;
-  empty.classList.toggle('visible', !fd.length);
-
-  const filterLabelEl = document.getElementById('activeFilterLabel');
-  if (filterLabelEl) {
-    if (filt !== 'all') {
-      const activeTab = document.querySelector(`.filter-tab[data-f="${filt}"]`);
-      const labelText = activeTab ? activeTab.innerText.trim().replace(/\s+/g, ' ') : filt;
-      filterLabelEl.textContent = `· Filter: ${labelText}`;
-      filterLabelEl.style.display = 'inline';
-    } else {
-      filterLabelEl.style.display = 'none';
-    }
-  }
-
-  if (resetBtn) {
-    resetBtn.style.display = (q.length > 0 || filt !== 'all') ? 'inline-block' : 'none';
-  }
-
-  sl.forEach((f, i) => {
-    const c = mkCard(f, i);
-    c.classList.add('visible');
-    grid.insertBefore(c, empty);
-  });
-
-  // pagination
-  pgnEl.innerHTML = '';
-  if (tot <= 1) return;
-  const btn = (lbl, p, act, dis) => {
-    const b = document.createElement('button');
-    b.className = 'page-btn' + (act ? ' active' : '');
-    b.textContent = lbl;
-    b.disabled = dis;
-    if (!dis) b.onclick = () => { pg = p; render(); };
-    return b;
-  };
-  pgnEl.appendChild(btn('←', pg - 1, false, pg === 1));
-  const ps = [];
-  if (tot <= 7) {
-    for (let i = 1; i <= tot; i++) ps.push(i);
-  } else {
-    ps.push(1);
-    if (pg > 3) ps.push('…');
-    for (let i = Math.max(2, pg - 1); i <= Math.min(tot - 1, pg + 1); i++) ps.push(i);
-    if (pg < tot - 2) ps.push('…');
-    ps.push(tot);
-  }
-  ps.forEach(p => {
-    if (p === '…') {
-      const s = document.createElement('span');
-      s.className = 'page-ellipsis';
-      s.textContent = '…';
-      pgnEl.appendChild(s);
-    } else {
-      pgnEl.appendChild(btn(p, p, p === pg, false));
-    }
-  });
-  pgnEl.appendChild(btn('→', pg + 1, false, pg === tot));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-si.addEventListener('input', () => {
-  q = si.value.toLowerCase();
-  pg = 1;
-  render();
-  cb.classList.toggle('visible', q.length > 0);
+const tip = $('tip');
+$('campus').addEventListener('pointermove', e => {
+  const p = e.pointerType === 'mouse' && e.target.closest('.pane');
+  tip.style.opacity = p ? 1 : 0;
+  if (!p) return;
+  tip.textContent = p.dataset.t;
+  tip.style.transform = `translate(${Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8)}px, ${e.clientY - 42}px)`;
 });
+$('campus').addEventListener('pointerleave', () => { tip.style.opacity = 0; });
+addEventListener('scroll', () => { $('tools').classList.toggle('stuck', $('tools').getBoundingClientRect().top <= 0); }, { passive: true });
+addEventListener('hashchange', () => { const p = byId.get(decodeURIComponent(location.hash.slice(1))); if (p) openSheet(p); });
 
-cb.addEventListener('click', () => {
-  si.value = '';
-  q = '';
-  pg = 1;
-  render();
-  cb.classList.remove('visible');
-  si.focus();
-});
-
-si.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    si.value = '';
-    q = '';
-    pg = 1;
-    render();
-    cb.classList.remove('visible');
-  }
-});
-
-window.addEventListener('keydown', e => {
-  if (e.key === '/' && document.activeElement !== si) {
-    e.preventDefault();
-    si.focus();
-    si.select();
-  }
-});
-
-document.querySelectorAll('.filter-tab').forEach(t => {
-  t.addEventListener('click', () => {
-    document.querySelectorAll('.filter-tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    filt = t.dataset.f;
-    pg = 1;
-    render();
-  });
-});
-
-render();
+/* ---------- Start ---------- */
+const tally = s => people.filter(p => p.s === s).length;
+$('chips').innerHTML = Object.keys(SCHOOLS).map(s => `<button class="chip" data-s="${s}" title="${SCHOOLS[s]}" aria-pressed="false">${s} <span>${tally(s)}</span></button>`).join('')
+  + '<i class="gap"></i><button class="chip" data-h="phone" aria-pressed="false">Has phone</button><button class="chip" data-h="email" aria-pressed="false">Has email</button>';
+buildCampus();
+paintTheme();
+const start = new URLSearchParams(location.search);
+state.q = $('q').value = start.get('q') || '';
+if (SCHOOLS[start.get('school')]) state.school = start.get('school');
+const fl = (start.get('floor') || '').match(/^(AB0[12])-(\d)$/);
+if (fl && +fl[2] <= BLOCKS[fl[1]].top) { state.block = fl[1]; state.floor = +fl[2]; }
+const wanted = byId.get(decodeURIComponent(location.hash.slice(1)));
+// The one entrance: buildings rise, then their windows switch on
+document.querySelectorAll('.block').forEach((el, i) => move(el, { transform: ['translateY(105%)', 'translateY(0%)'] }, { type: Motion.spring, stiffness: 110, damping: 17, delay: i * .12 }));
+requestAnimationFrame(() => { render(true); if (wanted) openSheet(wanted); });
 </script>
 </body>
 </html>
